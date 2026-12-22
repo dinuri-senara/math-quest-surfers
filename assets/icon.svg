@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8b68ff"/>
+      <stop offset="55%" stop-color="#5a36d6"/>
+      <stop offset="100%" stop-color="#271866"/>
+    </linearGradient>
+    <linearGradient id="fox" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff9b3d"/>
+      <stop offset="100%" stop-color="#ff6b1a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe566"/>
+      <stop offset="100%" stop-color="#ff9f1c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded App Tile -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)" stroke="url(#gold)" stroke-width="18"/>
+
+  <!-- Subtle Math Symbols -->
+  <text x="86" y="128" fill="#ffd966" opacity="0.45" font-family="Nunito, Segoe UI, sans-serif" font-weight="900" font-size="62">+</text>
+  <text x="382" y="130" fill="#7cf7ff" opacity="0.45" font-family="Nunito, Segoe UI, sans-serif" font-weight="900" font-size="58">×</text>
+  <text x="82" y="424" fill="#7cf7ff" opacity="0.4" font-family="Nunito, Segoe UI, sans-serif" font-weight="900" font-size="54">÷</text>
+  <text x="386" y="426" fill="#ffd966" opacity="0.45" font-family="Nunito, Segoe UI, sans-serif" font-weight="900" font-size="58">★</text>
+
+  <!-- Finn Fox Ears -->
+  <polygon points="150,210 120,96 226,162" fill="url(#fox)"/>
+  <polygon points="146,184 134,118 194,158" fill="#4d2312"/>
+  <polygon points="362,210 392,96 286,162" fill="url(#fox)"/>
+  <polygon points="366,184 378,118 318,158" fill="#4d2312"/>
+
+  <!-- Finn Fox Head -->
+  <ellipse cx="256" cy="274" rx="126" ry="104" fill="url(#fox)"/>
+
+  <!-- White Cheeks -->
+  <path d="M134,284 Q188,266 256,336 Q324,266 378,284 Q354,376 256,384 Q158,376 134,284 Z" fill="#fff6e6"/>
+
+  <!-- Explorer Goggles -->
+  <rect x="158" y="182" width="84" height="52" rx="22" fill="#24d3ff" stroke="#ffffff" stroke-width="10"/>
+  <rect x="270" y="182" width="84" height="52" rx="22" fill="#24d3ff" stroke="#ffffff" stroke-width="10"/>
+  <rect x="240" y="200" width="32" height="14" rx="7" fill="#ffffff"/>
+
+  <!-- Happy Eyes -->
+  <circle cx="204" cy="284" r="14" fill="#1e2644"/>
+  <circle cx="209" cy="279" r="5" fill="#ffffff"/>
+  <circle cx="308" cy="284" r="14" fill="#1e2644"/>
+  <circle cx="313" cy="279" r="5" fill="#ffffff"/>
+
+  <!-- Cute Nose & Smile -->
+  <ellipse cx="256" cy="316" rx="18" ry="12" fill="#2b1b17"/>
+  <path d="M236,338 Q256,356 276,338" fill="none" stroke="#2b1b17" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Hero Scarf Ribbon -->
+  <path d="M164,376 Q256,412 348,376 L332,424 Q256,448 180,424 Z" fill="#ff3b6b"/>
+</svg>
