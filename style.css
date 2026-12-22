@@ -1183,6 +1183,12 @@ body {
   color: #117a4d;
 }
 
+.install-app-btn {
+  background: linear-gradient(135deg, #eef6ff, #dceeff);
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
 .report-card {
   width: min(620px, 100%);
 }
