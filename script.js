@@ -528,6 +528,56 @@
     return Object.values(mathStats.topics).reduce((sum, t) => sum + Number(t.correct || 0), 0);
   }
 
+  const toastQueue = [];
+  let showingAchToast = false;
+
+  function drainAchievementQueue() {
+    if (showingAchToast || toastQueue.length === 0) return;
+    showingAchToast = true;
+    const badge = toastQueue.shift();
+    const el = $("achievementToast");
+    if (!el) {
+      showingAchToast = false;
+      return;
+    }
+    $("achToastIcon").textContent = badge.icon;
+    $("achToastTitle").textContent = badge.title;
+    $("achToastDesc").textContent = badge.desc;
+    el.hidden = false;
+    playSfx("power");
+    setTimeout(() => {
+      el.hidden = true;
+      showingAchToast = false;
+      setTimeout(drainAchievementQueue, 240);
+    }, 3100);
+  }
+
+  function unlockAchievement(id) {
+    if (unlockedBadges.has(id)) return;
+    const badge = ACHIEVEMENTS.find(a => a.id === id);
+    if (!badge) return;
+    unlockedBadges.add(id);
+    saveBadges();
+    bankCoins += badge.reward;
+    saveShopState();
+    syncBankDisplays();
+    syncBadgeCounts();
+    toastQueue.push(badge);
+    drainAchievementQueue();
+  }
+
+  function checkAchievements() {
+    const lifetimeSolved = getTotalSolvedLifetime();
+    if (solvedCount >= 1 || lifetimeSolved >= 1) unlockAchievement("first_gate");
+    if (streak >= 5 || mathStats.bestStreak >= 5) unlockAchievement("streak_5");
+    if (bankCoins >= 50) unlockAchievement("coins_50");
+    if (level >= 3) unlockAchievement("world_3");
+    if (unlockedSkins.size > 1) unlockAchievement("skin_unlock");
+    if (selectedDifficulty === "pro" && score >= 500) unlockAchievement("pro_500");
+    if (lifetimeSolved >= 15) unlockAchievement("solved_15");
+    if (level >= 7) unlockAchievement("volcano_7");
+  }
+
   function recordMathAttempt(topic, isCorrect) {
     const key = topic || "MATH";
     if (!mathStats.topics[key]) {
@@ -730,6 +780,7 @@
           equippedSkinId = skin.id;
           saveShopState();
           renderShop();
+          checkAchievements();
           spawnConfetti(32);
           $("shopStatus").textContent = `🎉 Unlocked & equipped ${skin.name}!`;
           playSfx("levelup");
@@ -1086,6 +1137,7 @@
     state = "levelup";
     worldFlashAlpha = 0.85;
     updateHud();
+    checkAchievements();
     spawnConfetti(50);
     playSfx("levelup");
   }
@@ -1511,6 +1563,7 @@
           if (newLvl > oldLvl) {
             triggerLevelUp(level + 1);
           }
+          checkAchievements();
         } else {
           // WRONG GATE
           recordMathAttempt(q.topic, false);
@@ -1535,6 +1588,10 @@
       f.life -= dt;
     }
     floatingTexts = floatingTexts.filter(f => f.life > 0);
+
+    if (selectedDifficulty === "pro" && score >= 500 && !unlockedBadges.has("pro_500")) {
+      checkAchievements();
+    }
 
     updateHud();
   }
