@@ -148,6 +148,7 @@
 
         <div class="start-actions">
           <button class="play-btn" id="startBtn" type="button">START RUNNING! 🚀</button>
+          <button class="shop-open-btn" id="openShopStartBtn" type="button">🦊 SKINS <span class="shop-bank-pill">🪙 <b id="bankCoinsStart">0</b></span></button>
           <div class="best-badge" id="bestBadge">🏆 BEST: <b id="bestScoreStart">0</b></div>
         </div>
       </div>
@@ -183,7 +184,27 @@
         <p class="go-best" id="goBestLine">🏆 Best Score: 0</p>
         <div class="menu-btn-stack">
           <button class="play-btn" id="playAgainBtn" type="button">RUN AGAIN! 🚀</button>
+          <button class="secondary-btn" id="openShopGoBtn" type="button">🦊 SKINS SHOP (🪙 <span id="bankCoinsGo">0</span>)</button>
           <button class="secondary-btn" id="goMenuBtn" type="button">🗺️ CHOOSE WORLD</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Runner Skins Shop Modal -->
+    <div class="screen-overlay" id="shopOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="shopTitle">
+      <div class="menu-card shop-card">
+        <div class="shop-header">
+          <div>
+            <div class="menu-badge">RUNNER SHOP • චරිත වෙළඳසැල</div>
+            <h2 id="shopTitle">Unlock Finn Skins 🦊✨</h2>
+          </div>
+          <div class="shop-wallet" id="shopWallet">🪙 <strong id="shopCoins">0</strong></div>
+        </div>
+        <p class="menu-sub">Collect coins while running to unlock custom Finn skins with glowing trails!</p>
+        <div class="skins-grid" id="skinsGrid"></div>
+        <div class="shop-footer">
+          <small class="shop-status" id="shopStatus">Pick a skin to equip or unlock!</small>
+          <button class="play-btn shop-close-btn" id="closeShopBtn" type="button">DONE ✓</button>
         </div>
       </div>
     </div>

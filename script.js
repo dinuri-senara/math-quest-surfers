@@ -348,6 +348,81 @@
     pro: { label: "PRO", icon: "🔥", hearts: 2, speedMult: 1.24, gateSpeedMult: 0.78, obstacleFreq: 0.82, scoreMult: 1.5 }
   };
 
+  const SKINS = [
+    {
+      id: "classic",
+      name: "Classic Finn",
+      desc: "Original forest fox explorer • මුල් චරිතය",
+      icon: "🦊",
+      cost: 0,
+      swatch: "linear-gradient(135deg, #ffb347, #ff6b24)",
+      fur: "#ff8528",
+      furDark: "#ff7824",
+      earTip: "#4d2312",
+      cheek: "#fff5e4",
+      pack: "#6f4ef2",
+      packTrim: "#ffd559",
+      scarf: "#ff3b6b",
+      goggles: "#24d3ff",
+      shoes: "#2b2547",
+      trailColor: null
+    },
+    {
+      id: "frost",
+      name: "Frost Fox",
+      desc: "Arctic snow dasher with icy trail • හිම හිවලා",
+      icon: "❄️",
+      cost: 30,
+      swatch: "linear-gradient(135deg, #9be7ff, #3b82f6)",
+      fur: "#dff6ff",
+      furDark: "#9ad9f8",
+      earTip: "#1e5ea8",
+      cheek: "#ffffff",
+      pack: "#2563eb",
+      packTrim: "#a5f3fc",
+      scarf: "#06b6d4",
+      goggles: "#fde047",
+      shoes: "#1e3a8a",
+      trailColor: "#8ceeff"
+    },
+    {
+      id: "astro",
+      name: "Cyber Astro",
+      desc: "Neon space voyager with plasma trail • අභ්‍යවකාශ වීරයා",
+      icon: "🚀",
+      cost: 60,
+      swatch: "linear-gradient(135deg, #a855f7, #38bdf8)",
+      fur: "#7c3aed",
+      furDark: "#5b21b6",
+      earTip: "#38f3ff",
+      cheek: "#e9d5ff",
+      pack: "#0f172a",
+      packTrim: "#38f3ff",
+      scarf: "#f43f5e",
+      goggles: "#facc15",
+      shoes: "#0ea5e9",
+      trailColor: "#c084fc"
+    },
+    {
+      id: "golden",
+      name: "Golden Legend",
+      desc: "Shimmering champion with gold sparkles • රන් වීරයා",
+      icon: "👑",
+      cost: 100,
+      swatch: "linear-gradient(135deg, #fff176, #f59e0b)",
+      fur: "#ffca28",
+      furDark: "#f59e0b",
+      earTip: "#92400e",
+      cheek: "#fffbeb",
+      pack: "#b91c1c",
+      packTrim: "#fde047",
+      scarf: "#fef08a",
+      goggles: "#38f3ff",
+      shoes: "#78350f",
+      trailColor: "#ffe066"
+    }
+  ];
+
   let W = window.innerWidth;
   let H = window.innerHeight;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -365,9 +440,41 @@
   let solvedCount = 0;
   let hearts = DIFFICULTIES[selectedDifficulty].hearts;
   let bestScore = Number(localStorage.getItem("mqs_best") || 0);
+  let bankCoins = Number(localStorage.getItem("mqs_bank_coins") || 0);
+  let unlockedSkins = new Set(["classic"]);
+  try {
+    const savedSkins = JSON.parse(localStorage.getItem("mqs_skins") || "[]");
+    if (Array.isArray(savedSkins)) savedSkins.forEach(s => unlockedSkins.add(s));
+  } catch (_) {
+    // ignore corrupted storage
+  }
+  let equippedSkinId = unlockedSkins.has(localStorage.getItem("mqs_skin")) ? localStorage.getItem("mqs_skin") : "classic";
 
   function getDifficulty() {
     return DIFFICULTIES[selectedDifficulty] || DIFFICULTIES.normal;
+  }
+
+  function getSkin() {
+    return SKINS.find(s => s.id === equippedSkinId) || SKINS[0];
+  }
+
+  function saveShopState() {
+    localStorage.setItem("mqs_bank_coins", String(bankCoins));
+    localStorage.setItem("mqs_skins", JSON.stringify(Array.from(unlockedSkins)));
+    localStorage.setItem("mqs_skin", equippedSkinId);
+  }
+
+  function syncBankDisplays() {
+    if ($("bankCoinsStart")) $("bankCoinsStart").textContent = bankCoins;
+    if ($("bankCoinsGo")) $("bankCoinsGo").textContent = bankCoins;
+    if ($("shopCoins")) $("shopCoins").textContent = bankCoins;
+  }
+
+  function addCoins(amount) {
+    coins += amount;
+    bankCoins += amount;
+    saveShopState();
+    syncBankDisplays();
   }
 
   // Track & timing
@@ -505,6 +612,82 @@
       });
     });
     syncSelected();
+  }
+
+  function renderShop() {
+    syncBankDisplays();
+    const grid = $("skinsGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    SKINS.forEach(skin => {
+      const owned = unlockedSkins.has(skin.id);
+      const equipped = equippedSkinId === skin.id;
+      const canAfford = bankCoins >= skin.cost;
+
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "skin-card" + (equipped ? " equipped" : owned ? "" : " locked");
+
+      let actionText = `🪙 ${skin.cost} UNLOCK`;
+      let actionClass = canAfford ? "buy" : "cant-afford";
+      if (equipped) {
+        actionText = "✓ EQUIPPED";
+        actionClass = "equipped";
+      } else if (owned) {
+        actionText = "EQUIP";
+        actionClass = "owned";
+      }
+
+      card.innerHTML = `
+        <div class="skin-preview" style="background:${skin.swatch}">${skin.icon}</div>
+        <b>${skin.name}</b>
+        <small>${skin.desc}</small>
+        <span class="skin-action ${actionClass}">${actionText}</span>
+      `;
+
+      card.addEventListener("click", () => {
+        if (equipped) {
+          $("shopStatus").textContent = `${skin.name} is already equipped!`;
+          return;
+        }
+        if (owned) {
+          equippedSkinId = skin.id;
+          saveShopState();
+          renderShop();
+          $("shopStatus").textContent = `✨ Equipped ${skin.name}! Ready to dash!`;
+          playSfx("power");
+          return;
+        }
+        if (bankCoins >= skin.cost) {
+          bankCoins -= skin.cost;
+          unlockedSkins.add(skin.id);
+          equippedSkinId = skin.id;
+          saveShopState();
+          renderShop();
+          spawnConfetti(32);
+          $("shopStatus").textContent = `🎉 Unlocked & equipped ${skin.name}!`;
+          playSfx("levelup");
+        } else {
+          const need = skin.cost - bankCoins;
+          $("shopStatus").textContent = `Collect ${need} more 🪙 coins to unlock ${skin.name}!`;
+          playSfx("wrong");
+        }
+      });
+
+      grid.append(card);
+    });
+  }
+
+  function openShop() {
+    renderShop();
+    $("shopStatus").textContent = "Pick a skin to equip or unlock!";
+    $("shopOverlay").hidden = false;
+    playSfx("lane");
+  }
+
+  function closeShop() {
+    $("shopOverlay").hidden = true;
+    syncBankDisplays();
   }
 
   function pulseHud(id, cls = "pop", ms = 480) {
@@ -737,7 +920,7 @@
     const w = WORLDS[worldIndex];
     const rank = RANKS[Math.min(level - 1, RANKS.length - 1)];
 
-    coins += 15;
+    addCoins(15);
     let healed = false;
     if (hearts < getDifficulty().hearts) {
       hearts++;
@@ -926,6 +1109,13 @@
   $("playAgainBtn").addEventListener("click", () => startRun(selectedStartWorld));
   $("luContinueBtn").addEventListener("click", resumeFromLevelUp);
 
+  $("openShopStartBtn").addEventListener("click", openShop);
+  $("openShopGoBtn").addEventListener("click", openShop);
+  $("closeShopBtn").addEventListener("click", closeShop);
+  $("shopOverlay").addEventListener("click", e => {
+    if (e.target === $("shopOverlay")) closeShop();
+  });
+
   $("pauseBtn").addEventListener("click", () => {
     if (state === "playing") {
       state = "paused";
@@ -1031,6 +1221,22 @@
       }
     }
 
+    // Custom skin trail sparkles while dashing
+    const activeSkin = getSkin();
+    if (activeSkin.trailColor && Math.random() < dt * 28) {
+      const tPos = project(player.x, PLAYER_Z + 0.01, player.y + 0.14);
+      particles.push({
+        x: tPos.x + (Math.random() - 0.5) * 26 * tPos.scale,
+        y: tPos.y + (Math.random() - 0.5) * 12,
+        vx: (Math.random() - 0.5) * 32,
+        vy: 30 + Math.random() * 40,
+        size: 3 + Math.random() * 3.5,
+        color: activeSkin.trailColor,
+        life: 0.35 + Math.random() * 0.2,
+        maxLife: 0.55
+      });
+    }
+
     // Move scenery
     for (const s of scenery) {
       s.z -= speed * dt;
@@ -1076,7 +1282,7 @@
         const yDist = Math.abs(e.y - player.y);
         if (zDist < 0.048 && laneDist < 0.44 && yDist < 0.55) {
           e.collected = true;
-          coins += 1;
+          addCoins(1);
           score += 10 * mult;
           playSfx("coin");
           pulseHud("coinPill");
@@ -1127,7 +1333,7 @@
           streak++;
           const xpGain = 25 + (streak >= 2 ? 5 : 0);
           const coinGain = 10;
-          coins += coinGain;
+          addCoins(coinGain);
           score += Math.round(120 * Math.min(5, 1 + Math.floor(streak / 2)) * diff.scoreMult);
           player.cheerTimer = 0.7;
           boostTimer = 0.75;
@@ -1609,6 +1815,7 @@
   function drawFinn() {
     const pos = project(player.x, PLAYER_Z, player.y);
     const sc = pos.scale;
+    const skin = getSkin();
 
     // Blink briefly during invulnerability
     if (invulnTimer > 0 && Math.floor(runTime * 16) % 2 === 0) return;
@@ -1639,7 +1846,7 @@
 
     // Pumping legs (behind body)
     const legSwing = Math.sin(player.runCycle) * 14 * sc;
-    ctx.fillStyle = "#2b2547";
+    ctx.fillStyle = skin.shoes;
     // Left shoe
     ctx.beginPath();
     ctx.ellipse(-11 * sc, -6 * sc + Math.max(0, legSwing * 0.4), 9 * sc, 6 * sc, 0, 0, Math.PI * 2);
@@ -1651,26 +1858,26 @@
 
     // Fluffy swaying fox tail
     const tailWag = Math.sin(player.runCycle * 0.7) * 8 * sc;
-    ctx.fillStyle = "#ff7824";
+    ctx.fillStyle = skin.furDark;
     ctx.beginPath();
     ctx.ellipse(tailWag * 0.5, -26 * sc, 15 * sc, 20 * sc, tailWag * 0.02, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "#fff7e8";
+    ctx.fillStyle = skin.cheek;
     ctx.beginPath();
     ctx.arc(tailWag * 0.7, -36 * sc, 7 * sc, 0, Math.PI * 2);
     ctx.fill();
 
-    // Explorer Backpack (teal/purple)
-    ctx.fillStyle = "#6f4ef2";
+    // Explorer Backpack
+    ctx.fillStyle = skin.pack;
     ctx.beginPath();
     ctx.roundRect(-18 * sc, -56 * sc, 36 * sc, 30 * sc, 10 * sc);
     ctx.fill();
-    ctx.fillStyle = "#ffd559";
+    ctx.fillStyle = skin.packTrim;
     ctx.fillRect(-12 * sc, -48 * sc, 24 * sc, 5 * sc);
 
     // Fluttering hero scarf
     const scarfWave = Math.sin(runTime * 18) * 6 * sc;
-    ctx.fillStyle = "#ff3b6b";
+    ctx.fillStyle = skin.scarf;
     ctx.beginPath();
     ctx.moveTo(-14 * sc, -56 * sc);
     ctx.quadraticCurveTo(0, -50 * sc, 16 * sc, -54 * sc);
@@ -1679,23 +1886,23 @@
     ctx.closePath();
     ctx.fill();
 
-    // Fox Head (back-3/4 energetic runner silhouette)
-    ctx.fillStyle = "#ff8528";
+    // Fox Head
+    ctx.fillStyle = skin.fur;
     ctx.beginPath();
     ctx.ellipse(0, -72 * sc, 22 * sc, 19 * sc, 0, 0, Math.PI * 2);
     ctx.fill();
 
     // Pointed Fox Ears
     [-1, 1].forEach(side => {
-      ctx.fillStyle = "#ff7824";
+      ctx.fillStyle = skin.furDark;
       ctx.beginPath();
       ctx.moveTo(side * 6 * sc, -86 * sc);
       ctx.lineTo(side * 22 * sc, -104 * sc);
       ctx.lineTo(side * 19 * sc, -76 * sc);
       ctx.closePath();
       ctx.fill();
-      // Ear tip dark accent
-      ctx.fillStyle = "#4d2312";
+      // Ear tip accent
+      ctx.fillStyle = skin.earTip;
       ctx.beginPath();
       ctx.moveTo(side * 15 * sc, -95 * sc);
       ctx.lineTo(side * 22 * sc, -104 * sc);
@@ -1704,15 +1911,15 @@
       ctx.fill();
     });
 
-    // White cheek tufts
-    ctx.fillStyle = "#fff5e4";
+    // Cheek tufts
+    ctx.fillStyle = skin.cheek;
     ctx.beginPath();
     ctx.ellipse(-16 * sc, -66 * sc, 8 * sc, 5 * sc, -0.3, 0, Math.PI * 2);
     ctx.ellipse(16 * sc, -66 * sc, 8 * sc, 5 * sc, 0.3, 0, Math.PI * 2);
     ctx.fill();
 
     // Explorer goggles on forehead
-    ctx.fillStyle = "#24d3ff";
+    ctx.fillStyle = skin.goggles;
     ctx.strokeStyle = "#fff";
     ctx.lineWidth = 2.5 * sc;
     ctx.beginPath();
@@ -1720,6 +1927,24 @@
     ctx.roundRect(2 * sc, -82 * sc, 12 * sc, 8 * sc, 4 * sc);
     ctx.fill();
     ctx.stroke();
+
+    // Floating crown for Golden Legend skin
+    if (skin.id === "golden") {
+      ctx.fillStyle = "#ffe047";
+      ctx.strokeStyle = "#b45309";
+      ctx.lineWidth = 2 * sc;
+      ctx.beginPath();
+      ctx.moveTo(-10 * sc, -92 * sc);
+      ctx.lineTo(-12 * sc, -106 * sc);
+      ctx.lineTo(-4 * sc, -98 * sc);
+      ctx.lineTo(0, -109 * sc);
+      ctx.lineTo(4 * sc, -98 * sc);
+      ctx.lineTo(12 * sc, -106 * sc);
+      ctx.lineTo(10 * sc, -92 * sc);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
 
     // Shield energy bubble
     if (player.shieldActive) {
@@ -1835,6 +2060,7 @@
 
   // Boot
   $("bestScoreStart").textContent = bestScore;
+  syncBankDisplays();
   bindDifficultyStrip();
   buildWorldStrip();
   updateHud();
