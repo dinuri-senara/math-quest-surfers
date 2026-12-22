@@ -149,6 +149,7 @@
         <div class="start-actions">
           <button class="play-btn" id="startBtn" type="button">START RUNNING! 🚀</button>
           <button class="shop-open-btn" id="openShopStartBtn" type="button">🦊 SKINS <span class="shop-bank-pill">🪙 <b id="bankCoinsStart">0</b></span></button>
+          <button class="shop-open-btn report-open-btn" id="openReportStartBtn" type="button">📊 STATS</button>
           <div class="best-badge" id="bestBadge">🏆 BEST: <b id="bestScoreStart">0</b></div>
         </div>
       </div>
@@ -184,6 +185,7 @@
         <p class="go-best" id="goBestLine">🏆 Best Score: 0</p>
         <div class="menu-btn-stack">
           <button class="play-btn" id="playAgainBtn" type="button">RUN AGAIN! 🚀</button>
+          <button class="secondary-btn" id="openReportGoBtn" type="button">📊 MATH REPORT CARD</button>
           <button class="secondary-btn" id="openShopGoBtn" type="button">🦊 SKINS SHOP (🪙 <span id="bankCoinsGo">0</span>)</button>
           <button class="secondary-btn" id="goMenuBtn" type="button">🗺️ CHOOSE WORLD</button>
         </div>
@@ -205,6 +207,45 @@
         <div class="shop-footer">
           <small class="shop-status" id="shopStatus">Pick a skin to equip or unlock!</small>
           <button class="play-btn shop-close-btn" id="closeShopBtn" type="button">DONE ✓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Math Accuracy Report Card Modal -->
+    <div class="screen-overlay" id="reportOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+      <div class="menu-card report-card">
+        <div class="shop-header">
+          <div>
+            <div class="menu-badge">LEARNING ANALYTICS • ප්‍රගති වාර්තාව</div>
+            <h2 id="reportTitle">Math Accuracy Report Card 📊</h2>
+          </div>
+          <div class="accuracy-ring" id="reportOverallRing">
+            <strong id="reportOverallPct">0%</strong>
+            <span>ACCURACY</span>
+          </div>
+        </div>
+
+        <div class="report-summary-row">
+          <div class="report-stat-box">
+            <span>SOLVED</span>
+            <strong id="reportTotalCorrect">0</strong>
+          </div>
+          <div class="report-stat-box">
+            <span>ATTEMPTS</span>
+            <strong id="reportTotalAttempts">0</strong>
+          </div>
+          <div class="report-stat-box">
+            <span>BEST STREAK</span>
+            <strong id="reportBestStreak">🔥 0</strong>
+          </div>
+        </div>
+
+        <div class="report-insights" id="reportInsights"></div>
+        <div class="topic-bars-list" id="topicBarsList"></div>
+
+        <div class="shop-footer">
+          <button class="reset-stats-btn" id="resetStatsBtn" type="button">↻ Reset Stats</button>
+          <button class="play-btn shop-close-btn" id="closeReportBtn" type="button">DONE ✓</button>
         </div>
       </div>
     </div>
