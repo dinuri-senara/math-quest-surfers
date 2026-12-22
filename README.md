@@ -1,0 +1,89 @@
+# 🦊 Math Quest Surfers 🚀
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Canvas](https://img.shields.io/badge/HTML5_Canvas-3D_Perspective-6f4ef2?style=for-the-badge)
+![License: MIT](https://img.shields.io/badge/License-MIT-24c27f?style=for-the-badge)
+
+A **Subway Surfers-style 3D endless runner** bilingual (**English + Sinhala**) mathematics adventure game built with **zero external dependencies** using pure HTML5 Canvas, CSS3 animations, Vanilla JavaScript, and the Web Audio API.
+
+Dash across 3 lanes with **Finn the Fox**, dodge barriers, collect coins & power-ups, and smash through the right math answer gate to level up and transform the world around you!
+
+---
+
+## ✨ Key Features
+
+- **3-Lane 3D-Perspective Endless Runner Engine**: Custom 60fps HTML5 Canvas perspective projection with animated rails, depth-sorted roadside scenery, particles, and screen shake.
+- **Bilingual Math Gates (English + Sinhala)**: Solve math challenges on the fly by switching into the lane of the correct answer portal, complete with a **Hint** button (which also gently slows the approaching gate!).
+- **Animated Level-Up & 7 Transforming Worlds**: Fill your XP bar to trigger a sunburst Level-Up celebration, unlock new Explorer ranks, and seamlessly transform the entire 3D world theme.
+- **Endless Procedural Question Generator**: Starts with 14 curated bilingual quests across 7 math topics, then generates fresh problems dynamically so you can run endlessly.
+- **Arcade Power-Ups & Streaks**: Collect spinning coins (`🪙`), combo multipliers (`🔥`), **Coin Magnets (`🧲`)**, and **Protective Shields (`🛡️`)**.
+- **Built-in Synthesizer SFX**: Web Audio API sound effects for coins, jumps, lane switches, shield blocks, and level-up fanfares (with mute toggle).
+- **Desktop & Mobile Friendly**: Supports keyboard arrows/WASD, touch swipe gestures, and on-screen controls.
+
+---
+
+## 🗺️ Explore 7 Math Worlds
+
+| Level | World | Math Topics | සිංහල මාතෘකා |
+| :---: | :--- | :--- | :--- |
+| 1 | 🌳 **Number Forest** | Addition & Subtraction | එකතු කිරීම හා අඩු කිරීම |
+| 2 | 🏝️ **Times Table Bay** | Multiplication & Division | ගුණ කිරීම හා බෙදීම |
+| 3 | 🍭 **Fraction Land** | Fractions | භාග |
+| 4 | 🪐 **Algebra Space** | Basic Algebra (`x`) | වීජ ගණිතය |
+| 5 | 🏰 **Shape Kingdom** | Area & Perimeter Geometry | ජ්‍යාමිතිය |
+| 6 | ⛰️ **Pattern Peaks** | Number Patterns & Percentages | රටා හා ප්‍රතිශත |
+| 7+ | 🌋 **Power Volcano** | Powers & Order of Operations | ඝාත හා ක්‍රියා අනුපිළිවෙළ |
+
+---
+
+## 🎮 Controls
+
+| Action | Keyboard | Mobile / Touch |
+| :--- | :--- | :--- |
+| **Switch Left / Right Lane** | `←` / `→` or `A` / `D` | Swipe Left / Right or tap `◀` `▶` |
+| **Jump Over Barriers** | `↑`, `W`, or `Space` | Swipe Up or tap `▲ JUMP` |
+| **Pause / Resume** | `P` or `Esc` | Tap `⏸` button |
+| **Show Math Hint (+ Slow-Mo)** | Click `💡 HINT` | Tap `💡 HINT` |
+
+---
+
+## 🚀 Run Locally
+
+No build tools or `npm install` required!
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/<YOUR-USERNAME>/math-quest-surfers.git
+   cd math-quest-surfers
+   ```
+2. **Play:**
+   - Double-click `index.html` to open directly in any modern browser, **or**
+   - Run a local static server (e.g. VS Code Live Server or `npx serve .`).
+
+---
+
+## 🛠️ Tech Stack
+
+- **HTML5** — Semantic structure, accessible HUD overlays, `<canvas>` rendering surface
+- **CSS3** — Glassmorphic arcade HUD, keyframe animations, responsive mobile layout
+- **Vanilla JavaScript (ES6+)** — 3D projection math, physics, procedural math engine, `localStorage` high score persistence
+- **Web Audio API** — Procedural arcade sound effects with zero external audio files
+
+---
+
+## 🗺️ Roadmap (Upcoming Features)
+
+- [ ] Coin Shop & Unlockable Runner Skins
+- [ ] Difficulty Selector (Easy / Normal / Pro)
+- [ ] Per-Topic Math Accuracy Report Card
+- [ ] Progressive Web App (PWA) offline install support
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+Made with curiosity & ✨ by **Dinuri Senara** • *ගණිතය විනෝදයෙන් ඉගෙන ගනිමු!*
