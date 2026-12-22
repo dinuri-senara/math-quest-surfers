@@ -1221,6 +1221,22 @@
       }
     }
 
+    // Custom skin trail sparkles while dashing
+    const activeSkin = getSkin();
+    if (activeSkin.trailColor && Math.random() < dt * 28) {
+      const tPos = project(player.x, PLAYER_Z + 0.01, player.y + 0.14);
+      particles.push({
+        x: tPos.x + (Math.random() - 0.5) * 26 * tPos.scale,
+        y: tPos.y + (Math.random() - 0.5) * 12,
+        vx: (Math.random() - 0.5) * 32,
+        vy: 30 + Math.random() * 40,
+        size: 3 + Math.random() * 3.5,
+        color: activeSkin.trailColor,
+        life: 0.35 + Math.random() * 0.2,
+        maxLife: 0.55
+      });
+    }
+
     // Move scenery
     for (const s of scenery) {
       s.z -= speed * dt;
@@ -1799,6 +1815,7 @@
   function drawFinn() {
     const pos = project(player.x, PLAYER_Z, player.y);
     const sc = pos.scale;
+    const skin = getSkin();
 
     // Blink briefly during invulnerability
     if (invulnTimer > 0 && Math.floor(runTime * 16) % 2 === 0) return;
@@ -1829,7 +1846,7 @@
 
     // Pumping legs (behind body)
     const legSwing = Math.sin(player.runCycle) * 14 * sc;
-    ctx.fillStyle = "#2b2547";
+    ctx.fillStyle = skin.shoes;
     // Left shoe
     ctx.beginPath();
     ctx.ellipse(-11 * sc, -6 * sc + Math.max(0, legSwing * 0.4), 9 * sc, 6 * sc, 0, 0, Math.PI * 2);
@@ -1841,26 +1858,26 @@
 
     // Fluffy swaying fox tail
     const tailWag = Math.sin(player.runCycle * 0.7) * 8 * sc;
-    ctx.fillStyle = "#ff7824";
+    ctx.fillStyle = skin.furDark;
     ctx.beginPath();
     ctx.ellipse(tailWag * 0.5, -26 * sc, 15 * sc, 20 * sc, tailWag * 0.02, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "#fff7e8";
+    ctx.fillStyle = skin.cheek;
     ctx.beginPath();
     ctx.arc(tailWag * 0.7, -36 * sc, 7 * sc, 0, Math.PI * 2);
     ctx.fill();
 
-    // Explorer Backpack (teal/purple)
-    ctx.fillStyle = "#6f4ef2";
+    // Explorer Backpack
+    ctx.fillStyle = skin.pack;
     ctx.beginPath();
     ctx.roundRect(-18 * sc, -56 * sc, 36 * sc, 30 * sc, 10 * sc);
     ctx.fill();
-    ctx.fillStyle = "#ffd559";
+    ctx.fillStyle = skin.packTrim;
     ctx.fillRect(-12 * sc, -48 * sc, 24 * sc, 5 * sc);
 
     // Fluttering hero scarf
     const scarfWave = Math.sin(runTime * 18) * 6 * sc;
-    ctx.fillStyle = "#ff3b6b";
+    ctx.fillStyle = skin.scarf;
     ctx.beginPath();
     ctx.moveTo(-14 * sc, -56 * sc);
     ctx.quadraticCurveTo(0, -50 * sc, 16 * sc, -54 * sc);
@@ -1869,23 +1886,23 @@
     ctx.closePath();
     ctx.fill();
 
-    // Fox Head (back-3/4 energetic runner silhouette)
-    ctx.fillStyle = "#ff8528";
+    // Fox Head
+    ctx.fillStyle = skin.fur;
     ctx.beginPath();
     ctx.ellipse(0, -72 * sc, 22 * sc, 19 * sc, 0, 0, Math.PI * 2);
     ctx.fill();
 
     // Pointed Fox Ears
     [-1, 1].forEach(side => {
-      ctx.fillStyle = "#ff7824";
+      ctx.fillStyle = skin.furDark;
       ctx.beginPath();
       ctx.moveTo(side * 6 * sc, -86 * sc);
       ctx.lineTo(side * 22 * sc, -104 * sc);
       ctx.lineTo(side * 19 * sc, -76 * sc);
       ctx.closePath();
       ctx.fill();
-      // Ear tip dark accent
-      ctx.fillStyle = "#4d2312";
+      // Ear tip accent
+      ctx.fillStyle = skin.earTip;
       ctx.beginPath();
       ctx.moveTo(side * 15 * sc, -95 * sc);
       ctx.lineTo(side * 22 * sc, -104 * sc);
@@ -1894,15 +1911,15 @@
       ctx.fill();
     });
 
-    // White cheek tufts
-    ctx.fillStyle = "#fff5e4";
+    // Cheek tufts
+    ctx.fillStyle = skin.cheek;
     ctx.beginPath();
     ctx.ellipse(-16 * sc, -66 * sc, 8 * sc, 5 * sc, -0.3, 0, Math.PI * 2);
     ctx.ellipse(16 * sc, -66 * sc, 8 * sc, 5 * sc, 0.3, 0, Math.PI * 2);
     ctx.fill();
 
     // Explorer goggles on forehead
-    ctx.fillStyle = "#24d3ff";
+    ctx.fillStyle = skin.goggles;
     ctx.strokeStyle = "#fff";
     ctx.lineWidth = 2.5 * sc;
     ctx.beginPath();
@@ -1910,6 +1927,24 @@
     ctx.roundRect(2 * sc, -82 * sc, 12 * sc, 8 * sc, 4 * sc);
     ctx.fill();
     ctx.stroke();
+
+    // Floating crown for Golden Legend skin
+    if (skin.id === "golden") {
+      ctx.fillStyle = "#ffe047";
+      ctx.strokeStyle = "#b45309";
+      ctx.lineWidth = 2 * sc;
+      ctx.beginPath();
+      ctx.moveTo(-10 * sc, -92 * sc);
+      ctx.lineTo(-12 * sc, -106 * sc);
+      ctx.lineTo(-4 * sc, -98 * sc);
+      ctx.lineTo(0, -109 * sc);
+      ctx.lineTo(4 * sc, -98 * sc);
+      ctx.lineTo(12 * sc, -106 * sc);
+      ctx.lineTo(10 * sc, -92 * sc);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
 
     // Shield energy bubble
     if (player.shieldActive) {
