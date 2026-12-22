@@ -883,6 +883,44 @@
     playSfx("lane");
   }
 
+  function renderTrophyRoom() {
+    syncBadgeCounts();
+    const grid = $("badgesGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    ACHIEVEMENTS.forEach(badge => {
+      const isUnlocked = unlockedBadges.has(badge.id);
+      const card = document.createElement("div");
+      card.className = "badge-card " + (isUnlocked ? "unlocked" : "locked");
+      card.innerHTML = `
+        <div class="badge-medal">${isUnlocked ? badge.icon : "🔒"}</div>
+        <div class="badge-info">
+          <b>${badge.title}</b>
+          <small>${badge.desc}</small>
+          <span class="badge-tag">${isUnlocked ? "✓ UNLOCKED" : `🪙 +${badge.reward} REWARD`}</span>
+        </div>
+      `;
+      grid.append(card);
+    });
+    const note = $("trophyFooterNote");
+    if (note) {
+      note.textContent = unlockedBadges.size === ACHIEVEMENTS.length
+        ? "👑 Incredible! You unlocked every single Math Quest badge!"
+        : `Unlock ${ACHIEVEMENTS.length - unlockedBadges.size} more badge(s) to become a Trophy Champion!`;
+    }
+  }
+
+  function openTrophyRoom() {
+    checkAchievements();
+    renderTrophyRoom();
+    $("trophyOverlay").hidden = false;
+    playSfx("lane");
+  }
+
+  function closeTrophyRoom() {
+    $("trophyOverlay").hidden = true;
+  }
+
   function pulseHud(id, cls = "pop", ms = 480) {
     const el = $(id);
     if (!el) return;
@@ -1316,6 +1354,13 @@
   $("resetStatsBtn").addEventListener("click", resetMathStats);
   $("reportOverlay").addEventListener("click", e => {
     if (e.target === $("reportOverlay")) closeReportCard();
+  });
+
+  $("openTrophyStartBtn").addEventListener("click", openTrophyRoom);
+  $("openTrophyGoBtn").addEventListener("click", openTrophyRoom);
+  $("closeTrophyBtn").addEventListener("click", closeTrophyRoom);
+  $("trophyOverlay").addEventListener("click", e => {
+    if (e.target === $("trophyOverlay")) closeTrophyRoom();
   });
 
   $("pauseBtn").addEventListener("click", () => {
@@ -2309,6 +2354,7 @@
   // Boot
   $("bestScoreStart").textContent = bestScore;
   syncBankDisplays();
+  syncBadgeCounts();
   bindDifficultyStrip();
   buildWorldStrip();
   updateHud();
