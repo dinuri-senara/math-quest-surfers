@@ -477,6 +477,38 @@
     syncBankDisplays();
   }
 
+  let mathStats = { topics: {}, bestStreak: 0 };
+  try {
+    const savedStats = JSON.parse(localStorage.getItem("mqs_stats") || "null");
+    if (savedStats && typeof savedStats === "object") {
+      mathStats = {
+        topics: savedStats.topics && typeof savedStats.topics === "object" ? savedStats.topics : {},
+        bestStreak: Number(savedStats.bestStreak || 0)
+      };
+    }
+  } catch (_) {
+    // ignore corrupted storage
+  }
+
+  function saveMathStats() {
+    localStorage.setItem("mqs_stats", JSON.stringify(mathStats));
+  }
+
+  function recordMathAttempt(topic, isCorrect) {
+    const key = topic || "MATH";
+    if (!mathStats.topics[key]) {
+      mathStats.topics[key] = { correct: 0, total: 0 };
+    }
+    mathStats.topics[key].total += 1;
+    if (isCorrect) {
+      mathStats.topics[key].correct += 1;
+      if (streak > mathStats.bestStreak) {
+        mathStats.bestStreak = streak;
+      }
+    }
+    saveMathStats();
+  }
+
   // Track & timing
   let trackOffset = 0;
   let runTime = 0;
@@ -1331,6 +1363,7 @@
           // CORRECT GATE SMASHED!
           solvedCount++;
           streak++;
+          recordMathAttempt(q.topic, true);
           const xpGain = 25 + (streak >= 2 ? 5 : 0);
           const coinGain = 10;
           addCoins(coinGain);
@@ -1362,6 +1395,7 @@
           }
         } else {
           // WRONG GATE
+          recordMathAttempt(q.topic, false);
           activeGate = null;
           nextGateCooldown = 2.7;
           takeHit(`Wrong Gate! Answer was ${q.a}`, q.explain);
