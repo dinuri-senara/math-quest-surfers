@@ -1,0 +1,20 @@
+{
+  "name": "Math Quest Adventure",
+  "short_name": "Math Quest",
+  "description": "An interactive 3D-perspective endless runner bilingual (English/Sinhala) math adventure game.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#141936",
+  "theme_color": "#6f4ef2",
+  "categories": ["education", "games"],
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

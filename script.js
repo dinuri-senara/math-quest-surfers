@@ -477,6 +477,38 @@
     syncBankDisplays();
   }
 
+  let mathStats = { topics: {}, bestStreak: 0 };
+  try {
+    const savedStats = JSON.parse(localStorage.getItem("mqs_stats") || "null");
+    if (savedStats && typeof savedStats === "object") {
+      mathStats = {
+        topics: savedStats.topics && typeof savedStats.topics === "object" ? savedStats.topics : {},
+        bestStreak: Number(savedStats.bestStreak || 0)
+      };
+    }
+  } catch (_) {
+    // ignore corrupted storage
+  }
+
+  function saveMathStats() {
+    localStorage.setItem("mqs_stats", JSON.stringify(mathStats));
+  }
+
+  function recordMathAttempt(topic, isCorrect) {
+    const key = topic || "MATH";
+    if (!mathStats.topics[key]) {
+      mathStats.topics[key] = { correct: 0, total: 0 };
+    }
+    mathStats.topics[key].total += 1;
+    if (isCorrect) {
+      mathStats.topics[key].correct += 1;
+      if (streak > mathStats.bestStreak) {
+        mathStats.bestStreak = streak;
+      }
+    }
+    saveMathStats();
+  }
+
   // Track & timing
   let trackOffset = 0;
   let runTime = 0;
@@ -688,6 +720,82 @@
   function closeShop() {
     $("shopOverlay").hidden = true;
     syncBankDisplays();
+  }
+
+  function renderReportCard() {
+    const entries = Object.entries(mathStats.topics).map(([topic, data]) => {
+      const total = Number(data.total || 0);
+      const correct = Number(data.correct || 0);
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      return { topic, correct, total, pct };
+    });
+
+    const totalCorrect = entries.reduce((sum, e) => sum + e.correct, 0);
+    const totalAttempts = entries.reduce((sum, e) => sum + e.total, 0);
+    const overallPct = totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
+
+    $("reportOverallPct").textContent = `${overallPct}%`;
+    $("reportTotalCorrect").textContent = totalCorrect;
+    $("reportTotalAttempts").textContent = totalAttempts;
+    $("reportBestStreak").textContent = `🔥 ${mathStats.bestStreak}`;
+
+    const insightsEl = $("reportInsights");
+    const listEl = $("topicBarsList");
+    insightsEl.innerHTML = "";
+    listEl.innerHTML = "";
+
+    if (entries.length === 0) {
+      listEl.innerHTML = `<div class="report-empty">🏃 Start a run and smash through Math Gates to unlock your personal accuracy report!<br>ගණිත දොරටු හරහා දුවලා ඔයාගේ ප්‍රගතිය බලන්න!</div>`;
+      return;
+    }
+
+    const sortedByAcc = [...entries].sort((a, b) => b.pct - a.pct || b.correct - a.correct);
+    const strongest = sortedByAcc[0];
+    const weakest = sortedByAcc[sortedByAcc.length - 1];
+
+    insightsEl.innerHTML = `
+      <div class="insight-chip strong">🌟 Strongest: <b>${strongest.topic}</b> (${strongest.pct}%)</div>
+      ${weakest.topic !== strongest.topic && weakest.pct < 100
+        ? `<div class="insight-chip practice">💪 Practice Next: <b>${weakest.topic}</b> (${weakest.pct}%)</div>`
+        : `<div class="insight-chip strong">🏆 Amazing! Keep climbing worlds!</div>`}
+    `;
+
+    sortedByAcc.forEach(item => {
+      const tier = item.pct >= 80 ? "high" : item.pct >= 50 ? "mid" : "low";
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      row.innerHTML = `
+        <div class="topic-row-head">
+          <span>${item.topic}</span>
+          <small>${item.correct} / ${item.total} (${item.pct}%)</small>
+        </div>
+        <div class="topic-bar-track">
+          <div class="topic-bar-fill ${tier}" style="width: 0%"></div>
+        </div>
+      `;
+      listEl.append(row);
+      requestAnimationFrame(() => {
+        const fill = row.querySelector(".topic-bar-fill");
+        if (fill) fill.style.width = `${item.pct}%`;
+      });
+    });
+  }
+
+  function openReportCard() {
+    renderReportCard();
+    $("reportOverlay").hidden = false;
+    playSfx("lane");
+  }
+
+  function closeReportCard() {
+    $("reportOverlay").hidden = true;
+  }
+
+  function resetMathStats() {
+    mathStats = { topics: {}, bestStreak: 0 };
+    saveMathStats();
+    renderReportCard();
+    playSfx("lane");
   }
 
   function pulseHud(id, cls = "pop", ms = 480) {
@@ -1116,6 +1224,14 @@
     if (e.target === $("shopOverlay")) closeShop();
   });
 
+  $("openReportStartBtn").addEventListener("click", openReportCard);
+  $("openReportGoBtn").addEventListener("click", openReportCard);
+  $("closeReportBtn").addEventListener("click", closeReportCard);
+  $("resetStatsBtn").addEventListener("click", resetMathStats);
+  $("reportOverlay").addEventListener("click", e => {
+    if (e.target === $("reportOverlay")) closeReportCard();
+  });
+
   $("pauseBtn").addEventListener("click", () => {
     if (state === "playing") {
       state = "paused";
@@ -1331,6 +1447,7 @@
           // CORRECT GATE SMASHED!
           solvedCount++;
           streak++;
+          recordMathAttempt(q.topic, true);
           const xpGain = 25 + (streak >= 2 ? 5 : 0);
           const coinGain = 10;
           addCoins(coinGain);
@@ -1362,6 +1479,7 @@
           }
         } else {
           // WRONG GATE
+          recordMathAttempt(q.topic, false);
           activeGate = null;
           nextGateCooldown = 2.7;
           takeHit(`Wrong Gate! Answer was ${q.a}`, q.explain);
@@ -2047,7 +2165,46 @@
   }
 
   // ==========================================================
-  // 10. MAIN ANIMATION LOOP
+  // 10. PWA REGISTRATION & INSTALL PROMPT
+  // ==========================================================
+  let deferredInstallPrompt = null;
+  const installBtn = $("installAppBtn");
+
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (installBtn) installBtn.hidden = false;
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try {
+        await deferredInstallPrompt.userChoice;
+      } catch (_) {
+        // ignore dismissal
+      }
+      deferredInstallPrompt = null;
+      installBtn.hidden = true;
+    });
+  }
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    if (installBtn) installBtn.hidden = true;
+  });
+
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {
+        // service worker optional in restricted contexts
+      });
+    });
+  }
+
+  // ==========================================================
+  // 11. MAIN ANIMATION LOOP
   // ==========================================================
   let lastTs = performance.now();
   function loop(ts) {

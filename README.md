@@ -23,8 +23,10 @@ Dash across 3 lanes with **Finn the Fox**, dodge barriers, collect coins & power
 - **Endless Procedural Question Generator**: Starts with 14 curated bilingual quests across 7 math topics, then generates fresh problems dynamically so you can run endlessly.
 - **Arcade Power-Ups & Streaks**: Collect spinning coins (`🪙`), combo multipliers (`🔥`), **Coin Magnets (`🧲`)**, and **Protective Shields (`🛡️`)**.
 - **Built-in Synthesizer SFX**: Web Audio API sound effects for coins, jumps, lane switches, shield blocks, and level-up fanfares (with mute toggle).
+- **Math Accuracy Report Card (`📊`)**: Tracks per-topic accuracy and best streaks in `localStorage`, displaying animated progress bars, strongest topic highlights, and practice recommendations.
 - **Runner Skins Shop**: Collect persistent coins (`🪙`) across runs to unlock & equip **🦊 Classic Finn**, **❄️ Frost Fox**, **🚀 Cyber Astro**, and **👑 Golden Legend** (with custom glowing trail particles & crown!).
 - **3 Difficulty Modes**: Choose between **🌱 Easy** (4 hearts, calm pace), **⚡ Normal** (3 hearts, balanced), and **🔥 Pro** (2 hearts, fast pace, `1.5x` score bonus).
+- **Offline PWA Support (`📲`)**: Installable as a standalone app on mobile and desktop with custom SVG icon, Web App Manifest, and Service Worker offline caching.
 - **Desktop & Mobile Friendly**: Supports keyboard arrows/WASD, touch swipe gestures, and on-screen controls.
 
 ---
@@ -82,8 +84,9 @@ No build tools or `npm install` required!
 
 - [x] Coin Shop & Unlockable Runner Skins
 - [x] Difficulty Selector (Easy / Normal / Pro)
-- [ ] Per-Topic Math Accuracy Report Card
-- [ ] Progressive Web App (PWA) offline install support
+- [x] Per-Topic Math Accuracy Report Card
+- [x] Progressive Web App (PWA) offline install support
+- [ ] Achievements & Badges Trophy Room 🏆
 
 ---
 
