@@ -1,4 +1,4 @@
-# 🦊 Math Quest Surfers 🚀
+# 🦊 Math Quest Adventure 🚀
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
@@ -6,7 +6,7 @@
 ![Canvas](https://img.shields.io/badge/HTML5_Canvas-3D_Perspective-6f4ef2?style=for-the-badge)
 ![License: MIT](https://img.shields.io/badge/License-MIT-24c27f?style=for-the-badge)
 
-A **Subway Surfers-style 3D endless runner** bilingual (**English + Sinhala**) mathematics adventure game built with **zero external dependencies** using pure HTML5 Canvas, CSS3 animations, Vanilla JavaScript, and the Web Audio API.
+An interactive **3D-perspective endless runner** bilingual (**English + Sinhala**) mathematics adventure game built with **zero external dependencies** using pure HTML5 Canvas, CSS3 animations, Vanilla JavaScript, and the Web Audio API.
 
 Dash across 3 lanes with **Finn the Fox**, dodge barriers, collect coins & power-ups, and smash through the right math answer gate to level up and transform the world around you!
 
@@ -55,8 +55,8 @@ No build tools or `npm install` required!
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/<YOUR-USERNAME>/math-quest-surfers.git
-   cd math-quest-surfers
+   git clone https://github.com/<YOUR-USERNAME>/math-quest-adventure.git
+   cd math-quest-adventure
    ```
 2. **Play:**
    - Double-click `index.html` to open directly in any modern browser, **or**

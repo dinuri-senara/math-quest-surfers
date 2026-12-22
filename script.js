@@ -1267,7 +1267,7 @@
       ctx.fillRect(p.x - p.trackHalfW * 0.96, p.groundY - h * 0.5, p.trackHalfW * 1.92, h);
     }
 
-    // 3-lane glowing subway rails + lane dividers
+    // 3-lane glowing track rails + lane dividers
     [-1, 0, 1].forEach(lane => {
       const f = project(lane, 1.0);
       const n = project(lane, -0.02);
@@ -1670,7 +1670,7 @@
     ctx.ellipse(16 * sc, -66 * sc, 8 * sc, 5 * sc, 0.3, 0, Math.PI * 2);
     ctx.fill();
 
-    // Goggles on forehead (Subway Surfers runner vibe!)
+    // Explorer goggles on forehead
     ctx.fillStyle = "#24d3ff";
     ctx.strokeStyle = "#fff";
     ctx.lineWidth = 2.5 * sc;
