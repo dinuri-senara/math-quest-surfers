@@ -154,6 +154,7 @@
           <button class="play-btn" id="startBtn" type="button">START RUNNING! 🚀</button>
           <button class="shop-open-btn" id="openShopStartBtn" type="button">🦊 SKINS <span class="shop-bank-pill">🪙 <b id="bankCoinsStart">0</b></span></button>
           <button class="shop-open-btn report-open-btn" id="openReportStartBtn" type="button">📊 STATS</button>
+          <button class="shop-open-btn trophy-open-btn" id="openTrophyStartBtn" type="button">🏆 <span id="badgeCountStart">0/8</span></button>
           <button class="shop-open-btn install-app-btn" id="installAppBtn" type="button" hidden>📲 INSTALL</button>
           <div class="best-badge" id="bestBadge">🏆 BEST: <b id="bestScoreStart">0</b></div>
         </div>
@@ -190,6 +191,7 @@
         <p class="go-best" id="goBestLine">🏆 Best Score: 0</p>
         <div class="menu-btn-stack">
           <button class="play-btn" id="playAgainBtn" type="button">RUN AGAIN! 🚀</button>
+          <button class="secondary-btn" id="openTrophyGoBtn" type="button">🏆 TROPHY ROOM (<span id="badgeCountGo">0/8</span>)</button>
           <button class="secondary-btn" id="openReportGoBtn" type="button">📊 MATH REPORT CARD</button>
           <button class="secondary-btn" id="openShopGoBtn" type="button">🦊 SKINS SHOP (🪙 <span id="bankCoinsGo">0</span>)</button>
           <button class="secondary-btn" id="goMenuBtn" type="button">🗺️ CHOOSE WORLD</button>
@@ -252,6 +254,38 @@
           <button class="reset-stats-btn" id="resetStatsBtn" type="button">↻ Reset Stats</button>
           <button class="play-btn shop-close-btn" id="closeReportBtn" type="button">DONE ✓</button>
         </div>
+      </div>
+    </div>
+
+    <!-- Trophy Room Achievements Modal -->
+    <div class="screen-overlay" id="trophyOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="trophyTitle">
+      <div class="menu-card trophy-card">
+        <div class="shop-header">
+          <div>
+            <div class="menu-badge">TROPHY ROOM • ජයග්‍රහණ පදක්කම්</div>
+            <h2 id="trophyTitle">Explorer Achievements 🏆</h2>
+          </div>
+          <div class="trophy-counter" id="trophyCounter">
+            <strong id="trophyCountText">0 / 8</strong>
+            <span>UNLOCKED</span>
+          </div>
+        </div>
+        <p class="menu-sub">Unlock badges by solving math gates, building streaks, and exploring all 7 worlds (+10 🪙 each!).</p>
+        <div class="badges-grid" id="badgesGrid"></div>
+        <div class="shop-footer">
+          <small class="shop-status" id="trophyFooterNote">Keep running to collect every badge!</small>
+          <button class="play-btn shop-close-btn" id="closeTrophyBtn" type="button">DONE ✓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Achievement Unlocked Toast -->
+    <div class="achievement-toast" id="achievementToast" hidden role="status" aria-live="polite">
+      <span class="ach-icon" id="achToastIcon">🏆</span>
+      <div class="ach-body">
+        <span class="ach-eyebrow">ACHIEVEMENT UNLOCKED! • +10 🪙</span>
+        <strong id="achToastTitle">First Gate Smashed</strong>
+        <small id="achToastDesc">Solve your very first Math Gate</small>
       </div>
     </div>
 
