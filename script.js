@@ -342,13 +342,18 @@
 
   const XP_PER_LEVEL = 50;
   const PLAYER_Z = 0.095;
-  const MAX_HEARTS = 3;
+  const DIFFICULTIES = {
+    easy: { label: "EASY", icon: "🌱", hearts: 4, speedMult: 0.78, gateSpeedMult: 0.56, obstacleFreq: 1.25, scoreMult: 1.0 },
+    normal: { label: "NORMAL", icon: "⚡", hearts: 3, speedMult: 1.0, gateSpeedMult: 0.66, obstacleFreq: 1.0, scoreMult: 1.0 },
+    pro: { label: "PRO", icon: "🔥", hearts: 2, speedMult: 1.24, gateSpeedMult: 0.78, obstacleFreq: 0.82, scoreMult: 1.5 }
+  };
 
   let W = window.innerWidth;
   let H = window.innerHeight;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
   let state = "menu"; // "menu" | "playing" | "paused" | "levelup" | "gameover"
+  let selectedDifficulty = DIFFICULTIES[localStorage.getItem("mqs_diff")] ? localStorage.getItem("mqs_diff") : "normal";
   let selectedStartWorld = 0;
   let worldIndex = 0;
   let level = 1;
@@ -358,8 +363,12 @@
   let coins = 0;
   let streak = 0;
   let solvedCount = 0;
-  let hearts = MAX_HEARTS;
+  let hearts = DIFFICULTIES[selectedDifficulty].hearts;
   let bestScore = Number(localStorage.getItem("mqs_best") || 0);
+
+  function getDifficulty() {
+    return DIFFICULTIES[selectedDifficulty] || DIFFICULTIES.normal;
+  }
 
   // Track & timing
   let trackOffset = 0;
@@ -474,6 +483,30 @@
     });
   }
 
+  function bindDifficultyStrip() {
+    const buttons = document.querySelectorAll(".diff-btn");
+    const syncSelected = () => {
+      buttons.forEach(btn => {
+        const isSelected = btn.dataset.diff === selectedDifficulty;
+        btn.classList.toggle("selected", isSelected);
+        btn.setAttribute("aria-checked", String(isSelected));
+      });
+    };
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.diff;
+        if (!DIFFICULTIES[key]) return;
+        selectedDifficulty = key;
+        localStorage.setItem("mqs_diff", key);
+        hearts = getDifficulty().hearts;
+        syncSelected();
+        updateHud();
+        playSfx("lane");
+      });
+    });
+    syncSelected();
+  }
+
   function pulseHud(id, cls = "pop", ms = 480) {
     const el = $(id);
     if (!el) return;
@@ -485,7 +518,13 @@
 
   function updateHud() {
     const w = WORLDS[worldIndex % WORLDS.length];
-    $("heartsPill").textContent = "❤️".repeat(Math.max(0, hearts)) + "🖤".repeat(Math.max(0, MAX_HEARTS - hearts));
+    const diff = getDifficulty();
+    $("heartsPill").textContent = "❤️".repeat(Math.max(0, hearts)) + "🖤".repeat(Math.max(0, diff.hearts - hearts));
+    const diffEl = $("hudDifficulty");
+    if (diffEl) {
+      diffEl.textContent = `${diff.icon} ${diff.label}`;
+      diffEl.className = `hud-pill diff-badge ${selectedDifficulty}`;
+    }
     $("hudLevel").textContent = level;
     $("hudWorldName").textContent = `${w.icon} ${w.name}`;
     const xpInLevel = xp % XP_PER_LEVEL;
@@ -653,7 +692,7 @@
     coins = 0;
     streak = 0;
     solvedCount = 0;
-    hearts = MAX_HEARTS;
+    hearts = getDifficulty().hearts;
     usedCurated.clear();
 
     player.lane = 0;
@@ -700,7 +739,7 @@
 
     coins += 15;
     let healed = false;
-    if (hearts < MAX_HEARTS) {
+    if (hearts < getDifficulty().hearts) {
       hearts++;
       healed = true;
     }
@@ -754,7 +793,8 @@
     $("goBadge").textContent = isNewBest ? "🌟 NEW HIGH SCORE!" : "RUN COMPLETE!";
     $("goFox").textContent = solvedCount >= 6 ? "🏆" : "🦊";
     $("goTitle").textContent = solvedCount >= 6 ? "Super Math Runner!" : "Great Effort, Explorer!";
-    $("goSubtitle").textContent = `You reached Level ${level} (${WORLDS[worldIndex].icon} ${WORLDS[worldIndex].name})!`;
+    const diff = getDifficulty();
+    $("goSubtitle").textContent = `${diff.icon} ${diff.label} Mode • Level ${level} (${WORLDS[worldIndex].icon} ${WORLDS[worldIndex].name})!`;
     $("goScore").textContent = finalScore;
     $("goLevel").textContent = level;
     $("goCoins").textContent = coins;
@@ -949,11 +989,12 @@
 
     if (state !== "playing") return;
 
-    // Speed scales gently with level, eases slightly during active Math Gate for readability
+    // Speed scales gently with level and selected difficulty, eases slightly during active Math Gate
+    const diff = getDifficulty();
     const levelSpeedBonus = Math.min(0.16, (level - 1) * 0.02);
-    let speed = baseRunSpeed + levelSpeedBonus;
+    let speed = (baseRunSpeed + levelSpeedBonus) * diff.speedMult;
     if (activeGate) {
-      speed *= 0.66; // readable gate approach speed
+      speed *= diff.gateSpeedMult; // readable gate approach speed
       if (slowMoTimer > 0) speed *= 0.62;
     }
     if (boostTimer > 0) {
@@ -968,7 +1009,7 @@
     // Distance & score
     const mult = Math.min(5, 1 + Math.floor(streak / 2));
     distance += speed * dt * 60;
-    score += speed * dt * 35 * mult;
+    score += speed * dt * 35 * mult * diff.scoreMult;
     trackOffset = (trackOffset + speed * dt * 2.2) % 1;
 
     // Player physics
@@ -1016,7 +1057,7 @@
     obstacleCooldown -= dt;
     if (obstacleCooldown <= 0) {
       spawnBarrierOrPowerup();
-      obstacleCooldown = Math.max(0.85, 1.55 - level * 0.06) + Math.random() * 0.5;
+      obstacleCooldown = (Math.max(0.85, 1.55 - level * 0.06) + Math.random() * 0.5) * diff.obstacleFreq;
     }
 
     // Update entities (coins, barriers, power-ups)
@@ -1087,7 +1128,7 @@
           const xpGain = 25 + (streak >= 2 ? 5 : 0);
           const coinGain = 10;
           coins += coinGain;
-          score += 120 * Math.min(5, 1 + Math.floor(streak / 2));
+          score += Math.round(120 * Math.min(5, 1 + Math.floor(streak / 2)) * diff.scoreMult);
           player.cheerTimer = 0.7;
           boostTimer = 0.75;
 
@@ -1794,6 +1835,7 @@
 
   // Boot
   $("bestScoreStart").textContent = bestScore;
+  bindDifficultyStrip();
   buildWorldStrip();
   updateHud();
   requestAnimationFrame(loop);
