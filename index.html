@@ -18,6 +18,7 @@
     <header class="hud-top" id="hudTop" hidden>
       <div class="hud-left">
         <div class="hud-pill hearts-pill" id="heartsPill" title="Lives">❤️❤️❤️</div>
+        <div class="hud-pill diff-badge normal" id="hudDifficulty" title="Difficulty">⚡ NORMAL</div>
         <div class="hud-pill level-pill" id="levelPill">
           <div class="lvl-circle" id="lvlCircle">
             <span>LV</span>
@@ -118,6 +119,22 @@
             <p class="menu-sub si">ලේන් 3 අතර මාරු වෙමින් කාසි එකතු කරලා, නිවැරදි ගණිත දොරටුවෙන් පැනලා ලෝක 7ම ජයගන්න!
             </p>
           </div>
+        </div>
+
+        <div class="world-strip-label">DIFFICULTY MODE / අපහසුතා මට්ටම</div>
+        <div class="diff-strip" id="diffStrip" role="radiogroup" aria-label="Select difficulty">
+          <button class="diff-btn easy" type="button" data-diff="easy">
+            <span>🌱 Easy</span>
+            <small>4 ❤️ • Calm Pace</small>
+          </button>
+          <button class="diff-btn normal selected" type="button" data-diff="normal">
+            <span>⚡ Normal</span>
+            <small>3 ❤️ • Balanced</small>
+          </button>
+          <button class="diff-btn pro" type="button" data-diff="pro">
+            <span>🔥 Pro</span>
+            <small>2 ❤️ • 1.5x Score</small>
+          </button>
         </div>
 
         <div class="world-strip-label">CHOOSE STARTING WORLD / ලෝකය තෝරන්න</div>
