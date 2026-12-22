@@ -494,6 +494,90 @@
     localStorage.setItem("mqs_stats", JSON.stringify(mathStats));
   }
 
+  const ACHIEVEMENTS = [
+    { id: "first_gate", icon: "🎯", title: "First Gate Smashed", desc: "Solve your very first Math Gate • පළමු ප්‍රශ්නය විසඳන්න", reward: 10 },
+    { id: "streak_5", icon: "🔥", title: "Hot Streak", desc: "Reach a 5-answer streak • එක දිගට උත්තර 5ක් හරි යන්න", reward: 10 },
+    { id: "coins_50", icon: "🪙", title: "Coin Collector", desc: "Hold 50+ coins in your Coin Bank • කාසි 50+ එකතු කරන්න", reward: 10 },
+    { id: "world_3", icon: "🍭", title: "World Hopper", desc: "Reach Level 3 (Fraction Land) • මට්ටම 3ට යන්න", reward: 10 },
+    { id: "skin_unlock", icon: "🦊", title: "Style Icon", desc: "Unlock any custom Finn skin • අලුත් skin එකක් unlock කරන්න", reward: 10 },
+    { id: "pro_500", icon: "⚡", title: "Pro Challenger", desc: "Score 500+ in Pro Mode • Pro mode එකේ ලකුණු 500+", reward: 10 },
+    { id: "solved_15", icon: "🧠", title: "Math Whiz", desc: "Solve 15 total Math Gates • මුළු ප්‍රශ්න 15ක් විසඳන්න", reward: 10 },
+    { id: "volcano_7", icon: "👑", title: "Math Quest Legend", desc: "Reach Level 7 (Power Volcano) • මට්ටම 7 ජයගන්න", reward: 10 }
+  ];
+
+  let unlockedBadges = new Set();
+  try {
+    const savedBadges = JSON.parse(localStorage.getItem("mqs_badges") || "[]");
+    if (Array.isArray(savedBadges)) savedBadges.forEach(id => unlockedBadges.add(id));
+  } catch (_) {
+    // ignore corrupted storage
+  }
+
+  function saveBadges() {
+    localStorage.setItem("mqs_badges", JSON.stringify(Array.from(unlockedBadges)));
+  }
+
+  function syncBadgeCounts() {
+    const label = `${unlockedBadges.size}/${ACHIEVEMENTS.length}`;
+    if ($("badgeCountStart")) $("badgeCountStart").textContent = label;
+    if ($("badgeCountGo")) $("badgeCountGo").textContent = label;
+    if ($("trophyCountText")) $("trophyCountText").textContent = `${unlockedBadges.size} / ${ACHIEVEMENTS.length}`;
+  }
+
+  function getTotalSolvedLifetime() {
+    return Object.values(mathStats.topics).reduce((sum, t) => sum + Number(t.correct || 0), 0);
+  }
+
+  const toastQueue = [];
+  let showingAchToast = false;
+
+  function drainAchievementQueue() {
+    if (showingAchToast || toastQueue.length === 0) return;
+    showingAchToast = true;
+    const badge = toastQueue.shift();
+    const el = $("achievementToast");
+    if (!el) {
+      showingAchToast = false;
+      return;
+    }
+    $("achToastIcon").textContent = badge.icon;
+    $("achToastTitle").textContent = badge.title;
+    $("achToastDesc").textContent = badge.desc;
+    el.hidden = false;
+    playSfx("power");
+    setTimeout(() => {
+      el.hidden = true;
+      showingAchToast = false;
+      setTimeout(drainAchievementQueue, 240);
+    }, 3100);
+  }
+
+  function unlockAchievement(id) {
+    if (unlockedBadges.has(id)) return;
+    const badge = ACHIEVEMENTS.find(a => a.id === id);
+    if (!badge) return;
+    unlockedBadges.add(id);
+    saveBadges();
+    bankCoins += badge.reward;
+    saveShopState();
+    syncBankDisplays();
+    syncBadgeCounts();
+    toastQueue.push(badge);
+    drainAchievementQueue();
+  }
+
+  function checkAchievements() {
+    const lifetimeSolved = getTotalSolvedLifetime();
+    if (solvedCount >= 1 || lifetimeSolved >= 1) unlockAchievement("first_gate");
+    if (streak >= 5 || mathStats.bestStreak >= 5) unlockAchievement("streak_5");
+    if (bankCoins >= 50) unlockAchievement("coins_50");
+    if (level >= 3) unlockAchievement("world_3");
+    if (unlockedSkins.size > 1) unlockAchievement("skin_unlock");
+    if (selectedDifficulty === "pro" && score >= 500) unlockAchievement("pro_500");
+    if (lifetimeSolved >= 15) unlockAchievement("solved_15");
+    if (level >= 7) unlockAchievement("volcano_7");
+  }
+
   function recordMathAttempt(topic, isCorrect) {
     const key = topic || "MATH";
     if (!mathStats.topics[key]) {
@@ -696,6 +780,7 @@
           equippedSkinId = skin.id;
           saveShopState();
           renderShop();
+          checkAchievements();
           spawnConfetti(32);
           $("shopStatus").textContent = `🎉 Unlocked & equipped ${skin.name}!`;
           playSfx("levelup");
@@ -796,6 +881,44 @@
     saveMathStats();
     renderReportCard();
     playSfx("lane");
+  }
+
+  function renderTrophyRoom() {
+    syncBadgeCounts();
+    const grid = $("badgesGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    ACHIEVEMENTS.forEach(badge => {
+      const isUnlocked = unlockedBadges.has(badge.id);
+      const card = document.createElement("div");
+      card.className = "badge-card " + (isUnlocked ? "unlocked" : "locked");
+      card.innerHTML = `
+        <div class="badge-medal">${isUnlocked ? badge.icon : "🔒"}</div>
+        <div class="badge-info">
+          <b>${badge.title}</b>
+          <small>${badge.desc}</small>
+          <span class="badge-tag">${isUnlocked ? "✓ UNLOCKED" : `🪙 +${badge.reward} REWARD`}</span>
+        </div>
+      `;
+      grid.append(card);
+    });
+    const note = $("trophyFooterNote");
+    if (note) {
+      note.textContent = unlockedBadges.size === ACHIEVEMENTS.length
+        ? "👑 Incredible! You unlocked every single Math Quest badge!"
+        : `Unlock ${ACHIEVEMENTS.length - unlockedBadges.size} more badge(s) to become a Trophy Champion!`;
+    }
+  }
+
+  function openTrophyRoom() {
+    checkAchievements();
+    renderTrophyRoom();
+    $("trophyOverlay").hidden = false;
+    playSfx("lane");
+  }
+
+  function closeTrophyRoom() {
+    $("trophyOverlay").hidden = true;
   }
 
   function pulseHud(id, cls = "pop", ms = 480) {
@@ -1052,6 +1175,7 @@
     state = "levelup";
     worldFlashAlpha = 0.85;
     updateHud();
+    checkAchievements();
     spawnConfetti(50);
     playSfx("levelup");
   }
@@ -1230,6 +1354,13 @@
   $("resetStatsBtn").addEventListener("click", resetMathStats);
   $("reportOverlay").addEventListener("click", e => {
     if (e.target === $("reportOverlay")) closeReportCard();
+  });
+
+  $("openTrophyStartBtn").addEventListener("click", openTrophyRoom);
+  $("openTrophyGoBtn").addEventListener("click", openTrophyRoom);
+  $("closeTrophyBtn").addEventListener("click", closeTrophyRoom);
+  $("trophyOverlay").addEventListener("click", e => {
+    if (e.target === $("trophyOverlay")) closeTrophyRoom();
   });
 
   $("pauseBtn").addEventListener("click", () => {
@@ -1477,6 +1608,7 @@
           if (newLvl > oldLvl) {
             triggerLevelUp(level + 1);
           }
+          checkAchievements();
         } else {
           // WRONG GATE
           recordMathAttempt(q.topic, false);
@@ -1501,6 +1633,10 @@
       f.life -= dt;
     }
     floatingTexts = floatingTexts.filter(f => f.life > 0);
+
+    if (selectedDifficulty === "pro" && score >= 500 && !unlockedBadges.has("pro_500")) {
+      checkAchievements();
+    }
 
     updateHud();
   }
@@ -2218,6 +2354,7 @@
   // Boot
   $("bestScoreStart").textContent = bestScore;
   syncBankDisplays();
+  syncBadgeCounts();
   bindDifficultyStrip();
   buildWorldStrip();
   updateHud();
