@@ -23,6 +23,7 @@ Dash across 3 lanes with **Finn the Fox**, dodge barriers, collect coins & power
 - **Endless Procedural Question Generator**: Starts with 14 curated bilingual quests across 7 math topics, then generates fresh problems dynamically so you can run endlessly.
 - **Arcade Power-Ups & Streaks**: Collect spinning coins (`🪙`), combo multipliers (`🔥`), **Coin Magnets (`🧲`)**, and **Protective Shields (`🛡️`)**.
 - **Built-in Synthesizer SFX**: Web Audio API sound effects for coins, jumps, lane switches, shield blocks, and level-up fanfares (with mute toggle).
+- **Runner Skins Shop**: Collect persistent coins (`🪙`) across runs to unlock & equip **🦊 Classic Finn**, **❄️ Frost Fox**, **🚀 Cyber Astro**, and **👑 Golden Legend** (with custom glowing trail particles & crown!).
 - **3 Difficulty Modes**: Choose between **🌱 Easy** (4 hearts, calm pace), **⚡ Normal** (3 hearts, balanced), and **🔥 Pro** (2 hearts, fast pace, `1.5x` score bonus).
 - **Desktop & Mobile Friendly**: Supports keyboard arrows/WASD, touch swipe gestures, and on-screen controls.
 
@@ -79,7 +80,7 @@ No build tools or `npm install` required!
 
 ## 🗺️ Roadmap (Upcoming Features)
 
-- [ ] Coin Shop & Unlockable Runner Skins
+- [x] Coin Shop & Unlockable Runner Skins
 - [x] Difficulty Selector (Easy / Normal / Pro)
 - [ ] Per-Topic Math Accuracy Report Card
 - [ ] Progressive Web App (PWA) offline install support
