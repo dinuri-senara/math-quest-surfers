@@ -5,6 +5,9 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Canvas](https://img.shields.io/badge/HTML5_Canvas-3D_Perspective-6f4ef2?style=for-the-badge)
 ![License: MIT](https://img.shields.io/badge/License-MIT-24c27f?style=for-the-badge)
+[![Live Demo](https://img.shields.io/badge/Play_Live-GitHub_Pages-ff8c24?style=for-the-badge&logo=github)](https://dinuri-senara.github.io/math-quest-surfers/)
+
+> 🎮 **Play Live Now:** https://dinuri-senara.github.io/math-quest-surfers/
 
 An interactive **3D-perspective endless runner** bilingual (**English + Sinhala**) mathematics adventure game built with **zero external dependencies** using pure HTML5 Canvas, CSS3 animations, Vanilla JavaScript, and the Web Audio API.
 
@@ -20,6 +23,7 @@ Dash across 3 lanes with **Finn the Fox**, dodge barriers, collect coins & power
 - **Endless Procedural Question Generator**: Starts with 14 curated bilingual quests across 7 math topics, then generates fresh problems dynamically so you can run endlessly.
 - **Arcade Power-Ups & Streaks**: Collect spinning coins (`🪙`), combo multipliers (`🔥`), **Coin Magnets (`🧲`)**, and **Protective Shields (`🛡️`)**.
 - **Built-in Synthesizer SFX**: Web Audio API sound effects for coins, jumps, lane switches, shield blocks, and level-up fanfares (with mute toggle).
+- **3 Difficulty Modes**: Choose between **🌱 Easy** (4 hearts, calm pace), **⚡ Normal** (3 hearts, balanced), and **🔥 Pro** (2 hearts, fast pace, `1.5x` score bonus).
 - **Desktop & Mobile Friendly**: Supports keyboard arrows/WASD, touch swipe gestures, and on-screen controls.
 
 ---
@@ -55,8 +59,8 @@ No build tools or `npm install` required!
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/<YOUR-USERNAME>/math-quest-adventure.git
-   cd math-quest-adventure
+   git clone https://github.com/dinuri-senara/math-quest-surfers.git
+   cd math-quest-surfers
    ```
 2. **Play:**
    - Double-click `index.html` to open directly in any modern browser, **or**
@@ -76,7 +80,7 @@ No build tools or `npm install` required!
 ## 🗺️ Roadmap (Upcoming Features)
 
 - [ ] Coin Shop & Unlockable Runner Skins
-- [ ] Difficulty Selector (Easy / Normal / Pro)
+- [x] Difficulty Selector (Easy / Normal / Pro)
 - [ ] Per-Topic Math Accuracy Report Card
 - [ ] Progressive Web App (PWA) offline install support
 
