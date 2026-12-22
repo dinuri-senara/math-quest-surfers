@@ -2165,7 +2165,46 @@
   }
 
   // ==========================================================
-  // 10. MAIN ANIMATION LOOP
+  // 10. PWA REGISTRATION & INSTALL PROMPT
+  // ==========================================================
+  let deferredInstallPrompt = null;
+  const installBtn = $("installAppBtn");
+
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (installBtn) installBtn.hidden = false;
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try {
+        await deferredInstallPrompt.userChoice;
+      } catch (_) {
+        // ignore dismissal
+      }
+      deferredInstallPrompt = null;
+      installBtn.hidden = true;
+    });
+  }
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    if (installBtn) installBtn.hidden = true;
+  });
+
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {
+        // service worker optional in restricted contexts
+      });
+    });
+  }
+
+  // ==========================================================
+  // 11. MAIN ANIMATION LOOP
   // ==========================================================
   let lastTs = performance.now();
   function loop(ts) {
