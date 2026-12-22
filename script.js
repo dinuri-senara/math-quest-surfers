@@ -494,6 +494,40 @@
     localStorage.setItem("mqs_stats", JSON.stringify(mathStats));
   }
 
+  const ACHIEVEMENTS = [
+    { id: "first_gate", icon: "🎯", title: "First Gate Smashed", desc: "Solve your very first Math Gate • පළමු ප්‍රශ්නය විසඳන්න", reward: 10 },
+    { id: "streak_5", icon: "🔥", title: "Hot Streak", desc: "Reach a 5-answer streak • එක දිගට උත්තර 5ක් හරි යන්න", reward: 10 },
+    { id: "coins_50", icon: "🪙", title: "Coin Collector", desc: "Hold 50+ coins in your Coin Bank • කාසි 50+ එකතු කරන්න", reward: 10 },
+    { id: "world_3", icon: "🍭", title: "World Hopper", desc: "Reach Level 3 (Fraction Land) • මට්ටම 3ට යන්න", reward: 10 },
+    { id: "skin_unlock", icon: "🦊", title: "Style Icon", desc: "Unlock any custom Finn skin • අලුත් skin එකක් unlock කරන්න", reward: 10 },
+    { id: "pro_500", icon: "⚡", title: "Pro Challenger", desc: "Score 500+ in Pro Mode • Pro mode එකේ ලකුණු 500+", reward: 10 },
+    { id: "solved_15", icon: "🧠", title: "Math Whiz", desc: "Solve 15 total Math Gates • මුළු ප්‍රශ්න 15ක් විසඳන්න", reward: 10 },
+    { id: "volcano_7", icon: "👑", title: "Math Quest Legend", desc: "Reach Level 7 (Power Volcano) • මට්ටම 7 ජයගන්න", reward: 10 }
+  ];
+
+  let unlockedBadges = new Set();
+  try {
+    const savedBadges = JSON.parse(localStorage.getItem("mqs_badges") || "[]");
+    if (Array.isArray(savedBadges)) savedBadges.forEach(id => unlockedBadges.add(id));
+  } catch (_) {
+    // ignore corrupted storage
+  }
+
+  function saveBadges() {
+    localStorage.setItem("mqs_badges", JSON.stringify(Array.from(unlockedBadges)));
+  }
+
+  function syncBadgeCounts() {
+    const label = `${unlockedBadges.size}/${ACHIEVEMENTS.length}`;
+    if ($("badgeCountStart")) $("badgeCountStart").textContent = label;
+    if ($("badgeCountGo")) $("badgeCountGo").textContent = label;
+    if ($("trophyCountText")) $("trophyCountText").textContent = `${unlockedBadges.size} / ${ACHIEVEMENTS.length}`;
+  }
+
+  function getTotalSolvedLifetime() {
+    return Object.values(mathStats.topics).reduce((sum, t) => sum + Number(t.correct || 0), 0);
+  }
+
   function recordMathAttempt(topic, isCorrect) {
     const key = topic || "MATH";
     if (!mathStats.topics[key]) {
