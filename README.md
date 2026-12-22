@@ -26,6 +26,7 @@ Dash across 3 lanes with **Finn the Fox**, dodge barriers, collect coins & power
 - **Math Accuracy Report Card (`📊`)**: Tracks per-topic accuracy and best streaks in `localStorage`, displaying animated progress bars, strongest topic highlights, and practice recommendations.
 - **Runner Skins Shop**: Collect persistent coins (`🪙`) across runs to unlock & equip **🦊 Classic Finn**, **❄️ Frost Fox**, **🚀 Cyber Astro**, and **👑 Golden Legend** (with custom glowing trail particles & crown!).
 - **3 Difficulty Modes**: Choose between **🌱 Easy** (4 hearts, calm pace), **⚡ Normal** (3 hearts, balanced), and **🔥 Pro** (2 hearts, fast pace, `1.5x` score bonus).
+- **Offline PWA Support (`📲`)**: Installable as a standalone app on mobile and desktop with custom SVG icon, Web App Manifest, and Service Worker offline caching.
 - **Desktop & Mobile Friendly**: Supports keyboard arrows/WASD, touch swipe gestures, and on-screen controls.
 
 ---
@@ -84,7 +85,8 @@ No build tools or `npm install` required!
 - [x] Coin Shop & Unlockable Runner Skins
 - [x] Difficulty Selector (Easy / Normal / Pro)
 - [x] Per-Topic Math Accuracy Report Card
-- [ ] Progressive Web App (PWA) offline install support
+- [x] Progressive Web App (PWA) offline install support
+- [ ] Achievements & Badges Trophy Room 🏆
 
 ---
 
