@@ -1,17 +1,17 @@
 {
-  "name": "Math Quest Adventure",
+  "name": "Math Quest Adventure • 算数クエスト",
   "short_name": "Math Quest",
-  "description": "An interactive 3D-perspective endless runner bilingual (English/Sinhala) math adventure game.",
+  "description": "An anime-styled 3D-perspective endless runner bilingual (English/Sinhala) math adventure game featuring 4 playable anime heroes.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#141936",
-  "theme_color": "#6f4ef2",
+  "background_color": "#18142b",
+  "theme_color": "#ff3358",
   "categories": ["education", "games"],
   "icons": [
     {
-      "src": "./assets/icon.svg",
+      "src": "./assets/anime-sora.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

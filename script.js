@@ -799,6 +799,8 @@
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
   let state = "menu"; // "menu" | "playing" | "paused" | "levelup" | "gameover"
+  const LANG_MODES = ["both", "en", "si"];
+  let langMode = LANG_MODES.includes(localStorage.getItem("mqs_lang")) ? localStorage.getItem("mqs_lang") : "both";
   let selectedDifficulty = DIFFICULTIES[localStorage.getItem("mqs_diff")] ? localStorage.getItem("mqs_diff") : "normal";
   let selectedStartWorld = 0;
   let worldIndex = 0;
@@ -854,6 +856,36 @@
     if ($("heroJpTag")) $("heroJpTag").textContent = hero.jpName;
     if ($("heroNameTag")) $("heroNameTag").textContent = hero.shortName;
     if ($("qHeroName")) $("qHeroName").textContent = hero.shortName;
+  }
+
+  function formatHintForLang(hintText) {
+    if (!hintText || langMode === "both" || !hintText.includes(" / ")) return hintText;
+    const [enPart, siPart] = hintText.split(" / ");
+    return langMode === "si" ? (siPart || enPart) : enPart;
+  }
+
+  function applyLanguageMode() {
+    document.body.dataset.lang = langMode;
+    const labels = {
+      both: { start: "🌐 EN + සිං", hud: "EN+සිං" },
+      en: { start: "🌐 ENGLISH", hud: "EN" },
+      si: { start: "🌐 සිංහල", hud: "සිංහල" }
+    };
+    const lbl = labels[langMode] || labels.both;
+    if ($("langToggleBtn")) $("langToggleBtn").textContent = lbl.start;
+    if ($("hudLangBtn")) $("hudLangBtn").textContent = lbl.hud;
+    if (activeGate && activeGate.question) {
+      $("qHintBox").textContent = "💡 " + formatHintForLang(activeGate.question.hint);
+    }
+    updateHud();
+  }
+
+  function cycleLanguageMode() {
+    const nextIdx = (LANG_MODES.indexOf(langMode) + 1) % LANG_MODES.length;
+    langMode = LANG_MODES[nextIdx];
+    localStorage.setItem("mqs_lang", langMode);
+    applyLanguageMode();
+    playSfx("lane");
   }
 
   function addCoins(amount) {
@@ -1351,7 +1383,7 @@
       diffEl.className = `hud-pill diff-badge ${selectedDifficulty}`;
     }
     $("hudLevel").textContent = level;
-    $("hudWorldName").textContent = `${w.icon} ${w.name}`;
+    $("hudWorldName").textContent = langMode === "si" ? `${w.icon} ${w.si}` : `${w.icon} ${w.name}`;
     const xpInLevel = xp % XP_PER_LEVEL;
     $("hudXpText").textContent = `${xpInLevel}/${XP_PER_LEVEL} XP`;
     $("hudXpBar").style.width = `${(xpInLevel / XP_PER_LEVEL) * 100}%`;
@@ -1488,7 +1520,7 @@
     $("qText").textContent = q.q;
     $("qSinhala").textContent = q.si;
     $("qHintBox").hidden = true;
-    $("qHintBox").textContent = "💡 " + q.hint;
+    $("qHintBox").textContent = "💡 " + formatHintForLang(q.hint);
     $("questionHud").hidden = false;
   }
 
@@ -1835,6 +1867,9 @@
     $("hudTop").hidden = true;
     $("startOverlay").hidden = false;
   });
+
+  if ($("langToggleBtn")) $("langToggleBtn").addEventListener("click", cycleLanguageMode);
+  if ($("hudLangBtn")) $("hudLangBtn").addEventListener("click", cycleLanguageMode);
 
   $("soundBtn").addEventListener("click", () => {
     soundEnabled = !soundEnabled;
@@ -2917,6 +2952,6 @@
   syncBadgeCounts();
   bindDifficultyStrip();
   buildWorldStrip();
-  updateHud();
+  applyLanguageMode();
   requestAnimationFrame(loop);
 })();
