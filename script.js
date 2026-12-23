@@ -715,6 +715,14 @@
       jpName: "そら",
       avatar: "assets/anime-sora.svg",
       desc: "Shonen speed runner with crimson jacket • ප්‍රධාන වීරයා",
+      abilityName: "Sky Boost",
+      abilityTag: "★ +15% SCORE",
+      abilityDetail: "+15% Score Bonus on every run",
+      scoreMult: 1.15,
+      gateSpeedBonus: 1.0,
+      magnetMult: 1.0,
+      boostMult: 1.0,
+      startShield: false,
       icon: "★",
       cost: 0,
       hair: "#1d4ed8",
@@ -736,6 +744,14 @@
       jpName: "ゆき",
       avatar: "assets/anime-yuki.svg",
       desc: "Cool frost heroine with icy aura trail • හිම වීරවරිය",
+      abilityName: "Frost Focus",
+      abilityTag: "❄ +22% GATE SLOW-MO",
+      abilityDetail: "Math Gates approach 22% slower",
+      scoreMult: 1.0,
+      gateSpeedBonus: 0.78,
+      magnetMult: 1.0,
+      boostMult: 1.0,
+      startShield: false,
       icon: "❄",
       cost: 30,
       hair: "#e6f7ff",
@@ -757,6 +773,14 @@
       jpName: "かい",
       avatar: "assets/anime-kai.svg",
       desc: "Mecha pilot runner with neon cyber trail • සයිබර් නියමුවා",
+      abilityName: "Hyper Magnet",
+      abilityTag: "⚡ 2x MAGNET & BOOST",
+      abilityDetail: "2x Magnet duration & 1.5x Boost",
+      scoreMult: 1.0,
+      gateSpeedBonus: 1.0,
+      magnetMult: 2.0,
+      boostMult: 1.5,
+      startShield: false,
       icon: "⚡",
       cost: 60,
       hair: "#1e2447",
@@ -778,6 +802,14 @@
       jpName: "ひかり",
       avatar: "assets/anime-hikari.svg",
       desc: "Radiant golden champion with star sparks • තරු ශූරිය",
+      abilityName: "Star Aegis",
+      abilityTag: "♛ FREE START SHIELD",
+      abilityDetail: "Starts every stage with Barrier Shield",
+      scoreMult: 1.0,
+      gateSpeedBonus: 1.0,
+      magnetMult: 1.0,
+      boostMult: 1.0,
+      startShield: true,
       icon: "♛",
       cost: 100,
       hair: "#ffcf33",
@@ -855,7 +887,9 @@
     });
     if ($("heroJpTag")) $("heroJpTag").textContent = hero.jpName;
     if ($("heroNameTag")) $("heroNameTag").textContent = hero.shortName;
+    if ($("heroSkillBadge")) $("heroSkillBadge").textContent = hero.abilityTag;
     if ($("qHeroName")) $("qHeroName").textContent = hero.shortName;
+    if ($("heroPassiveChip")) $("heroPassiveChip").textContent = `${hero.shortName}: ${hero.abilityTag}`;
   }
 
   function formatHintForLang(hintText) {
@@ -1195,9 +1229,10 @@
       card.innerHTML = `
         <div class="skin-preview"><img src="${skin.avatar}" alt="${skin.name}"></div>
         <div class="skin-card-body">
-          <span class="skin-jp">${skin.jpName}</span>
+          <span class="skin-jp">${skin.jpName} • ${skin.abilityName}</span>
           <b>${skin.name}</b>
           <small>${skin.desc}</small>
+          <span class="skin-ability">${skin.abilityTag}</span>
           <span class="skin-action ${actionClass}">${actionText}</span>
         </div>
       `;
@@ -1392,8 +1427,9 @@
     const mult = Math.min(5, 1 + Math.floor(streak / 2));
     $("hudStreak").textContent = `x${mult}`;
 
-    const hasPower = player.magnetTimer > 0 || player.shieldActive;
-    $("powerupBar").hidden = !hasPower;
+    const hero = getSkin();
+    if ($("heroPassiveChip")) $("heroPassiveChip").textContent = `${hero.shortName}: ${hero.abilityTag}`;
+    $("powerupBar").hidden = state !== "playing";
     $("magnetChip").hidden = player.magnetTimer <= 0;
     if (player.magnetTimer > 0) $("magnetTimer").textContent = `${Math.ceil(player.magnetTimer)}s`;
     $("shieldChip").hidden = !player.shieldActive;
@@ -1592,8 +1628,9 @@
     player.tilt = 0;
     player.cheerTimer = 0;
     player.stumbleTimer = 0;
+    const hero = getSkin();
     player.magnetTimer = 0;
-    player.shieldActive = false;
+    player.shieldActive = Boolean(hero.startShield);
 
     entities = [];
     activeGate = null;
@@ -1660,7 +1697,9 @@
     if (state !== "levelup") return;
     $("levelUpOverlay").hidden = true;
     state = "playing";
-    boostTimer = 1.6;
+    const hero = getSkin();
+    boostTimer = 1.6 * (hero.boostMult || 1.0);
+    if (hero.startShield) player.shieldActive = true;
     player.cheerTimer = 1.0;
     nextGateCooldown = 1.8;
     invulnTimer = 1.5;
@@ -1908,10 +1947,11 @@
 
     // Speed scales gently with level and selected difficulty, eases slightly during active Math Gate
     const diff = getDifficulty();
+    const hero = getSkin();
     const levelSpeedBonus = Math.min(0.10, (level - 1) * 0.012);
     let speed = (baseRunSpeed + levelSpeedBonus) * diff.speedMult;
     if (activeGate) {
-      speed *= diff.gateSpeedMult; // readable gate approach speed
+      speed *= diff.gateSpeedMult * (hero.gateSpeedBonus || 1.0); // readable gate approach speed + Yuki Frost Focus
       if (slowMoTimer > 0) speed *= 0.62;
     }
     if (boostTimer > 0) {
@@ -1925,8 +1965,9 @@
 
     // Distance & score
     const mult = Math.min(5, 1 + Math.floor(streak / 2));
+    const heroScoreMult = hero.scoreMult || 1.0;
     distance += speed * dt * 60;
-    score += speed * dt * 35 * mult * diff.scoreMult;
+    score += speed * dt * 35 * mult * diff.scoreMult * heroScoreMult;
     trackOffset = (trackOffset + speed * dt * 2.2) % 1;
 
     // Player physics
@@ -2010,7 +2051,7 @@
         if (zDist < 0.048 && laneDist < 0.44 && yDist < 0.55) {
           e.collected = true;
           addCoins(1);
-          score += 10 * mult;
+          score += Math.round(10 * mult * heroScoreMult);
           playSfx("coin");
           pulseHud("coinPill");
           const pos = project(e.x, e.z, e.y + 0.25);
@@ -2023,9 +2064,10 @@
           playSfx("power");
           const pos = project(e.lane, e.z, 0.35);
           if (e.type === "magnet") {
-            player.magnetTimer = 9;
+            const magSec = Math.round(9 * (hero.magnetMult || 1.0));
+            player.magnetTimer = magSec;
             spawnBurst(pos.x, pos.y, "#ff5c8a", 18);
-            spawnFloat("🧲 MAGNET!", pos.x, pos.y - 20, "#ff99b8");
+            spawnFloat(`MAGNET ${magSec}s!`, pos.x, pos.y - 20, "#ff99b8");
           } else {
             player.shieldActive = true;
             spawnBurst(pos.x, pos.y, "#38f3ff", 18);
@@ -2062,9 +2104,9 @@
           const xpGain = 25 + (streak >= 2 ? 5 : 0);
           const coinGain = 10;
           addCoins(coinGain);
-          score += Math.round(120 * Math.min(5, 1 + Math.floor(streak / 2)) * diff.scoreMult);
+          score += Math.round(120 * Math.min(5, 1 + Math.floor(streak / 2)) * diff.scoreMult * heroScoreMult);
           player.cheerTimer = 0.7;
-          boostTimer = 0.75;
+          boostTimer = 0.75 * (hero.boostMult || 1.0);
 
           const oldLvl = Math.floor(xp / XP_PER_LEVEL);
           xp += xpGain;

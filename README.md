@@ -91,7 +91,7 @@ No build tools or `npm install` required!
 - [x] 70+ Curated & 56 Procedural Math Question Templates + Anti-Repeat Engine
 - [x] Bilingual Language Toggle (`EN+සිං` / `EN` / `සිංහල`)
 - [x] Difficulty Selector, Accuracy Report Card, Trophy Hall & Offline PWA
-- [ ] Unique Passive Hero Abilities (Sora, Yuki, Kai, Hikari)
+- [x] Unique Passive Hero Abilities (Sora, Yuki, Kai, Hikari)
 - [ ] Procedural Anime Arcade Background Music (BGM)
 - [ ] World-End Anime Math Boss Battles & Reactions
 - [ ] Overhead Barriers & Slide/Duck Mechanics (`↓`)
