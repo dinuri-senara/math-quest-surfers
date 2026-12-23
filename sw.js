@@ -1,11 +1,15 @@
-const CACHE_NAME = "math-quest-adventure-v3";
+const CACHE_NAME = "math-quest-adventure-v4";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./style.css",
   "./script.js",
   "./manifest.json",
-  "./assets/icon.svg"
+  "./assets/icon.svg",
+  "./assets/anime-sora.svg",
+  "./assets/anime-yuki.svg",
+  "./assets/anime-kai.svg",
+  "./assets/anime-hikari.svg"
 ];
 
 self.addEventListener("install", event => {

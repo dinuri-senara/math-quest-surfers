@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260" role="img" aria-label="Hikari - Star Legend Anime Heroine">
+  <defs>
+    <linearGradient id="hikBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff8d6"/>
+      <stop offset="100%" stop-color="#ffcf5c"/>
+    </linearGradient>
+    <pattern id="hikDots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="2.2" fill="#e63946" opacity="0.16"/>
+    </pattern>
+    <linearGradient id="hikHair" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#fff07c"/>
+      <stop offset="55%" stop-color="#ffbe26"/>
+      <stop offset="100%" stop-color="#e87a00"/>
+    </linearGradient>
+    <linearGradient id="hikEye" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b593c"/>
+      <stop offset="50%" stop-color="#19c47f"/>
+      <stop offset="100%" stop-color="#b4ffd9"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="260" height="260" fill="url(#hikBg)"/>
+  <rect width="260" height="260" fill="url(#hikDots)"/>
+  <polygon points="0,200 260,120 260,260 0,260" fill="#ff3b5c" opacity="0.18"/>
+
+  <!-- Flowing Golden Champion Hair (Back) -->
+  <path d="M56 90 C32 135 28 195 46 244 L94 220 L166 220 L214 244 C232 195 228 135 204 90 C188 46 164 34 130 34 C96 34 72 46 56 90 Z"
+        fill="url(#hikHair)" stroke="#18142b" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Royal Crimson & Gold Hero Cape + Jacket -->
+  <path d="M46 260 C54 206 78 184 108 180 L152 180 C182 184 206 206 214 260 Z"
+        fill="#d92647" stroke="#18142b" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Gold Cape Mantle -->
+  <path d="M62 204 C92 224 168 224 198 204 L184 182 L76 182 Z"
+        fill="#fffaf0" stroke="#18142b" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M72 206 C100 220 160 220 188 206" fill="none" stroke="#ffbe1a" stroke-width="5" stroke-linecap="round"/>
+  <!-- Star Crest Brooch -->
+  <polygon points="130,192 134,202 145,202 136,208 139,219 130,212 121,219 124,208 115,202 126,202"
+           fill="#ffd026" stroke="#18142b" stroke-width="2.8" stroke-linejoin="round"/>
+
+  <!-- Neck -->
+  <path d="M115 165 L115 189 C124 196 136 196 145 189 L145 165 Z" fill="#ffe6d0" stroke="#18142b" stroke-width="4"/>
+
+  <!-- Anime Face -->
+  <path d="M80 102 C80 144 94 162 123 175 C127 177 133 177 137 175 C166 162 180 144 180 102 C180 72 158 58 130 58 C102 58 80 72 80 102 Z"
+        fill="#ffead8" stroke="#18142b" stroke-width="4.5" stroke-linejoin="round"/>
+  <ellipse cx="96" cy="143" rx="9" ry="4.5" fill="#ff6b8a" opacity="0.38"/>
+  <ellipse cx="164" cy="143" rx="9" ry="4.5" fill="#ff6b8a" opacity="0.38"/>
+
+  <!-- Sparkling Emerald Anime Eyes -->
+  <g>
+    <ellipse cx="104" cy="126" rx="14.5" ry="15.5" fill="#ffffff" stroke="#18142b" stroke-width="2.5"/>
+    <ellipse cx="106" cy="127" rx="10" ry="12.5" fill="url(#hikEye)" stroke="#18142b" stroke-width="2"/>
+    <ellipse cx="106" cy="128" rx="4.4" ry="5.8" fill="#18142b"/>
+    <circle cx="101" cy="121" r="4.2" fill="#ffffff"/>
+    <circle cx="111" cy="134" r="2.2" fill="#ffffff"/>
+    <path d="M87 120 C95 107 113 108 120 119" fill="none" stroke="#18142b" stroke-width="5.2" stroke-linecap="round"/>
+    <path d="M90 104 C100 100 110 101 118 106" fill="none" stroke="#18142b" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+  <g>
+    <ellipse cx="156" cy="126" rx="14.5" ry="15.5" fill="#ffffff" stroke="#18142b" stroke-width="2.5"/>
+    <ellipse cx="154" cy="127" rx="10" ry="12.5" fill="url(#hikEye)" stroke="#18142b" stroke-width="2"/>
+    <ellipse cx="154" cy="128" rx="4.4" ry="5.8" fill="#18142b"/>
+    <circle cx="149" cy="121" r="4.2" fill="#ffffff"/>
+    <circle cx="159" cy="134" r="2.2" fill="#ffffff"/>
+    <path d="M140 119 C147 108 165 107 173 120" fill="none" stroke="#18142b" stroke-width="5.2" stroke-linecap="round"/>
+    <path d="M170 104 C160 100 150 101 142 106" fill="none" stroke="#18142b" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Nose & Joyful Hero Smile -->
+  <circle cx="130" cy="142" r="1.6" fill="#c98870"/>
+  <path d="M116 154 C124 166 138 166 146 154 C138 156 124 156 116 154 Z"
+        fill="#ff758f" stroke="#18142b" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M121 155 L141 155" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Radiant Golden Bangs & Side Locks -->
+  <path d="M74 110 C74 70 96 46 130 46 C164 46 186 70 186 110 L182 172 L166 148 L170 96 L154 114 L142 84 L130 115 L118 84 L106 114 L90 96 L94 148 L78 172 Z"
+        fill="url(#hikHair)" stroke="#18142b" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M92 75 C112 65 148 65 168 75" fill="none" stroke="#fffbe0" stroke-width="5.2" stroke-linecap="round"/>
+
+  <!-- Golden Crown Tiara -->
+  <path d="M100 54 L108 32 L120 46 L130 24 L140 46 L152 32 L160 54 Z"
+        fill="#ffd026" stroke="#18142b" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="130" cy="43" r="4.5" fill="#ff3b5c" stroke="#18142b" stroke-width="2"/>
+
+  <!-- Star Sparkle -->
+  <path d="M36 44 L40 30 L44 44 L58 48 L44 52 L40 66 L36 52 L22 48 Z"
+        fill="#ffffff" stroke="#18142b" stroke-width="2.6" stroke-linejoin="round"/>
+</svg>

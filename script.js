@@ -710,74 +710,86 @@
   const SKINS = [
     {
       id: "classic",
-      name: "Classic Finn",
-      desc: "Original forest fox explorer • මුල් චරිතය",
-      icon: "🦊",
+      name: "Sora • Sky Striker",
+      shortName: "SORA",
+      jpName: "そら",
+      avatar: "assets/anime-sora.svg",
+      desc: "Shonen speed runner with crimson jacket • ප්‍රධාන වීරයා",
+      icon: "★",
       cost: 0,
-      swatch: "linear-gradient(135deg, #ffb347, #ff6b24)",
-      fur: "#ff8528",
-      furDark: "#ff7824",
-      earTip: "#4d2312",
-      cheek: "#fff5e4",
-      pack: "#6f4ef2",
-      packTrim: "#ffd559",
-      scarf: "#ff3b6b",
-      goggles: "#24d3ff",
-      shoes: "#2b2547",
+      hair: "#1d4ed8",
+      hairShade: "#102a7a",
+      hairAccent: "#ff3358",
+      hairStyle: "spiky",
+      jacket: "#ff3358",
+      jacketTrim: "#fffaf0",
+      pants: "#1f2544",
+      scarf: "#ffd026",
+      goggles: "#1cc5ff",
+      shoes: "#ff3358",
       trailColor: null
     },
     {
       id: "frost",
-      name: "Frost Fox",
-      desc: "Arctic snow dasher with icy trail • හිම හිවලා",
-      icon: "❄️",
+      name: "Yuki • Frost Blade",
+      shortName: "YUKI",
+      jpName: "ゆき",
+      avatar: "assets/anime-yuki.svg",
+      desc: "Cool frost heroine with icy aura trail • හිම වීරවරිය",
+      icon: "❄",
       cost: 30,
-      swatch: "linear-gradient(135deg, #9be7ff, #3b82f6)",
-      fur: "#dff6ff",
-      furDark: "#9ad9f8",
-      earTip: "#1e5ea8",
-      cheek: "#ffffff",
-      pack: "#2563eb",
-      packTrim: "#a5f3fc",
-      scarf: "#06b6d4",
-      goggles: "#fde047",
-      shoes: "#1e3a8a",
-      trailColor: "#8ceeff"
+      hair: "#e6f7ff",
+      hairShade: "#8cd6ff",
+      hairAccent: "#00b4ff",
+      hairStyle: "long",
+      jacket: "#1966d2",
+      jacketTrim: "#ffffff",
+      pants: "#182447",
+      scarf: "#00d2ff",
+      goggles: "#ffffff",
+      shoes: "#00b4ff",
+      trailColor: "#7ceeff"
     },
     {
       id: "astro",
-      name: "Cyber Astro",
-      desc: "Neon space voyager with plasma trail • අභ්‍යවකාශ වීරයා",
-      icon: "🚀",
+      name: "Kai • Cyber Drift",
+      shortName: "KAI",
+      jpName: "かい",
+      avatar: "assets/anime-kai.svg",
+      desc: "Mecha pilot runner with neon cyber trail • සයිබර් නියමුවා",
+      icon: "⚡",
       cost: 60,
-      swatch: "linear-gradient(135deg, #a855f7, #38bdf8)",
-      fur: "#7c3aed",
-      furDark: "#5b21b6",
-      earTip: "#38f3ff",
-      cheek: "#e9d5ff",
-      pack: "#0f172a",
-      packTrim: "#38f3ff",
-      scarf: "#f43f5e",
-      goggles: "#facc15",
-      shoes: "#0ea5e9",
-      trailColor: "#c084fc"
+      hair: "#1e2447",
+      hairShade: "#0e1129",
+      hairAccent: "#00f5d4",
+      hairStyle: "cyber",
+      jacket: "#1b2240",
+      jacketTrim: "#ff3358",
+      pants: "#11152b",
+      scarf: "#00f5d4",
+      goggles: "#00f5d4",
+      shoes: "#ff3358",
+      trailColor: "#00f5d4"
     },
     {
       id: "golden",
-      name: "Golden Legend",
-      desc: "Shimmering champion with gold sparkles • රන් වීරයා",
-      icon: "👑",
+      name: "Hikari • Star Legend",
+      shortName: "HIKARI",
+      jpName: "ひかり",
+      avatar: "assets/anime-hikari.svg",
+      desc: "Radiant golden champion with star sparks • තරු ශූරිය",
+      icon: "♛",
       cost: 100,
-      swatch: "linear-gradient(135deg, #fff176, #f59e0b)",
-      fur: "#ffca28",
-      furDark: "#f59e0b",
-      earTip: "#92400e",
-      cheek: "#fffbeb",
-      pack: "#b91c1c",
-      packTrim: "#fde047",
-      scarf: "#fef08a",
-      goggles: "#38f3ff",
-      shoes: "#78350f",
+      hair: "#ffcf33",
+      hairShade: "#e68a00",
+      hairAccent: "#fff4a3",
+      hairStyle: "legend",
+      jacket: "#d92647",
+      jacketTrim: "#ffd026",
+      pants: "#2b1636",
+      scarf: "#fffaf0",
+      goggles: "#ffd026",
+      shoes: "#d92647",
       trailColor: "#ffe066"
     }
   ];
@@ -829,6 +841,21 @@
     if ($("shopCoins")) $("shopCoins").textContent = bankCoins;
   }
 
+  function syncHeroPortraits() {
+    const hero = getSkin();
+    const imgIds = ["heroPortraitImg", "qHeroAvatar", "luHeroImg", "pauseHeroImg", "goHeroImg"];
+    imgIds.forEach(id => {
+      const el = $(id);
+      if (el) {
+        el.src = hero.avatar;
+        el.alt = hero.name;
+      }
+    });
+    if ($("heroJpTag")) $("heroJpTag").textContent = hero.jpName;
+    if ($("heroNameTag")) $("heroNameTag").textContent = hero.shortName;
+    if ($("qHeroName")) $("qHeroName").textContent = hero.shortName;
+  }
+
   function addCoins(amount) {
     coins += amount;
     bankCoins += amount;
@@ -858,7 +885,7 @@
     { id: "streak_5", icon: "🔥", title: "Hot Streak", desc: "Reach a 5-answer streak • එක දිගට උත්තර 5ක් හරි යන්න", reward: 10 },
     { id: "coins_50", icon: "🪙", title: "Coin Collector", desc: "Hold 50+ coins in your Coin Bank • කාසි 50+ එකතු කරන්න", reward: 10 },
     { id: "world_3", icon: "🍭", title: "World Hopper", desc: "Reach Level 3 (Fraction Land) • මට්ටම 3ට යන්න", reward: 10 },
-    { id: "skin_unlock", icon: "🦊", title: "Style Icon", desc: "Unlock any custom Finn skin • අලුත් skin එකක් unlock කරන්න", reward: 10 },
+    { id: "skin_unlock", icon: "★", title: "Hero Collector", desc: "Unlock any anime runner hero • අලුත් චරිතයක් unlock කරන්න", reward: 10 },
     { id: "pro_500", icon: "⚡", title: "Pro Challenger", desc: "Score 500+ in Pro Mode • Pro mode එකේ ලකුණු 500+", reward: 10 },
     { id: "solved_15", icon: "🧠", title: "Math Whiz", desc: "Solve 15 total Math Gates • මුළු ප්‍රශ්න 15ක් විසඳන්න", reward: 10 },
     { id: "volcano_7", icon: "👑", title: "Math Quest Legend", desc: "Reach Level 7 (Power Volcano) • මට්ටම 7 ජයගන්න", reward: 10 }
@@ -1123,33 +1150,37 @@
       card.type = "button";
       card.className = "skin-card" + (equipped ? " equipped" : owned ? "" : " locked");
 
-      let actionText = `🪙 ${skin.cost} UNLOCK`;
+      let actionText = `★ ${skin.cost} UNLOCK`;
       let actionClass = canAfford ? "buy" : "cant-afford";
       if (equipped) {
-        actionText = "✓ EQUIPPED";
+        actionText = "✓ ACTIVE";
         actionClass = "equipped";
       } else if (owned) {
-        actionText = "EQUIP";
+        actionText = "SELECT";
         actionClass = "owned";
       }
 
       card.innerHTML = `
-        <div class="skin-preview" style="background:${skin.swatch}">${skin.icon}</div>
-        <b>${skin.name}</b>
-        <small>${skin.desc}</small>
-        <span class="skin-action ${actionClass}">${actionText}</span>
+        <div class="skin-preview"><img src="${skin.avatar}" alt="${skin.name}"></div>
+        <div class="skin-card-body">
+          <span class="skin-jp">${skin.jpName}</span>
+          <b>${skin.name}</b>
+          <small>${skin.desc}</small>
+          <span class="skin-action ${actionClass}">${actionText}</span>
+        </div>
       `;
 
       card.addEventListener("click", () => {
         if (equipped) {
-          $("shopStatus").textContent = `${skin.name} is already equipped!`;
+          $("shopStatus").textContent = `${skin.name} is already active!`;
           return;
         }
         if (owned) {
           equippedSkinId = skin.id;
           saveShopState();
+          syncHeroPortraits();
           renderShop();
-          $("shopStatus").textContent = `✨ Equipped ${skin.name}! Ready to dash!`;
+          $("shopStatus").textContent = `Selected ${skin.name}! Ready to dash!`;
           playSfx("power");
           return;
         }
@@ -1158,14 +1189,15 @@
           unlockedSkins.add(skin.id);
           equippedSkinId = skin.id;
           saveShopState();
+          syncHeroPortraits();
           renderShop();
           checkAchievements();
           spawnConfetti(32);
-          $("shopStatus").textContent = `🎉 Unlocked & equipped ${skin.name}!`;
+          $("shopStatus").textContent = `Unlocked & selected ${skin.name}!`;
           playSfx("levelup");
         } else {
           const need = skin.cost - bankCoins;
-          $("shopStatus").textContent = `Collect ${need} more 🪙 coins to unlock ${skin.name}!`;
+          $("shopStatus").textContent = `Collect ${need} more ★ stars to unlock ${skin.name}!`;
           playSfx("wrong");
         }
       });
@@ -1617,16 +1649,16 @@
       isNewBest = true;
     }
 
-    $("goBadge").textContent = isNewBest ? "🌟 NEW HIGH SCORE!" : "RUN COMPLETE!";
-    $("goFox").textContent = solvedCount >= 6 ? "🏆" : "🦊";
-    $("goTitle").textContent = solvedCount >= 6 ? "Super Math Runner!" : "Great Effort, Explorer!";
+    $("goBadge").textContent = isNewBest ? "NEW HIGH SCORE!!" : "STAGE RESULT";
+    syncHeroPortraits();
+    $("goTitle").textContent = solvedCount >= 6 ? "Awesome Run, Math Hero!" : "Nice Effort, Runner!";
     const diff = getDifficulty();
-    $("goSubtitle").textContent = `${diff.icon} ${diff.label} Mode • Level ${level} (${WORLDS[worldIndex].icon} ${WORLDS[worldIndex].name})!`;
+    $("goSubtitle").textContent = `${diff.label} Mode • Stage ${level} (${WORLDS[worldIndex].name})`;
     $("goScore").textContent = finalScore;
     $("goLevel").textContent = level;
     $("goCoins").textContent = coins;
     $("goSolved").textContent = solvedCount;
-    $("goBestLine").textContent = `🏆 Best Score: ${bestScore}`;
+    $("goBestLine").textContent = `HIGH SCORE: ${bestScore}`;
     $("bestScoreStart").textContent = bestScore;
     $("gameOverOverlay").hidden = false;
   }
@@ -1755,6 +1787,7 @@
 
   $("openShopStartBtn").addEventListener("click", openShop);
   $("openShopGoBtn").addEventListener("click", openShop);
+  if ($("heroMangaPanel")) $("heroMangaPanel").addEventListener("click", openShop);
   $("closeShopBtn").addEventListener("click", closeShop);
   $("shopOverlay").addEventListener("click", e => {
     if (e.target === $("shopOverlay")) closeShop();
@@ -2444,32 +2477,40 @@
         ctx.fill();
       }
 
-      // Portal translucent energy curtain
+      // Portal cel-shaded anime arch
       const grad = ctx.createLinearGradient(0, -gh, 0, 0);
-      grad.addColorStop(0, isTargeted ? "rgba(255, 206, 68, 0.92)" : "rgba(111, 78, 242, 0.84)");
-      grad.addColorStop(1, isTargeted ? "rgba(255, 138, 36, 0.55)" : "rgba(44, 30, 118, 0.45)");
+      grad.addColorStop(0, isTargeted ? "rgba(255, 208, 38, 0.96)" : "rgba(255, 51, 88, 0.88)");
+      grad.addColorStop(1, isTargeted ? "rgba(255, 136, 0, 0.72)" : "rgba(24, 20, 43, 0.65)");
       ctx.fillStyle = grad;
       ctx.beginPath();
-      ctx.roundRect(-gw * 0.44, -gh, gw * 0.88, gh, [18 * pos.scale, 18 * pos.scale, 4, 4]);
+      ctx.roundRect(-gw * 0.44, -gh, gw * 0.88, gh, [14 * pos.scale, 14 * pos.scale, 4, 4]);
       ctx.fill();
 
-      // Portal bright arch border
-      ctx.strokeStyle = isTargeted ? "#fff39c" : w.gateGlow;
-      ctx.lineWidth = (isTargeted ? 5.5 : 3.5) * pos.scale;
+      // Bold manga ink outline
+      ctx.strokeStyle = "#18142b";
+      ctx.lineWidth = (isTargeted ? 5 : 3.8) * pos.scale;
       ctx.beginPath();
-      ctx.roundRect(-gw * 0.44, -gh, gw * 0.88, gh, [18 * pos.scale, 18 * pos.scale, 4, 4]);
+      ctx.roundRect(-gw * 0.44, -gh, gw * 0.88, gh, [14 * pos.scale, 14 * pos.scale, 4, 4]);
       ctx.stroke();
 
-      // Big Answer Plaque inside the portal
-      const pillW = gw * 0.72;
-      const pillH = Math.max(18, 44 * pos.scale);
-      ctx.fillStyle = isTargeted ? "#ffffff" : "rgba(255,255,255,0.94)";
+      // Big Cel-Shaded Answer Plaque inside the portal
+      const pillW = gw * 0.76;
+      const pillH = Math.max(18, 46 * pos.scale);
+      ctx.fillStyle = "#18142b";
       ctx.beginPath();
-      ctx.roundRect(-pillW * 0.5, -gh * 0.74, pillW, pillH, 12 * pos.scale);
+      ctx.roundRect(-pillW * 0.5 + 3 * pos.scale, -gh * 0.74 + 3 * pos.scale, pillW, pillH, 10 * pos.scale);
       ctx.fill();
 
-      ctx.fillStyle = isTargeted ? "#c94a00" : "#221e54";
-      ctx.font = `1000 ${Math.max(12, Math.min(40, 31 * pos.scale))}px Nunito, sans-serif`;
+      ctx.fillStyle = isTargeted ? "#fffaf0" : "#ffffff";
+      ctx.strokeStyle = "#18142b";
+      ctx.lineWidth = 3 * pos.scale;
+      ctx.beginPath();
+      ctx.roundRect(-pillW * 0.5, -gh * 0.74, pillW, pillH, 10 * pos.scale);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = isTargeted ? "#ff3358" : "#18142b";
+      ctx.font = `900 ${Math.max(12, Math.min(40, 31 * pos.scale))}px 'M PLUS Rounded 1c', sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(String(val), 0, -gh * 0.74 + pillH * 0.52, pillW * 0.88);
@@ -2481,14 +2522,15 @@
   function drawFinn() {
     const pos = project(player.x, PLAYER_Z, player.y);
     const sc = pos.scale;
-    const skin = getSkin();
+    const hero = getSkin();
+    const ink = "#18142b";
 
     // Blink briefly during invulnerability
     if (invulnTimer > 0 && Math.floor(runTime * 16) % 2 === 0) return;
 
-    // Ground shadow shrinks when jumping
-    const shadowScale = Math.max(0.4, 1 - player.y * 0.42);
-    ctx.fillStyle = "rgba(10, 12, 32, 0.36)";
+    // Ground cel shadow shrinks when jumping
+    const shadowScale = Math.max(0.38, 1 - player.y * 0.42);
+    ctx.fillStyle = "rgba(24, 20, 43, 0.42)";
     ctx.beginPath();
     ctx.ellipse(pos.x, pos.groundY + 3, 30 * sc * shadowScale, 10 * sc * shadowScale, 0, 0, Math.PI * 2);
     ctx.fill();
@@ -2500,128 +2542,233 @@
     ctx.translate(0, -runBob - cheerLift);
     ctx.rotate(player.tilt + (player.stumbleTimer > 0 ? Math.sin(runTime * 35) * 0.22 : 0));
 
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+
     // Magnet aura rings
     if (player.magnetTimer > 0) {
       const pulse = 1 + Math.sin(runTime * 10) * 0.1;
-      ctx.strokeStyle = "rgba(255, 82, 136, 0.65)";
-      ctx.lineWidth = 3 * sc;
+      ctx.strokeStyle = "rgba(255, 51, 88, 0.75)";
+      ctx.lineWidth = 3.5 * sc;
       ctx.beginPath();
-      ctx.arc(0, -42 * sc, 54 * sc * pulse, 0, Math.PI * 2);
+      ctx.arc(0, -48 * sc, 56 * sc * pulse, 0, Math.PI * 2);
       ctx.stroke();
     }
 
-    // Pumping legs (behind body)
     const legSwing = Math.sin(player.runCycle) * 14 * sc;
-    ctx.fillStyle = skin.shoes;
-    // Left shoe
-    ctx.beginPath();
-    ctx.ellipse(-11 * sc, -6 * sc + Math.max(0, legSwing * 0.4), 9 * sc, 6 * sc, 0, 0, Math.PI * 2);
-    ctx.fill();
-    // Right shoe
-    ctx.beginPath();
-    ctx.ellipse(11 * sc, -6 * sc + Math.max(0, -legSwing * 0.4), 9 * sc, 6 * sc, 0, 0, Math.PI * 2);
-    ctx.fill();
+    const armSwing = Math.sin(player.runCycle) * 10 * sc;
 
-    // Fluffy swaying fox tail
-    const tailWag = Math.sin(player.runCycle * 0.7) * 8 * sc;
-    ctx.fillStyle = skin.furDark;
-    ctx.beginPath();
-    ctx.ellipse(tailWag * 0.5, -26 * sc, 15 * sc, 20 * sc, tailWag * 0.02, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = skin.cheek;
-    ctx.beginPath();
-    ctx.arc(tailWag * 0.7, -36 * sc, 7 * sc, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Explorer Backpack
-    ctx.fillStyle = skin.pack;
-    ctx.beginPath();
-    ctx.roundRect(-18 * sc, -56 * sc, 36 * sc, 30 * sc, 10 * sc);
-    ctx.fill();
-    ctx.fillStyle = skin.packTrim;
-    ctx.fillRect(-12 * sc, -48 * sc, 24 * sc, 5 * sc);
-
-    // Fluttering hero scarf
-    const scarfWave = Math.sin(runTime * 18) * 6 * sc;
-    ctx.fillStyle = skin.scarf;
-    ctx.beginPath();
-    ctx.moveTo(-14 * sc, -56 * sc);
-    ctx.quadraticCurveTo(0, -50 * sc, 16 * sc, -54 * sc);
-    ctx.lineTo(24 * sc + scarfWave, -38 * sc);
-    ctx.lineTo(10 * sc + scarfWave * 0.5, -42 * sc);
-    ctx.closePath();
-    ctx.fill();
-
-    // Fox Head
-    ctx.fillStyle = skin.fur;
-    ctx.beginPath();
-    ctx.ellipse(0, -72 * sc, 22 * sc, 19 * sc, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Pointed Fox Ears
-    [-1, 1].forEach(side => {
-      ctx.fillStyle = skin.furDark;
+    // Pumping Legs & Anime Sneakers (with ink outline)
+    const drawLeg = (xOff, lift) => {
+      ctx.fillStyle = hero.pants;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2.6 * sc;
       ctx.beginPath();
-      ctx.moveTo(side * 6 * sc, -86 * sc);
-      ctx.lineTo(side * 22 * sc, -104 * sc);
-      ctx.lineTo(side * 19 * sc, -76 * sc);
-      ctx.closePath();
+      ctx.roundRect((xOff - 5.5) * sc, -26 * sc - lift * 0.45, 11 * sc, 20 * sc, 4 * sc);
       ctx.fill();
-      // Ear tip accent
-      ctx.fillStyle = skin.earTip;
+      ctx.stroke();
+
+      // Sneaker
+      ctx.fillStyle = hero.shoes;
       ctx.beginPath();
-      ctx.moveTo(side * 15 * sc, -95 * sc);
-      ctx.lineTo(side * 22 * sc, -104 * sc);
-      ctx.lineTo(side * 21 * sc, -90 * sc);
-      ctx.closePath();
+      ctx.ellipse(xOff * sc, -5 * sc - lift * 0.45, 9 * sc, 5.5 * sc, 0, 0, Math.PI * 2);
       ctx.fill();
-    });
+      ctx.stroke();
+      // White sneaker sole
+      ctx.fillStyle = "#fffaf0";
+      ctx.fillRect((xOff - 7) * sc, -3.5 * sc - lift * 0.45, 14 * sc, 2.5 * sc);
+    };
+    drawLeg(-9, Math.max(0, legSwing));
+    drawLeg(9, Math.max(0, -legSwing));
 
-    // Cheek tufts
-    ctx.fillStyle = skin.cheek;
+    // Pumping Arms
+    ctx.fillStyle = hero.jacket;
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2.6 * sc;
     ctx.beginPath();
-    ctx.ellipse(-16 * sc, -66 * sc, 8 * sc, 5 * sc, -0.3, 0, Math.PI * 2);
-    ctx.ellipse(16 * sc, -66 * sc, 8 * sc, 5 * sc, 0.3, 0, Math.PI * 2);
+    ctx.roundRect(-24 * sc, -56 * sc + armSwing * 0.4, 9 * sc, 22 * sc, 4 * sc);
     ctx.fill();
-
-    // Explorer goggles on forehead
-    ctx.fillStyle = skin.goggles;
-    ctx.strokeStyle = "#fff";
-    ctx.lineWidth = 2.5 * sc;
+    ctx.stroke();
     ctx.beginPath();
-    ctx.roundRect(-14 * sc, -82 * sc, 12 * sc, 8 * sc, 4 * sc);
-    ctx.roundRect(2 * sc, -82 * sc, 12 * sc, 8 * sc, 4 * sc);
+    ctx.roundRect(15 * sc, -56 * sc - armSwing * 0.4, 9 * sc, 22 * sc, 4 * sc);
     ctx.fill();
     ctx.stroke();
 
-    // Floating crown for Golden Legend skin
-    if (skin.id === "golden") {
-      ctx.fillStyle = "#ffe047";
-      ctx.strokeStyle = "#b45309";
-      ctx.lineWidth = 2 * sc;
+    // Anime Torso / Sporty Streetwear Jacket
+    ctx.fillStyle = hero.jacket;
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 3 * sc;
+    ctx.beginPath();
+    ctx.roundRect(-16 * sc, -60 * sc, 32 * sc, 36 * sc, 9 * sc);
+    ctx.fill();
+    ctx.stroke();
+
+    // Jacket Back Racing Stripe / Emblem
+    ctx.fillStyle = hero.jacketTrim;
+    ctx.beginPath();
+    ctx.roundRect(-6 * sc, -57 * sc, 12 * sc, 30 * sc, 3 * sc);
+    ctx.fill();
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2 * sc;
+    ctx.stroke();
+
+    // Fluttering Anime Hero Scarf / Cape
+    const scarfWave = Math.sin(runTime * 16) * 8 * sc;
+    const scarfWave2 = Math.cos(runTime * 14) * 5 * sc;
+    ctx.fillStyle = hero.scarf;
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2.8 * sc;
+    ctx.beginPath();
+    if (hero.hairStyle === "legend") {
+      // Flowing champion cape
+      ctx.moveTo(-16 * sc, -58 * sc);
+      ctx.lineTo(16 * sc, -58 * sc);
+      ctx.quadraticCurveTo(22 * sc + scarfWave * 0.6, -34 * sc, 24 * sc + scarfWave, -18 * sc);
+      ctx.lineTo(-24 * sc + scarfWave * 0.5, -20 * sc + scarfWave2 * 0.4);
+      ctx.closePath();
+    } else {
+      // Dynamic anime action scarf streaming in the wind
+      ctx.moveTo(-15 * sc, -59 * sc);
+      ctx.quadraticCurveTo(0, -52 * sc, 15 * sc, -59 * sc);
+      ctx.lineTo(28 * sc + scarfWave, -40 * sc + scarfWave2);
+      ctx.lineTo(15 * sc + scarfWave * 0.7, -34 * sc + scarfWave2);
+      ctx.lineTo(4 * sc + scarfWave * 0.3, -49 * sc);
+      ctx.closePath();
+    }
+    ctx.fill();
+    ctx.stroke();
+
+    // Anime Head Base (from behind)
+    ctx.fillStyle = "#ffe4c8";
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 3 * sc;
+    ctx.beginPath();
+    ctx.arc(0, -78 * sc, 19 * sc, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Distinct Cel-Shaded Anime Hair per Character!
+    ctx.fillStyle = hero.hair;
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 3 * sc;
+
+    if (hero.hairStyle === "long" || hero.hairStyle === "legend") {
+      // Flowing anime hair fluttering behind (Yuki / Hikari)
+      const hairSway = Math.sin(runTime * 13) * 5 * sc;
       ctx.beginPath();
-      ctx.moveTo(-10 * sc, -92 * sc);
-      ctx.lineTo(-12 * sc, -106 * sc);
-      ctx.lineTo(-4 * sc, -98 * sc);
-      ctx.lineTo(0, -109 * sc);
-      ctx.lineTo(4 * sc, -98 * sc);
-      ctx.lineTo(12 * sc, -106 * sc);
-      ctx.lineTo(10 * sc, -92 * sc);
+      ctx.moveTo(-21 * sc, -80 * sc);
+      ctx.quadraticCurveTo(-24 * sc + hairSway * 0.4, -56 * sc, -17 * sc + hairSway, -42 * sc);
+      ctx.lineTo(-4 * sc + hairSway * 0.7, -50 * sc);
+      ctx.lineTo(5 * sc + hairSway * 0.8, -40 * sc);
+      ctx.lineTo(18 * sc + hairSway, -44 * sc);
+      ctx.quadraticCurveTo(24 * sc + hairSway * 0.4, -58 * sc, 21 * sc, -80 * sc);
+      ctx.arc(0, -80 * sc, 21 * sc, 0, Math.PI, true);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
+
+      // Gloss highlight arc
+      ctx.strokeStyle = hero.hairAccent;
+      ctx.lineWidth = 3.2 * sc;
+      ctx.beginPath();
+      ctx.arc(0, -80 * sc, 13 * sc, Math.PI * 1.18, Math.PI * 1.82);
+      ctx.stroke();
+
+      // Hairpin / Crown accent
+      if (hero.hairStyle === "legend") {
+        ctx.fillStyle = "#ffd026";
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 2.4 * sc;
+        ctx.beginPath();
+        ctx.moveTo(-11 * sc, -98 * sc);
+        ctx.lineTo(-13 * sc, -112 * sc);
+        ctx.lineTo(-4 * sc, -104 * sc);
+        ctx.lineTo(0, -115 * sc);
+        ctx.lineTo(4 * sc, -104 * sc);
+        ctx.lineTo(13 * sc, -112 * sc);
+        ctx.lineTo(11 * sc, -98 * sc);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        // Yuki snowflake pin
+        ctx.fillStyle = "#00d2ff";
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 2.2 * sc;
+        ctx.beginPath();
+        ctx.arc(14 * sc, -84 * sc, 5.5 * sc, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+    } else {
+      // Shonen Spiky Anime Hair (Sora / Kai)
+      ctx.beginPath();
+      ctx.moveTo(-20 * sc, -72 * sc);
+      ctx.lineTo(-27 * sc, -82 * sc);
+      ctx.lineTo(-18 * sc, -88 * sc);
+      ctx.lineTo(-22 * sc, -102 * sc);
+      ctx.lineTo(-8 * sc, -97 * sc);
+      ctx.lineTo(-2 * sc, -111 * sc);
+      ctx.lineTo(8 * sc, -98 * sc);
+      ctx.lineTo(22 * sc, -104 * sc);
+      ctx.lineTo(18 * sc, -89 * sc);
+      ctx.lineTo(27 * sc, -82 * sc);
+      ctx.lineTo(20 * sc, -72 * sc);
+      ctx.quadraticCurveTo(0, -63 * sc, -20 * sc, -72 * sc);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Signature colored anime streak
+      ctx.fillStyle = hero.hairAccent;
+      ctx.beginPath();
+      ctx.moveTo(-2 * sc, -111 * sc);
+      ctx.lineTo(6 * sc, -94 * sc);
+      ctx.lineTo(-5 * sc, -92 * sc);
+      ctx.closePath();
+      ctx.fill();
+
+      // Goggles strap / Cyber headphones
+      if (hero.hairStyle === "cyber") {
+        ctx.fillStyle = "#ff3358";
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 2.5 * sc;
+        ctx.beginPath();
+        ctx.roundRect(-24 * sc, -84 * sc, 7 * sc, 15 * sc, 3 * sc);
+        ctx.roundRect(17 * sc, -84 * sc, 7 * sc, 15 * sc, 3 * sc);
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        // Sora racing goggle band
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 4 * sc;
+        ctx.beginPath();
+        ctx.moveTo(-19 * sc, -84 * sc);
+        ctx.quadraticCurveTo(0, -79 * sc, 19 * sc, -84 * sc);
+        ctx.stroke();
+        ctx.fillStyle = hero.goggles;
+        ctx.lineWidth = 2.2 * sc;
+        ctx.beginPath();
+        ctx.roundRect(-12 * sc, -90 * sc, 10 * sc, 7 * sc, 3 * sc);
+        ctx.roundRect(2 * sc, -90 * sc, 10 * sc, 7 * sc, 3 * sc);
+        ctx.fill();
+        ctx.stroke();
+      }
     }
 
     // Shield energy bubble
     if (player.shieldActive) {
-      const sGrad = ctx.createRadialGradient(0, -52 * sc, 12 * sc, 0, -52 * sc, 56 * sc);
-      sGrad.addColorStop(0, "rgba(56, 243, 255, 0.05)");
-      sGrad.addColorStop(0.75, "rgba(56, 243, 255, 0.25)");
-      sGrad.addColorStop(1, "rgba(180, 252, 255, 0.78)");
+      const sGrad = ctx.createRadialGradient(0, -54 * sc, 12 * sc, 0, -54 * sc, 58 * sc);
+      sGrad.addColorStop(0, "rgba(0, 180, 255, 0.05)");
+      sGrad.addColorStop(0.75, "rgba(0, 180, 255, 0.24)");
+      sGrad.addColorStop(1, "rgba(180, 252, 255, 0.85)");
       ctx.fillStyle = sGrad;
+      ctx.strokeStyle = "#18142b";
+      ctx.lineWidth = 2.5 * sc;
       ctx.beginPath();
-      ctx.arc(0, -52 * sc, 56 * sc, 0, Math.PI * 2);
+      ctx.arc(0, -54 * sc, 58 * sc, 0, Math.PI * 2);
       ctx.fill();
+      ctx.stroke();
     }
 
     ctx.restore();
@@ -2766,6 +2913,7 @@
   // Boot
   $("bestScoreStart").textContent = bestScore;
   syncBankDisplays();
+  syncHeroPortraits();
   syncBadgeCounts();
   bindDifficultyStrip();
   buildWorldStrip();

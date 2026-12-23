@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260" role="img" aria-label="Kai - Cyber Pilot Anime Runner">
+  <defs>
+    <linearGradient id="kaiBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8f1ff"/>
+      <stop offset="100%" stop-color="#c9d6ff"/>
+    </linearGradient>
+    <pattern id="kaiDots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="2.2" fill="#18142b" opacity="0.12"/>
+    </pattern>
+    <linearGradient id="kaiHair" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#2c3359"/>
+      <stop offset="55%" stop-color="#181b38"/>
+      <stop offset="100%" stop-color="#0d0f24"/>
+    </linearGradient>
+    <linearGradient id="kaiEye" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#056e52"/>
+      <stop offset="50%" stop-color="#00e0a4"/>
+      <stop offset="100%" stop-color="#b8ffe6"/>
+    </linearGradient>
+    <linearGradient id="kaiVisor" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#00bbf9" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#ff4d6d" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="260" height="260" fill="url(#kaiBg)"/>
+  <rect width="260" height="260" fill="url(#kaiDots)"/>
+  <polygon points="0,190 260,115 260,260 0,260" fill="#ff3b5c" opacity="0.15"/>
+  <polygon points="0,0 110,0 0,95" fill="#00e0c6" opacity="0.22"/>
+
+  <!-- Back Messy Spiky Cyber Hair -->
+  <path d="M58 128 L34 110 L56 90 L44 58 L82 62 L94 28 L128 48 L156 26 L170 56 L208 46 L196 84 L224 98 L196 122 L208 148 L178 152 L82 152 L52 146 Z"
+        fill="url(#kaiHair)" stroke="#18142b" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Mecha Pilot Jacket -->
+  <path d="M50 260 C55 208 78 184 108 180 L152 180 C182 184 205 208 210 260 Z"
+        fill="#1b2240" stroke="#18142b" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- High Tech Stand Collar -->
+  <path d="M84 176 L104 222 L130 206 L156 222 L176 176 L160 166 L100 166 Z"
+        fill="#ff3b5c" stroke="#18142b" stroke-width="4.2" stroke-linejoin="round"/>
+  <!-- Neon Cyan Tech Trim -->
+  <path d="M84 260 L102 216 L130 236 L158 216 L176 260" fill="none" stroke="#00f5d4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="122" y="216" width="16" height="44" fill="#00f5d4" stroke="#18142b" stroke-width="3"/>
+
+  <!-- Neck -->
+  <path d="M114 162 L114 190 C124 198 136 198 146 190 L146 162 Z" fill="#f7d5ba" stroke="#18142b" stroke-width="4"/>
+
+  <!-- Headphones on Ears -->
+  <rect x="62" y="106" width="18" height="38" rx="8" fill="#ff3b5c" stroke="#18142b" stroke-width="4"/>
+  <rect x="180" y="106" width="18" height="38" rx="8" fill="#ff3b5c" stroke="#18142b" stroke-width="4"/>
+  <circle cx="71" cy="125" r="5" fill="#00f5d4"/>
+  <circle cx="189" cy="125" r="5" fill="#00f5d4"/>
+
+  <!-- Anime Face -->
+  <path d="M79 102 C79 144 93 162 123 175 C127 177 133 177 137 175 C167 162 181 144 181 102 C181 72 158 58 130 58 C102 58 79 72 79 102 Z"
+        fill="#fae0cb" stroke="#18142b" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Left Sharp Anime Eye -->
+  <g>
+    <ellipse cx="104" cy="126" rx="14" ry="13.5" fill="#ffffff" stroke="#18142b" stroke-width="2.5"/>
+    <ellipse cx="106" cy="127" rx="9.5" ry="11" fill="url(#kaiEye)" stroke="#18142b" stroke-width="2"/>
+    <ellipse cx="106" cy="128" rx="4.2" ry="5.5" fill="#18142b"/>
+    <circle cx="101" cy="122" r="3.8" fill="#ffffff"/>
+    <circle cx="110" cy="133" r="1.9" fill="#ffffff"/>
+    <path d="M87 120 L120 116" fill="none" stroke="#18142b" stroke-width="5.2" stroke-linecap="round"/>
+    <path d="M89 107 L118 109" fill="none" stroke="#18142b" stroke-width="3.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Right Sharp Anime Eye -->
+  <g>
+    <ellipse cx="156" cy="126" rx="14" ry="13.5" fill="#ffffff" stroke="#18142b" stroke-width="2.5"/>
+    <ellipse cx="154" cy="127" rx="9.5" ry="11" fill="url(#kaiEye)" stroke="#18142b" stroke-width="2"/>
+    <ellipse cx="154" cy="128" rx="4.2" ry="5.5" fill="#18142b"/>
+    <circle cx="149" cy="122" r="3.8" fill="#ffffff"/>
+    <circle cx="158" cy="133" r="1.9" fill="#ffffff"/>
+    <path d="M140 116 L173 120" fill="none" stroke="#18142b" stroke-width="5.2" stroke-linecap="round"/>
+    <path d="M171 107 L142 109" fill="none" stroke="#18142b" stroke-width="3.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Nose & Playful Smirk -->
+  <path d="M129 138 L127 144" stroke="#b87e62" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M116 156 C126 161 139 160 147 151" fill="none" stroke="#18142b" stroke-width="3.4" stroke-linecap="round"/>
+
+  <!-- Front Spiky Bangs with Electric Cyan Tips -->
+  <path d="M74 114 C74 76 96 52 130 52 C164 52 186 76 186 114 L172 94 L160 116 L146 86 L128 118 L114 88 L98 116 L86 94 Z"
+        fill="url(#kaiHair)" stroke="#18142b" stroke-width="4.2" stroke-linejoin="round"/>
+  <polygon points="128,118 136,102 121,103" fill="#00f5d4"/>
+  <polygon points="98,116 105,103 93,103" fill="#00f5d4"/>
+
+  <!-- Sleek Cyber Visor Pushed Up on Forehead -->
+  <path d="M74 78 C96 64 164 64 186 78 L178 96 C158 86 102 86 82 96 Z"
+        fill="url(#kaiVisor)" stroke="#18142b" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M94 84 L118 71" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+  <path d="M114 84 L130 74" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Cyber Lightning Accent -->
+  <polygon points="222,34 210,56 222,56 214,76 236,50 223,50" fill="#ffd026" stroke="#18142b" stroke-width="2.8" stroke-linejoin="round"/>
+</svg>
