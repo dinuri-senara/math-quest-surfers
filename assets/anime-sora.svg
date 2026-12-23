@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260" role="img" aria-label="Sora - Anime Runner Hero">
+  <defs>
+    <linearGradient id="soraBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff4d6"/>
+      <stop offset="100%" stop-color="#ffd580"/>
+    </linearGradient>
+    <pattern id="soraDots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="2.2" fill="#ff5e5b" opacity="0.16"/>
+    </pattern>
+    <linearGradient id="soraHair" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#2c6bff"/>
+      <stop offset="55%" stop-color="#193ec4"/>
+      <stop offset="100%" stop-color="#10257a"/>
+    </linearGradient>
+    <linearGradient id="soraEye" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7a2900"/>
+      <stop offset="45%" stop-color="#ff8c1a"/>
+      <stop offset="100%" stop-color="#ffe159"/>
+    </linearGradient>
+    <linearGradient id="soraLens" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b8f8ff"/>
+      <stop offset="55%" stop-color="#1cc5ff"/>
+      <stop offset="100%" stop-color="#0b6fd6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Anime Action Panel Backdrop -->
+  <rect width="260" height="260" fill="url(#soraBg)"/>
+  <rect width="260" height="260" fill="url(#soraDots)"/>
+  <!-- Diagonal manga speed slash -->
+  <polygon points="0,205 260,125 260,260 0,260" fill="#ff3b5c" opacity="0.16"/>
+  <polygon points="165,0 260,0 260,85" fill="#1ec8ff" opacity="0.22"/>
+  <g stroke="#18142b" stroke-width="2" opacity="0.14">
+    <line x1="15" y1="30" x2="70" y2="80"/>
+    <line x1="245" y1="22" x2="195" y2="75"/>
+    <line x1="250" y1="155" x2="205" y2="175"/>
+  </g>
+
+  <!-- Fluttering Golden Hero Scarf (Back Tail) -->
+  <path d="M155 186 C198 184 226 158 248 164 C236 184 224 202 184 208 C170 210 156 205 148 198 Z"
+        fill="#ffbe1a" stroke="#18142b" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M168 192 C202 189 220 176 238 172" fill="none" stroke="#ff7a00" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Back Spiky Hair Silhouette -->
+  <path d="M62 126 L36 108 L58 96 L38 66 L76 68 L84 30 L118 52 L148 22 L162 56 L204 42 L192 80 L224 92 L198 116 L214 142 L180 144 L170 170 L88 170 L76 144 L46 142 Z"
+        fill="url(#soraHair)" stroke="#18142b" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Sporty Crimson & White Streetwear Jacket -->
+  <path d="M52 260 C55 212 76 188 106 183 L154 183 C184 188 205 212 208 260 Z"
+        fill="#ff3b5c" stroke="#18142b" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- White racing shoulder stripes -->
+  <path d="M74 195 L98 260 L122 260 L112 185 Z" fill="#fffaf0" stroke="#18142b" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M186 195 L162 260 L138 260 L148 185 Z" fill="#fffaf0" stroke="#18142b" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Inner dark tee & zip -->
+  <path d="M112 184 L130 236 L148 184 Z" fill="#18142b"/>
+  <path d="M123 196 L130 220 L137 196 Z" fill="#1ec8ff"/>
+
+  <!-- Neck & Cel Shadow -->
+  <path d="M113 164 L113 192 C124 200 136 200 147 192 L147 164 Z"
+        fill="#ffe0c2" stroke="#18142b" stroke-width="4"/>
+  <path d="M115 166 C126 177 137 177 146 168 L146 179 C134 185 123 185 115 178 Z" fill="#e5a785"/>
+
+  <!-- Scarf Wrap Around Neck -->
+  <path d="M90 184 C112 172 150 172 172 184 C174 202 162 214 130 214 C98 214 86 202 90 184 Z"
+        fill="#ffd026" stroke="#18142b" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M95 198 C118 206 144 206 166 197" fill="none" stroke="#e89400" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Ears -->
+  <path d="M77 118 C67 118 67 139 79 142" fill="#ffe0c2" stroke="#18142b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M183 118 C193 118 193 139 181 142" fill="#ffe0c2" stroke="#18142b" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Anime Face (Sharp Chin) -->
+  <path d="M78 102 C78 144 92 162 122 176 C127 178 133 178 138 176 C168 162 182 144 182 102 C182 72 159 58 130 58 C101 58 78 72 78 102 Z"
+        fill="#ffe4c8" stroke="#18142b" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Cheek cel blush -->
+  <ellipse cx="95" cy="143" rx="9" ry="4.5" fill="#ff758f" opacity="0.38"/>
+  <ellipse cx="165" cy="143" rx="9" ry="4.5" fill="#ff758f" opacity="0.38"/>
+  <!-- Anime blush hatch lines -->
+  <g stroke="#ff5e7e" stroke-width="1.6" stroke-linecap="round" opacity="0.55">
+    <line x1="91" y1="145" x2="94" y2="140"/>
+    <line x1="96" y1="145" x2="99" y2="140"/>
+    <line x1="161" y1="145" x2="164" y2="140"/>
+    <line x1="166" y1="145" x2="169" y2="140"/>
+  </g>
+
+  <!-- Left Anime Eye -->
+  <g>
+    <ellipse cx="104" cy="126" rx="14.5" ry="15.5" fill="#ffffff" stroke="#18142b" stroke-width="2.5"/>
+    <ellipse cx="106" cy="127" rx="10" ry="12.5" fill="url(#soraEye)" stroke="#18142b" stroke-width="2"/>
+    <ellipse cx="106" cy="128" rx="4.5" ry="6" fill="#18142b"/>
+    <!-- Specular anime catchlights -->
+    <circle cx="101" cy="121" r="4.2" fill="#ffffff"/>
+    <circle cx="111" cy="133" r="2.1" fill="#ffffff"/>
+    <!-- Bold anime upper eyelash -->
+    <path d="M87 121 C95 108 113 108 120 119" fill="none" stroke="#18142b" stroke-width="5" stroke-linecap="round"/>
+    <!-- Expressive eyebrow -->
+    <path d="M90 104 L117 108" fill="none" stroke="#18142b" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Right Anime Eye -->
+  <g>
+    <ellipse cx="156" cy="126" rx="14.5" ry="15.5" fill="#ffffff" stroke="#18142b" stroke-width="2.5"/>
+    <ellipse cx="154" cy="127" rx="10" ry="12.5" fill="url(#soraEye)" stroke="#18142b" stroke-width="2"/>
+    <ellipse cx="154" cy="128" rx="4.5" ry="6" fill="#18142b"/>
+    <circle cx="149" cy="121" r="4.2" fill="#ffffff"/>
+    <circle cx="159" cy="133" r="2.1" fill="#ffffff"/>
+    <path d="M140 119 C147 108 165 108 173 121" fill="none" stroke="#18142b" stroke-width="5" stroke-linecap="round"/>
+    <path d="M170 104 L143 108" fill="none" stroke="#18142b" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Minimal Anime Nose & Confident Grin -->
+  <path d="M129 138 L127 144 L131 145" fill="none" stroke="#c48262" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M114 155 C124 167 139 167 148 154 C138 157 123 157 114 155 Z" fill="#ffffff" stroke="#18142b" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M119 161 C126 164 136 164 143 160" fill="none" stroke="#ff5e7e" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Front Spiky Anime Bangs -->
+  <path d="M72 114 C72 80 96 52 130 52 C164 52 188 80 188 114 L178 96 L168 114 L154 88 L138 115 L126 86 L108 118 L98 92 L82 112 Z"
+        fill="url(#soraHair)" stroke="#18142b" stroke-width="4.2" stroke-linejoin="round"/>
+  <!-- Signature Crimson Shonen Hair Streak -->
+  <path d="M126 86 L138 115 L146 95 L136 68 Z" fill="#ff3b5c" stroke="#18142b" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Anime Hair Zigzag Gloss Highlight -->
+  <path d="M90 83 L103 77 L111 84 L125 76 L134 83 L149 77 L166 84"
+        fill="none" stroke="#85b8ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+
+  <!-- Aviator Racing Goggles on Forehead -->
+  <g transform="translate(0, -2)">
+    <path d="M76 78 C100 66 160 66 184 78" fill="none" stroke="#18142b" stroke-width="9" stroke-linecap="round"/>
+    <!-- Left Goggle -->
+    <rect x="82" y="61" width="42" height="28" rx="11" fill="#ffd026" stroke="#18142b" stroke-width="4"/>
+    <rect x="88" y="66" width="30" height="18" rx="7" fill="url(#soraLens)" stroke="#18142b" stroke-width="2.5"/>
+    <path d="M92 78 L104 68" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+    <!-- Right Goggle -->
+    <rect x="136" y="61" width="42" height="28" rx="11" fill="#ffd026" stroke="#18142b" stroke-width="4"/>
+    <rect x="142" y="66" width="30" height="18" rx="7" fill="url(#soraLens)" stroke="#18142b" stroke-width="2.5"/>
+    <path d="M146 78 L158 68" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+    <!-- Bridge -->
+    <rect x="122" y="71" width="16" height="8" rx="3" fill="#ff3b5c" stroke="#18142b" stroke-width="3"/>
+  </g>
+
+  <!-- Crisp Manga Sparkle Accent -->
+  <path d="M222 46 L226 32 L230 46 L244 50 L230 54 L226 68 L222 54 L208 50 Z"
+        fill="#ffd026" stroke="#18142b" stroke-width="2.8" stroke-linejoin="round"/>
+</svg>

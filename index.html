@@ -5,12 +5,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="description"
-    content="Math Quest Adventure — An interactive 3D-perspective endless runner bilingual math game.">
-  <meta name="theme-color" content="#6f4ef2">
-  <title>Math Quest Adventure 🚀</title>
+    content="Math Quest Adventure — An anime-styled 3D-perspective endless runner bilingual math game.">
+  <meta name="theme-color" content="#ff3358">
+  <title>Math Quest Adventure • 算数クエスト</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
-  <link rel="apple-touch-icon" href="assets/icon.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/anime-sora.svg">
+  <link rel="apple-touch-icon" href="assets/anime-sora.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -18,11 +18,11 @@
   <div class="game-viewport" id="gameViewport">
     <canvas id="gameCanvas" aria-label="Math Quest Adventure game canvas"></canvas>
 
-    <!-- Top Arcade HUD -->
+    <!-- Top Anime Arcade HUD -->
     <header class="hud-top" id="hudTop" hidden>
       <div class="hud-left">
         <div class="hud-pill hearts-pill" id="heartsPill" title="Lives">❤️❤️❤️</div>
-        <div class="hud-pill diff-badge normal" id="hudDifficulty" title="Difficulty">⚡ NORMAL</div>
+        <div class="hud-pill diff-badge normal" id="hudDifficulty" title="Difficulty">NORMAL</div>
         <div class="hud-pill level-pill" id="levelPill">
           <div class="lvl-circle" id="lvlCircle">
             <span>LV</span>
@@ -30,7 +30,7 @@
           </div>
           <div class="lvl-xp-box">
             <div class="lvl-xp-row">
-              <span id="hudWorldName">🌳 Number Forest</span>
+              <span id="hudWorldName">Number Forest</span>
               <span id="hudXpText">0/50 XP</span>
             </div>
             <div class="lvl-xp-track">
@@ -46,11 +46,11 @@
           <strong id="hudScore">0</strong>
         </div>
         <div class="hud-pill coin-pill" id="coinPill">
-          <span>🪙</span>
+          <span class="hud-tag-icon">★</span>
           <strong id="hudCoins">0</strong>
         </div>
         <div class="hud-pill streak-pill" id="streakPill">
-          <span>🔥</span>
+          <span class="hud-tag-icon">COMBO</span>
           <strong id="hudStreak">x1</strong>
         </div>
         <button class="hud-icon-btn" id="soundBtn" type="button" aria-label="Toggle Sound"
@@ -61,102 +61,124 @@
 
     <!-- Active Power-Up Chips -->
     <div class="powerup-bar" id="powerupBar" hidden>
-      <div class="power-chip magnet" id="magnetChip" hidden>🧲 Magnet <span id="magnetTimer">8s</span></div>
-      <div class="power-chip shield" id="shieldChip" hidden>🛡️ Shield Active</div>
+      <div class="power-chip magnet" id="magnetChip" hidden>MAGNET <span id="magnetTimer">8s</span></div>
+      <div class="power-chip shield" id="shieldChip" hidden>BARRIER SHIELD</div>
     </div>
 
-    <!-- Active Math Question Banner -->
+    <!-- Active Math Question Anime Battle Dialogue Box -->
     <section class="question-hud" id="questionHud" hidden aria-live="polite">
       <div class="question-card-hud" id="questionCardHud">
-        <div class="q-meta">
-          <span class="q-topic" id="qTopic">ADDITION</span>
-          <span class="q-gate-hint">RUN THROUGH THE RIGHT GATE!</span>
-          <button class="q-hint-btn" id="hintBtn" type="button">💡 HINT</button>
+        <div class="q-avatar-frame">
+          <img id="qHeroAvatar" src="assets/anime-sora.svg" alt="Active anime hero">
+          <span class="q-avatar-name" id="qHeroName">SORA</span>
         </div>
-        <div class="q-main" id="qText">8 + 5 = ?</div>
-        <div class="q-si" id="qSinhala">8ට 5ක් එකතු කළාම කීයද?</div>
-        <div class="q-hint-box" id="qHintBox" hidden></div>
+        <div class="q-content-col">
+          <div class="q-meta">
+            <span class="q-topic" id="qTopic">ADDITION</span>
+            <span class="q-gate-hint">DASH THROUGH THE RIGHT GATE!</span>
+            <button class="q-hint-btn" id="hintBtn" type="button">HINT</button>
+          </div>
+          <div class="q-main" id="qText">8 + 5 = ?</div>
+          <div class="q-si" id="qSinhala">8ට 5ක් එකතු කළාම කීයද?</div>
+          <div class="q-hint-box" id="qHintBox" hidden></div>
+        </div>
       </div>
     </section>
 
     <!-- Live Feedback / Explanation Banner -->
     <div class="feedback-toast" id="feedbackToast" hidden role="status" aria-live="polite">
-      <span class="fb-icon" id="fbIcon">🎉</span>
+      <span class="fb-icon" id="fbIcon">★</span>
       <div class="fb-body">
         <strong id="fbTitle">CORRECT! +25 XP</strong>
         <small id="fbDetail">8 + 5 = 13. නියමයි!</small>
       </div>
     </div>
 
-    <!-- Animated Level-Up Banner (Non-blocking or quick celebratory overlay) -->
+    <!-- Animated Anime Cut-In Level-Up Overlay -->
     <div class="levelup-overlay" id="levelUpOverlay" hidden role="dialog" aria-modal="true">
       <div class="levelup-burst-card">
         <div class="sunburst" aria-hidden="true"></div>
-        <div class="lu-ribbon">✨ LEVEL UP! • මට්ටම ඉහළ ගියා! ✨</div>
-        <div class="lu-badge-wrap">
-          <div class="lu-shield" id="luShield">
-            <span>LEVEL</span>
-            <strong id="luNumber">2</strong>
+        <div class="lu-ribbon">LEVEL UP!! • レベルアップ • මට්ටම ඉහළ ගියා!</div>
+        <div class="lu-hero-stage">
+          <div class="lu-portrait-box">
+            <img id="luHeroImg" src="assets/anime-sora.svg" alt="Hero celebrating level up">
+          </div>
+          <div class="lu-badge-wrap">
+            <div class="lu-shield" id="luShield">
+              <span>STAGE</span>
+              <strong id="luNumber">2</strong>
+            </div>
           </div>
         </div>
-        <h2 id="luWorldTitle">🏝️ Times Table Bay Unlocked!</h2>
-        <p class="lu-rank" id="luRank">⭐ STAR SEEKER • තරු සොයන්නා</p>
+        <h2 id="luWorldTitle">Times Table Bay Unlocked!</h2>
+        <p class="lu-rank" id="luRank">STAR SEEKER • තරු සොයන්නා</p>
         <div class="lu-chips">
-          <span class="lu-chip" id="luBonusChip">+15 🪙 Bonus</span>
-          <span class="lu-chip" id="luHealChip">❤️ +1 Heart</span>
-          <span class="lu-chip">⚡ Speed Boost!</span>
+          <span class="lu-chip" id="luBonusChip">+15 ★ Bonus</span>
+          <span class="lu-chip" id="luHealChip">+1 Heart</span>
+          <span class="lu-chip">HYPER DASH!</span>
         </div>
-        <button class="lu-btn" id="luContinueBtn" type="button">KEEP RUNNING! 🚀</button>
+        <button class="lu-btn" id="luContinueBtn" type="button">NEXT STAGE! ▶</button>
       </div>
     </div>
 
-    <!-- Start / Title Screen -->
+    <!-- Start / Title Screen (Anime Arcade Cover Layout) -->
     <div class="screen-overlay" id="startOverlay">
       <div class="menu-card start-card">
-        <div class="menu-badge">3D MATH RUNNER • ගණිත දිවීම</div>
+        <div class="title-top-bar">
+          <div class="menu-badge">ANIME MATH RUNNER • 算数クエスト • ගණිත දිවීම</div>
+          <div class="best-badge" id="bestBadge">HIGH SCORE <b id="bestScoreStart">0</b></div>
+        </div>
+
         <div class="hero-row">
-          <div class="hero-fox">🦊</div>
-          <div>
-            <h1>Math Quest <span>ADVENTURE</span></h1>
-            <p class="menu-sub">Dash across 3 lanes, jump barriers, collect coins &amp; smash through the right math
-              gate to level up through 7 worlds!</p>
-            <p class="menu-sub si">ලේන් 3 අතර මාරු වෙමින් කාසි එකතු කරලා, නිවැරදි ගණිත දොරටුවෙන් පැනලා ලෝක 7ම ජයගන්න!
-            </p>
+          <div class="hero-manga-panel" id="heroMangaPanel" title="Click to change anime hero">
+            <img id="heroPortraitImg" src="assets/anime-sora.svg" alt="Sora anime protagonist">
+            <div class="hero-nameplate">
+              <span id="heroJpTag">そら</span>
+              <strong id="heroNameTag">SORA</strong>
+            </div>
+          </div>
+
+          <div class="hero-copy">
+            <h1>MATH QUEST <span>ADVENTURE!</span></h1>
+            <p class="menu-sub">Sprint across 3 tracks, leap barriers, collect stars &amp; burst through the right
+              math gate across 7 anime worlds!</p>
+            <p class="menu-sub si">ලේන් 3 අතර වේගයෙන් මාරු වෙමින් කාසි එකතු කරලා, නිවැරදි ගණිත දොරටුවෙන් පැනලා ලෝක 7ම
+              ජයගන්න!</p>
+            <div class="controls-grid">
+              <div class="ctrl-item"><kbd>←</kbd><kbd>→</kbd><span>Move / Swipe</span></div>
+              <div class="ctrl-item"><kbd>↑</kbd><kbd>Space</kbd><span>Jump</span></div>
+              <div class="ctrl-item"><kbd>GATE</kbd><span>Pick Right Answer</span></div>
+            </div>
           </div>
         </div>
 
-        <div class="world-strip-label">DIFFICULTY MODE / අපහසුතා මට්ටම</div>
+        <div class="world-strip-label">DIFFICULTY / අපහසුතා මට්ටම</div>
         <div class="diff-strip" id="diffStrip" role="radiogroup" aria-label="Select difficulty">
           <button class="diff-btn easy" type="button" data-diff="easy">
-            <span>🌱 Easy</span>
-            <small>4 ❤️ • Calm Pace</small>
+            <span>EASY • かんたん</span>
+            <small>4 Hearts • Calm Pace</small>
           </button>
           <button class="diff-btn normal selected" type="button" data-diff="normal">
-            <span>⚡ Normal</span>
-            <small>3 ❤️ • Balanced</small>
+            <span>NORMAL • ふつう</span>
+            <small>3 Hearts • Balanced</small>
           </button>
           <button class="diff-btn pro" type="button" data-diff="pro">
-            <span>🔥 Pro</span>
-            <small>2 ❤️ • 1.5x Score</small>
+            <span>PRO • げきむず</span>
+            <small>2 Hearts • 1.5x Score</small>
           </button>
         </div>
 
-        <div class="world-strip-label">CHOOSE STARTING WORLD / ලෝකය තෝරන්න</div>
+        <div class="world-strip-label">SELECT STAGE / ලෝකය තෝරන්න</div>
         <div class="world-strip" id="worldStrip"></div>
 
-        <div class="controls-grid">
-          <div class="ctrl-item"><kbd>←</kbd><kbd>→</kbd><span>Switch Lanes / Swipe</span></div>
-          <div class="ctrl-item"><kbd>↑</kbd><kbd>Space</kbd><span>Jump Barriers</span></div>
-          <div class="ctrl-item"><span class="ctrl-emoji">🚪</span><span>Hit Correct Math Gate</span></div>
-        </div>
-
         <div class="start-actions">
-          <button class="play-btn" id="startBtn" type="button">START RUNNING! 🚀</button>
-          <button class="shop-open-btn" id="openShopStartBtn" type="button">🦊 SKINS <span class="shop-bank-pill">🪙 <b id="bankCoinsStart">0</b></span></button>
-          <button class="shop-open-btn report-open-btn" id="openReportStartBtn" type="button">📊 STATS</button>
-          <button class="shop-open-btn trophy-open-btn" id="openTrophyStartBtn" type="button">🏆 <span id="badgeCountStart">0/8</span></button>
-          <button class="shop-open-btn install-app-btn" id="installAppBtn" type="button" hidden>📲 INSTALL</button>
-          <div class="best-badge" id="bestBadge">🏆 BEST: <b id="bestScoreStart">0</b></div>
+          <button class="play-btn" id="startBtn" type="button">START DASH! ▶</button>
+          <button class="shop-open-btn" id="openShopStartBtn" type="button">HEROES <span class="shop-bank-pill">★ <b
+                id="bankCoinsStart">0</b></span></button>
+          <button class="shop-open-btn report-open-btn" id="openReportStartBtn" type="button">STATS</button>
+          <button class="shop-open-btn trophy-open-btn" id="openTrophyStartBtn" type="button">BADGES <span
+              class="shop-bank-pill" id="badgeCountStart">0/8</span></button>
+          <button class="shop-open-btn install-app-btn" id="installAppBtn" type="button" hidden>INSTALL</button>
         </div>
       </div>
     </div>
@@ -164,13 +186,16 @@
     <!-- Pause Overlay -->
     <div class="screen-overlay" id="pauseOverlay" hidden>
       <div class="menu-card compact-card">
-        <div class="menu-badge">GAME PAUSED</div>
-        <h2>Take a Breath, Explorer! 🦊</h2>
-        <p class="menu-sub">Finn is waiting on the track. Ready to keep dashing?</p>
+        <div class="menu-badge">PAUSED • 一時停止</div>
+        <div class="compact-portrait">
+          <img id="pauseHeroImg" src="assets/anime-sora.svg" alt="Paused hero">
+        </div>
+        <h2>Take a Breather!</h2>
+        <p class="menu-sub">Your anime runner is waiting at the track. Ready to dash again?</p>
         <div class="menu-btn-stack">
           <button class="play-btn" id="resumeBtn" type="button">RESUME RUN ▶</button>
-          <button class="secondary-btn" id="pauseRestartBtn" type="button">↻ RESTART</button>
-          <button class="secondary-btn" id="pauseMenuBtn" type="button">🗺️ WORLD SELECT</button>
+          <button class="secondary-btn" id="pauseRestartBtn" type="button">↻ RESTART STAGE</button>
+          <button class="secondary-btn" id="pauseMenuBtn" type="button">STAGE SELECT</button>
         </div>
       </div>
     </div>
@@ -178,41 +203,47 @@
     <!-- Game Over Overlay -->
     <div class="screen-overlay" id="gameOverOverlay" hidden>
       <div class="menu-card compact-card gameover-card">
-        <div class="menu-badge" id="goBadge">RUN COMPLETE!</div>
-        <div class="go-fox" id="goFox">🏆</div>
+        <div class="menu-badge" id="goBadge">STAGE CLEAR RESULT</div>
+        <div class="go-fox" id="goFox">
+          <img id="goHeroImg" src="assets/anime-sora.svg" alt="Hero result portrait">
+        </div>
         <h2 id="goTitle">Awesome Run, Math Hero!</h2>
         <p class="menu-sub si" id="goSubtitle">ඔයා හරිම දක්ෂ විදිහට දිව්වා!</p>
         <div class="go-stats">
           <div class="go-stat"><span>SCORE</span><strong id="goScore">0</strong></div>
-          <div class="go-stat"><span>LEVEL</span><strong id="goLevel">1</strong></div>
-          <div class="go-stat"><span>COINS</span><strong id="goCoins">0</strong></div>
+          <div class="go-stat"><span>STAGE</span><strong id="goLevel">1</strong></div>
+          <div class="go-stat"><span>STARS</span><strong id="goCoins">0</strong></div>
           <div class="go-stat"><span>SOLVED</span><strong id="goSolved">0</strong></div>
         </div>
-        <p class="go-best" id="goBestLine">🏆 Best Score: 0</p>
+        <p class="go-best" id="goBestLine">HIGH SCORE: 0</p>
         <div class="menu-btn-stack">
-          <button class="play-btn" id="playAgainBtn" type="button">RUN AGAIN! 🚀</button>
-          <button class="secondary-btn" id="openTrophyGoBtn" type="button">🏆 TROPHY ROOM (<span id="badgeCountGo">0/8</span>)</button>
-          <button class="secondary-btn" id="openReportGoBtn" type="button">📊 MATH REPORT CARD</button>
-          <button class="secondary-btn" id="openShopGoBtn" type="button">🦊 SKINS SHOP (🪙 <span id="bankCoinsGo">0</span>)</button>
-          <button class="secondary-btn" id="goMenuBtn" type="button">🗺️ CHOOSE WORLD</button>
+          <button class="play-btn" id="playAgainBtn" type="button">RUN AGAIN! ▶</button>
+          <div class="go-sub-actions">
+            <button class="secondary-btn" id="openTrophyGoBtn" type="button">BADGES (<span
+                id="badgeCountGo">0/8</span>)</button>
+            <button class="secondary-btn" id="openReportGoBtn" type="button">REPORT CARD</button>
+            <button class="secondary-btn" id="openShopGoBtn" type="button">HEROES (★ <span
+                id="bankCoinsGo">0</span>)</button>
+            <button class="secondary-btn" id="goMenuBtn" type="button">STAGES</button>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Runner Skins Shop Modal -->
+    <!-- Anime Hero Select Shop Modal -->
     <div class="screen-overlay" id="shopOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="shopTitle">
       <div class="menu-card shop-card">
         <div class="shop-header">
           <div>
-            <div class="menu-badge">RUNNER SHOP • චරිත වෙළඳසැල</div>
-            <h2 id="shopTitle">Unlock Finn Skins 🦊✨</h2>
+            <div class="menu-badge">HERO ROSTER • キャラクター選択 • චරිත වෙළඳසැල</div>
+            <h2 id="shopTitle">Choose Your Anime Runner!</h2>
           </div>
-          <div class="shop-wallet" id="shopWallet">🪙 <strong id="shopCoins">0</strong></div>
+          <div class="shop-wallet" id="shopWallet">★ <strong id="shopCoins">0</strong></div>
         </div>
-        <p class="menu-sub">Collect coins while running to unlock custom Finn skins with glowing trails!</p>
+        <p class="menu-sub">Collect stars during runs to unlock all 4 anime runners with custom outfits &amp; aura trails!</p>
         <div class="skins-grid" id="skinsGrid"></div>
         <div class="shop-footer">
-          <small class="shop-status" id="shopStatus">Pick a skin to equip or unlock!</small>
+          <small class="shop-status" id="shopStatus">Pick an anime hero to equip or unlock!</small>
           <button class="play-btn shop-close-btn" id="closeShopBtn" type="button">DONE ✓</button>
         </div>
       </div>
@@ -223,8 +254,8 @@
       <div class="menu-card report-card">
         <div class="shop-header">
           <div>
-            <div class="menu-badge">LEARNING ANALYTICS • ප්‍රගති වාර්තාව</div>
-            <h2 id="reportTitle">Math Accuracy Report Card 📊</h2>
+            <div class="menu-badge">BATTLE LOG • 成績表 • ප්‍රගති වාර්තාව</div>
+            <h2 id="reportTitle">Math Accuracy Report Card</h2>
           </div>
           <div class="accuracy-ring" id="reportOverallRing">
             <strong id="reportOverallPct">0%</strong>
@@ -242,8 +273,8 @@
             <strong id="reportTotalAttempts">0</strong>
           </div>
           <div class="report-stat-box">
-            <span>BEST STREAK</span>
-            <strong id="reportBestStreak">🔥 0</strong>
+            <span>MAX COMBO</span>
+            <strong id="reportBestStreak">0</strong>
           </div>
         </div>
 
@@ -262,15 +293,15 @@
       <div class="menu-card trophy-card">
         <div class="shop-header">
           <div>
-            <div class="menu-badge">TROPHY ROOM • ජයග්‍රහණ පදක්කම්</div>
-            <h2 id="trophyTitle">Explorer Achievements 🏆</h2>
+            <div class="menu-badge">TROPHY HALL • 実績 • ජයග්‍රහණ පදක්කම්</div>
+            <h2 id="trophyTitle">Anime Explorer Badges</h2>
           </div>
           <div class="trophy-counter" id="trophyCounter">
             <strong id="trophyCountText">0 / 8</strong>
             <span>UNLOCKED</span>
           </div>
         </div>
-        <p class="menu-sub">Unlock badges by solving math gates, building streaks, and exploring all 7 worlds (+10 🪙 each!).</p>
+        <p class="menu-sub">Unlock badges by smashing math gates, chaining combos, and clearing all 7 worlds (+10 ★ each!).</p>
         <div class="badges-grid" id="badgesGrid"></div>
         <div class="shop-footer">
           <small class="shop-status" id="trophyFooterNote">Keep running to collect every badge!</small>
@@ -281,9 +312,9 @@
 
     <!-- Live Achievement Unlocked Toast -->
     <div class="achievement-toast" id="achievementToast" hidden role="status" aria-live="polite">
-      <span class="ach-icon" id="achToastIcon">🏆</span>
+      <span class="ach-icon" id="achToastIcon">★</span>
       <div class="ach-body">
-        <span class="ach-eyebrow">ACHIEVEMENT UNLOCKED! • +10 🪙</span>
+        <span class="ach-eyebrow">BADGE UNLOCKED! • +10 ★</span>
         <strong id="achToastTitle">First Gate Smashed</strong>
         <small id="achToastDesc">Solve your very first Math Gate</small>
       </div>
