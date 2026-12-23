@@ -159,119 +159,478 @@
   ];
 
   const CURATED_QUESTIONS = [
-    // World 0: Addition & Subtraction
-    { world: 0, topic: "ADDITION", q: "8 + 5 = ?", si: "8ට 5ක් එකතු කළාම කීයද?", a: 13, hint: "Start at 8 and count 5 forward / 8 සිට 5ක් ගණන් කරන්න", explain: "8 + 5 = 13! නියමයි!" },
-    { world: 0, topic: "SUBTRACTION", q: "17 − 9 = ?", si: "17න් 9ක් අඩු කළාම කීයද?", a: 8, hint: "9 + 8 = 17 / 17 සිට පසුපසට 9ක් ගණන් කරන්න", explain: "17 − 9 = 8! හොඳයි!" },
-    // World 1: Multiplication & Division
-    { world: 1, topic: "MULTIPLICATION", q: "7 × 6 = ?", si: "7 හය වරක් කීයද?", a: 42, hint: "6 groups of 7 / 7 බැගින් කණ්ඩායම් 6ක්", explain: "7 × 6 = 42! සුපිරි!" },
-    { world: 1, topic: "DIVISION", q: "56 ÷ 8 = ?", si: "56, 8න් බෙදුවාම කීයද?", a: 7, hint: "8 × ? = 56", explain: "56 ÷ 8 = 7 because 8 × 7 = 56!" },
-    // World 2: Fractions
-    { world: 2, topic: "FRACTIONS", q: "3/4 of 20 = ?", si: "20න් 4න් 3ක් කීයද?", a: 15, hint: "20 ÷ 4 = 5, then 5 × 3 / මුලින් 4න් බෙදන්න", explain: "20 ÷ 4 = 5, then 5 × 3 = 15!" },
-    { world: 2, topic: "FRACTIONS", q: "1/2 of 36 = ?", si: "36න් භාගයක් කීයද?", a: 18, hint: "Divide 36 by 2 / 36 දෙකෙන් බෙදන්න", explain: "36 ÷ 2 = 18! භාගය 18යි!" },
-    // World 3: Algebra
-    { world: 3, topic: "ALGEBRA", q: "x + 9 = 21 → x = ?", si: "x + 9 = 21 නම් x කීයද?", a: 12, hint: "21 − 9 = x / 21න් 9 අඩු කරන්න", explain: "x = 21 − 9 = 12!" },
-    { world: 3, topic: "ALGEBRA", q: "3x = 27 → x = ?", si: "3x = 27 නම් x කීයද?", a: 9, hint: "27 ÷ 3 = x / 27, 3න් බෙදන්න", explain: "x = 27 ÷ 3 = 9!" },
-    // World 4: Geometry
-    { world: 4, topic: "GEOMETRY", q: "Square side 6 → Area?", si: "පැත්ත 6 වර්ගයක වර්ගඵලය?", a: 36, hint: "Area = side × side / පැත්ත × පැත්ත", explain: "6 × 6 = 36 square units!" },
-    { world: 4, topic: "GEOMETRY", q: "Triangle b=10, h=4 → Area?", si: "පාදය 10, උස 4 ත්‍රිකෝණ වර්ගඵලය?", a: 20, hint: "1/2 × base × height / 1/2 × 10 × 4", explain: "1/2 × 10 × 4 = 20!" },
-    // World 5: Patterns & Percentages
-    { world: 5, topic: "PATTERNS", q: "3, 6, 12, 24, ?", si: "ඊළඟ සංඛ්‍යාව කුමක්ද?", a: 48, hint: "Multiply by 2 each step / 2න් ගුණ කරන්න", explain: "24 × 2 = 48!" },
-    { world: 5, topic: "PERCENTAGES", q: "25% of 200 = ?", si: "200න් 25%ක් කීයද?", a: 50, hint: "25% = 1/4 → 200 ÷ 4", explain: "200 ÷ 4 = 50!" },
-    // World 6: Powers & Order of Ops
-    { world: 6, topic: "POWERS", q: "12² = ?", si: "12හි වර්ගය කීයද?", a: 144, hint: "12 × 12 / 12 දෙවරක් ගුණ කරන්න", explain: "12² = 12 × 12 = 144!" },
-    { world: 6, topic: "ORDER OF OPS", q: "6 + 4 × 3 = ?", si: "6 + 4 × 3 හි අගය?", a: 18, hint: "Multiply 4 × 3 first! / මුලින් ගුණ කරන්න", explain: "4 × 3 = 12, then 6 + 12 = 18!" }
+    // World 0: Number Forest — Addition, Subtraction, Word Problems, Rounding & Place Value
+    { world: 0, sub: "c0_1", topic: "ADDITION", q: "8 + 5 = ?", si: "8ට 5ක් එකතු කළාම කීයද?", a: 13, hint: "Start at 8 and count 5 forward / 8 සිට 5ක් ගණන් කරන්න", explain: "8 + 5 = 13! නියමයි!" },
+    { world: 0, sub: "c0_2", topic: "SUBTRACTION", q: "17 − 9 = ?", si: "17න් 9ක් අඩු කළාම කීයද?", a: 8, hint: "9 + 8 = 17 / 17 සිට පසුපසට 9ක් ගණන් කරන්න", explain: "17 − 9 = 8! හොඳයි!" },
+    { world: 0, sub: "c0_3", topic: "ADDITION", q: "27 + 16 = ?", si: "27ට 16ක් එකතු කළාම කීයද?", a: 43, hint: "27 + 10 = 37, then + 6 / 27 + 10 = 37, තව 6ක්", explain: "27 + 16 = 43!" },
+    { world: 0, sub: "c0_4", topic: "SUBTRACTION", q: "50 − 18 = ?", si: "50න් 18ක් අඩු කළාම කීයද?", a: 32, hint: "50 − 20 = 30, then + 2 / 50න් 20 අඩු කර 2ක් එකතු කරන්න", explain: "50 − 18 = 32!" },
+    { world: 0, sub: "c0_5", topic: "WORD PROBLEM", q: "14 apples, eat 6 → left?", si: "ඇපල් 14න් 6ක් කෑවාම ඉතිරි කීයද?", a: 8, hint: "Subtract 6 from 14 / 14න් 6ක් අඩු කරන්න", explain: "14 − 6 = 8 apples left!" },
+    { world: 0, sub: "c0_6", topic: "WORD PROBLEM", q: "Bus has 18, 9 get on → total?", si: "බසයේ 18යි, තව 9ක් නැග්ගාම මුළු ගණන?", a: 27, hint: "18 + 9 = ? / 18ට 9ක් එකතු කරන්න", explain: "18 + 9 = 27 passengers!" },
+    { world: 0, sub: "c0_7", topic: "PLACE VALUE", q: "Value of 6 in 364?", si: "364හි 6 ඉලක්කමේ ස්ථානීය අගය?", a: 60, hint: "6 is in the tens place / 6 තියෙන්නේ දහයේ ස්ථානයේ", explain: "6 tens = 60!" },
+    { world: 0, sub: "c0_8", topic: "ROUNDING", q: "Round 68 to nearest 10?", si: "68 ආසන්නතම දහයට වටයන්න", a: 70, hint: "8 ≥ 5, so round up / 8 නිසා ඉහළට වටයන්න", explain: "68 rounds up to 70!" },
+    { world: 0, sub: "c0_9", topic: "NUMBER SENSE", q: "Double of 24 = ?", si: "24හි දෙගුණය කීයද?", a: 48, hint: "24 + 24 / 24 දෙවරක් එකතු කරන්න", explain: "24 + 24 = 48!" },
+    { world: 0, sub: "c0_10", topic: "ADDITION", q: "9 + ? = 25", si: "9ට කීයක් එකතු කළාම 25ද?", a: 16, hint: "25 − 9 = ? / 25න් 9 අඩු කරන්න", explain: "9 + 16 = 25!" },
+
+    // World 1: Times Table Bay — Multiplication, Division, Remainders, HCF/LCM & Primes
+    { world: 1, sub: "c1_1", topic: "MULTIPLICATION", q: "7 × 6 = ?", si: "7 හය වරක් කීයද?", a: 42, hint: "6 groups of 7 / 7 බැගින් කණ්ඩායම් 6ක්", explain: "7 × 6 = 42! සුපිරි!" },
+    { world: 1, sub: "c1_2", topic: "DIVISION", q: "56 ÷ 8 = ?", si: "56, 8න් බෙදුවාම කීයද?", a: 7, hint: "8 × ? = 56", explain: "56 ÷ 8 = 7 because 8 × 7 = 56!" },
+    { world: 1, sub: "c1_3", topic: "MULTIPLICATION", q: "12 × 8 = ?", si: "12 අට වරක් කීයද?", a: 96, hint: "10×8 + 2×8 = 80 + 16", explain: "12 × 8 = 96!" },
+    { world: 1, sub: "c1_4", topic: "REMAINDERS", q: "29 ÷ 5 → Remainder?", si: "29, 5න් බෙදූ විට ශේෂය කීයද?", a: 4, hint: "5 × 5 = 25, 29 − 25 = ? / 25ට කීයක් වැඩිද?", explain: "29 = 5×5 + 4, remainder is 4!" },
+    { world: 1, sub: "c1_5", topic: "FACTORS & LCM", q: "LCM of 4 and 6?", si: "4 සහ 6හි කුඩාම පොදු ගුණාකාරය?", a: 12, hint: "Multiples of 4: 4,8,12 • 6: 6,12", explain: "LCM(4, 6) = 12!" },
+    { world: 1, sub: "c1_6", topic: "FACTORS & LCM", q: "HCF of 12 and 18?", si: "12 සහ 18හි මහා පොදු සාධකය?", a: 6, hint: "Largest number dividing 12 & 18", explain: "HCF(12, 18) = 6!" },
+    { world: 1, sub: "c1_7", topic: "WORD PROBLEM", q: "6 boxes × 9 pencils = ?", si: "පෙට්ටි 6ක පැන්සල් 9 බැගින් මුළු ගණන?", a: 54, hint: "Multiply 6 by 9 / 6 × 9", explain: "6 × 9 = 54 pencils!" },
+    { world: 1, sub: "c1_8", topic: "DIVISION", q: "72 sweets ÷ 9 kids = ?", si: "ටොෆි 72ක් ළමයි 9ට බෙදුවාම එක්කෙනෙකුට?", a: 8, hint: "9 × ? = 72", explain: "72 ÷ 9 = 8 sweets each!" },
+    { world: 1, sub: "c1_9", topic: "PRIMES", q: "Next prime after 11?", si: "11ට පසු ඊළඟ ප්‍රථමක සංඛ්‍යාව?", a: 13, hint: "12 is even, check 13 / 12 ඉරට්ටේ, 13 බලන්න", explain: "13 is only divisible by 1 and 13!" },
+    { world: 1, sub: "c1_10", topic: "MULTIPLICATION", q: "15 × 6 = ?", si: "15 හය වරක් කීයද?", a: 90, hint: "15 × 2 = 30, then × 3", explain: "15 × 6 = 90!" },
+
+    // World 2: Fraction Land — Fractions, Decimals, Ratios, Time & Measurements
+    { world: 2, sub: "c2_1", topic: "FRACTIONS", q: "3/4 of 20 = ?", si: "20න් 4න් 3ක් කීයද?", a: 15, hint: "20 ÷ 4 = 5, then 5 × 3 / මුලින් 4න් බෙදන්න", explain: "20 ÷ 4 = 5, then 5 × 3 = 15!" },
+    { world: 2, sub: "c2_2", topic: "FRACTIONS", q: "1/2 of 36 = ?", si: "36න් භාගයක් කීයද?", a: 18, hint: "Divide 36 by 2 / 36 දෙකෙන් බෙදන්න", explain: "36 ÷ 2 = 18! භාගය 18යි!" },
+    { world: 2, sub: "c2_3", topic: "FRACTIONS", q: "2/3 = ?/12", si: "2/3 = ?/12 හි හිස්තැනට අගය?", a: 8, hint: "3 × 4 = 12, so 2 × 4 = ?", explain: "Multiply top & bottom by 4 → 8/12!" },
+    { world: 2, sub: "c2_4", topic: "DECIMALS", q: "2.5 + 1.5 = ?", si: "2.5ට 1.5ක් එකතු කළාම?", a: 4, hint: "2 + 1 = 3 and 0.5 + 0.5 = 1", explain: "2.5 + 1.5 = 4!" },
+    { world: 2, sub: "c2_5", topic: "DECIMALS", q: "6.4 − 2.9 = ?", si: "6.4න් 2.9ක් අඩු කළාම?", a: 3.5, hint: "6.4 − 3 = 3.4, then + 0.1", explain: "6.4 − 2.9 = 3.5!" },
+    { world: 2, sub: "c2_6", topic: "DECIMALS", q: "4.7 × 10 = ?", si: "4.7 දහයෙන් ගුණ කළාම?", a: 47, hint: "Shift decimal 1 place right / දශම තිත දකුණට 1ක්", explain: "4.7 × 10 = 47!" },
+    { world: 2, sub: "c2_7", topic: "RATIOS", q: "Ratio 2:5 → 6 : ?", si: "2:5 අනුපාතයට 6 : ? සමාන වේ", a: 15, hint: "2 × 3 = 6, so 5 × 3 = ?", explain: "Multiply both by 3 → 6 : 15!" },
+    { world: 2, sub: "c2_8", topic: "TIME", q: "2 hrs 15 min = ? min", si: "පැය 2 මිනිත්තු 15 = මිනිත්තු කීයද?", a: 135, hint: "2 × 60 = 120, then + 15", explain: "120 + 15 = 135 minutes!" },
+    { world: 2, sub: "c2_9", topic: "MEASUREMENTS", q: "3.5 km = ? meters", si: "කි.මී. 3.5 = මීටර් කීයද?", a: 3500, choices: [350, 3500, 3050], hint: "1 km = 1000 m → 3.5 × 1000", explain: "3.5 × 1000 = 3500 m!" },
+    { world: 2, sub: "c2_10", topic: "FRACTIONS", q: "1/2 + 1/4 = ?", si: "1/2ට 1/4ක් එකතු කළාම?", a: "3/4", choices: ["3/4", "2/6", "2/4"], hint: "1/2 = 2/4, so 2/4 + 1/4", explain: "2/4 + 1/4 = 3/4!" },
+
+    // World 3: Algebra Space — Equations, Two-Step Algebra, Substitution & Integers
+    { world: 3, sub: "c3_1", topic: "ALGEBRA", q: "x + 9 = 21 → x = ?", si: "x + 9 = 21 නම් x කීයද?", a: 12, hint: "21 − 9 = x / 21න් 9 අඩු කරන්න", explain: "x = 21 − 9 = 12!" },
+    { world: 3, sub: "c3_2", topic: "ALGEBRA", q: "3x = 27 → x = ?", si: "3x = 27 නම් x කීයද?", a: 9, hint: "27 ÷ 3 = x / 27, 3න් බෙදන්න", explain: "x = 27 ÷ 3 = 9!" },
+    { world: 3, sub: "c3_3", topic: "ALGEBRA", q: "2x + 5 = 19 → x = ?", si: "2x + 5 = 19 නම් x කීයද?", a: 7, hint: "2x = 19 − 5 = 14, then ÷ 2", explain: "2x = 14 → x = 7!" },
+    { world: 3, sub: "c3_4", topic: "ALGEBRA", q: "x ÷ 4 = 8 → x = ?", si: "x ÷ 4 = 8 නම් x කීයද?", a: 32, hint: "Multiply 8 × 4 / 8 හතරෙන් ගුණ කරන්න", explain: "x = 8 × 4 = 32!" },
+    { world: 3, sub: "c3_5", topic: "ALGEBRA", q: "If a=6, 4a − 5 = ?", si: "a = 6 නම් 4a − 5 කීයද?", a: 19, hint: "4 × 6 = 24, then − 5", explain: "24 − 5 = 19!" },
+    { world: 3, sub: "c3_6", topic: "INTEGERS", q: "−5 + 12 = ?", si: "−5ට 12ක් එකතු කළාම?", a: 7, hint: "Same as 12 − 5 / 12න් 5ක් අඩු කළා හා සමානයි", explain: "−5 + 12 = 7!" },
+    { world: 3, sub: "c3_7", topic: "INTEGERS", q: "4 − 11 = ?", si: "4න් 11ක් අඩු කළාම?", a: -7, hint: "Goes 7 below zero / බිංදුවට වඩා 7ක් අඩුයි", explain: "4 − 11 = −7!" },
+    { world: 3, sub: "c3_8", topic: "INTEGERS", q: "−4 × 6 = ?", si: "−4 × 6 කීයද?", a: -24, hint: "Negative × Positive = Negative", explain: "−4 × 6 = −24!" },
+    { world: 3, sub: "c3_9", topic: "ALGEBRA", q: "3x − 7 = 20 → x = ?", si: "3x − 7 = 20 නම් x කීයද?", a: 9, hint: "3x = 20 + 7 = 27, then ÷ 3", explain: "3x = 27 → x = 9!" },
+    { world: 3, sub: "c3_10", topic: "FUNCTIONS", q: "f(x) = 3x + 2 → f(5)?", si: "f(x) = 3x + 2 නම් f(5) කීයද?", a: 17, hint: "3 × 5 + 2 = ?", explain: "3(5) + 2 = 15 + 2 = 17!" },
+
+    // World 4: Shape Kingdom — Area, Perimeter, Angles, Volume & Shapes
+    { world: 4, sub: "c4_1", topic: "GEOMETRY", q: "Square side 6 → Area?", si: "පැත්ත 6 වර්ගයක වර්ගඵලය?", a: 36, hint: "Area = side × side / පැත්ත × පැත්ත", explain: "6 × 6 = 36 square units!" },
+    { world: 4, sub: "c4_2", topic: "GEOMETRY", q: "Triangle b=10, h=4 → Area?", si: "පාදය 10, උස 4 ත්‍රිකෝණ වර්ගඵලය?", a: 20, hint: "1/2 × base × height / 1/2 × 10 × 4", explain: "1/2 × 10 × 4 = 20!" },
+    { world: 4, sub: "c4_3", topic: "ANGLES", q: "Triangle: 50°, 60° → 3rd?", si: "ත්‍රිකෝණයේ කෝණ 50°, 60° නම් 3වන කෝණය?", a: 70, hint: "Angles sum to 180° → 180 − 110", explain: "180° − (50° + 60°) = 70°!" },
+    { world: 4, sub: "c4_4", topic: "ANGLES", q: "Straight line: 125° + ? = 180°", si: "සරල රේඛාවක 125°ට ඉතිරි කෝණය?", a: 55, hint: "180 − 125 = ?", explain: "180° − 125° = 55°!" },
+    { world: 4, sub: "c4_5", topic: "GEOMETRY", q: "Square Area 64 → side?", si: "වර්ගඵලය 64 වර්ගයක පැත්ත?", a: 8, hint: "? × ? = 64 / √64 කීයද?", explain: "8 × 8 = 64 → side is 8!" },
+    { world: 4, sub: "c4_6", topic: "VOLUME", q: "Cube side 4 → Volume?", si: "පැත්ත 4 ඝනකයක පරිමාව?", a: 64, hint: "4 × 4 × 4 = ?", explain: "4 × 4 × 4 = 64 cubic units!" },
+    { world: 4, sub: "c4_7", topic: "VOLUME", q: "Box 5×4×3 → Volume?", si: "5×4×3 පෙට්ටියක පරිමාව?", a: 60, hint: "Multiply length × width × height", explain: "5 × 4 × 3 = 60!" },
+    { world: 4, sub: "c4_8", topic: "GEOMETRY", q: "Circle radius 9 → Diameter?", si: "අරය 9 වෘත්තයක විෂ්කම්භය?", a: 18, hint: "Diameter = 2 × radius / අරය × 2", explain: "2 × 9 = 18!" },
+    { world: 4, sub: "c4_9", topic: "GEOMETRY", q: "Hexagon has ? sides", si: "ෂඩස්‍රයකට පැති කීයක් තියෙනවද?", a: 6, hint: "Hex = 6 / ෂඩ් = 6", explain: "A hexagon has 6 sides!" },
+    { world: 4, sub: "c4_10", topic: "ANGLES", q: "Right angle = ? degrees", si: "සෘජු කෝණයක අංශක ගණන?", a: 90, choices: [45, 90, 180], hint: "Corner of a square / වර්ගයක කෙළවර කෝණය", explain: "A right angle is 90°!" },
+
+    // World 5: Pattern Peaks — Patterns, Percentages, Averages, Discounts & Profit
+    { world: 5, sub: "c5_1", topic: "PATTERNS", q: "3, 6, 12, 24, ?", si: "ඊළඟ සංඛ්‍යාව කුමක්ද?", a: 48, hint: "Multiply by 2 each step / 2න් ගුණ කරන්න", explain: "24 × 2 = 48!" },
+    { world: 5, sub: "c5_2", topic: "PERCENTAGES", q: "25% of 200 = ?", si: "200න් 25%ක් කීයද?", a: 50, hint: "25% = 1/4 → 200 ÷ 4", explain: "200 ÷ 4 = 50!" },
+    { world: 5, sub: "c5_3", topic: "PATTERNS", q: "1, 4, 9, 16, 25, ?", si: "ඊළඟ වර්ග සංඛ්‍යාව කුමක්ද?", a: 36, hint: "Squares: 1², 2², 3², 4², 5², 6²", explain: "6² = 36!" },
+    { world: 5, sub: "c5_4", topic: "PATTERNS", q: "2, 3, 5, 8, 13, ?", si: "රටාවේ ඊළඟ සංඛ්‍යාව?", a: 21, hint: "Add the last two: 8 + 13", explain: "8 + 13 = 21 (Fibonacci pattern)!" },
+    { world: 5, sub: "c5_5", topic: "PERCENTAGES", q: "15% of 200 = ?", si: "200න් 15%ක් කීයද?", a: 30, hint: "10% = 20, 5% = 10 → 20 + 10", explain: "15% of 200 = 30!" },
+    { world: 5, sub: "c5_6", topic: "DISCOUNTS", q: "Rs.200 with 20% off → Price?", si: "රු.200ට 20% වට්ටමක් පසු මිල?", a: 160, hint: "20% of 200 = 40 → 200 − 40", explain: "200 − 40 = Rs.160!" },
+    { world: 5, sub: "c5_7", topic: "AVERAGES", q: "Average of 8, 12, 16?", si: "8, 12, 16 හි මධ්‍යන්‍යය කීයද?", a: 12, hint: "(8 + 12 + 16) ÷ 3 = 36 ÷ 3", explain: "36 ÷ 3 = 12!" },
+    { world: 5, sub: "c5_8", topic: "PROFIT & LOSS", q: "Buy 85, Sell 120 → Profit?", si: "රු.85ට ගෙන 120ට විකුණූ විට ලාභය?", a: 35, hint: "Profit = Sell − Buy / 120 − 85", explain: "120 − 85 = 35 profit!" },
+    { world: 5, sub: "c5_9", topic: "PATTERNS", q: "80, 40, 20, 10, ?", si: "ඊළඟ සංඛ්‍යාව කුමක්ද?", a: 5, hint: "Divide by 2 each step / 2න් බෙදන්න", explain: "10 ÷ 2 = 5!" },
+    { world: 5, sub: "c5_10", topic: "PERCENTAGES", q: "Increase 60 by 50% = ?", si: "60ක් 50%කින් වැඩි කළාම?", a: 90, hint: "50% of 60 = 30 → 60 + 30", explain: "60 + 30 = 90!" },
+
+    // World 6: Power Volcano — Powers, Roots, BODMAS, Index Laws & Factorials
+    { world: 6, sub: "c6_1", topic: "POWERS", q: "12² = ?", si: "12හි වර්ගය කීයද?", a: 144, hint: "12 × 12 / 12 දෙවරක් ගුණ කරන්න", explain: "12² = 12 × 12 = 144!" },
+    { world: 6, sub: "c6_2", topic: "ORDER OF OPS", q: "6 + 4 × 3 = ?", si: "6 + 4 × 3 හි අගය?", a: 18, hint: "Multiply 4 × 3 first! / මුලින් ගුණ කරන්න", explain: "4 × 3 = 12, then 6 + 12 = 18!" },
+    { world: 6, sub: "c6_3", topic: "ROOTS", q: "√121 = ?", si: "121හි වර්ගමූලය කීයද?", a: 11, hint: "? × ? = 121", explain: "11 × 11 = 121 → √121 = 11!" },
+    { world: 6, sub: "c6_4", topic: "POWERS", q: "2⁵ = ?", si: "2හි 5වන බලය කීයද?", a: 32, hint: "2 × 2 × 2 × 2 × 2", explain: "2⁵ = 32!" },
+    { world: 6, sub: "c6_5", topic: "POWERS", q: "5³ = ?", si: "5හි ඝනය (5×5×5) කීයද?", a: 125, hint: "5 × 5 = 25, then × 5", explain: "5³ = 125!" },
+    { world: 6, sub: "c6_6", topic: "ORDER OF OPS", q: "(7 + 5) × 4 = ?", si: "(7 + 5) × 4 හි අගය?", a: 48, hint: "Brackets first: 7 + 5 = 12", explain: "12 × 4 = 48!" },
+    { world: 6, sub: "c6_7", topic: "POWERS", q: "3² + 4² = ?", si: "3² + 4² කීයද?", a: 25, hint: "9 + 16 = ?", explain: "3² + 4² = 9 + 16 = 25!" },
+    { world: 6, sub: "c6_8", topic: "INDEX LAWS", q: "2³ × 2⁴ = 2^?", si: "2³ × 2⁴ = 2හි කීවන බලයද?", a: 7, hint: "Add exponents: 3 + 4 / දර්ශක එකතු කරන්න", explain: "2³ × 2⁴ = 2^(3+4) = 2⁷!" },
+    { world: 6, sub: "c6_9", topic: "FACTORIAL", q: "4! = 4×3×2×1 = ?", si: "4! හි අගය කීයද?", a: 24, hint: "4 × 3 = 12, then × 2", explain: "4! = 24!" },
+    { world: 6, sub: "c6_10", topic: "ROOTS", q: "√169 = ?", si: "169හි වර්ගමූලය කීයද?", a: 13, hint: "13 × 13 = 169", explain: "√169 = 13!" }
   ];
 
   function randInt(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
   }
 
-  function generateQuestionForWorld(worldIdx) {
-    const w = worldIdx % WORLDS.length;
-    if (w === 0) {
-      if (Math.random() < 0.5) {
-        const a = randInt(5, 19), b = randInt(4, 15);
-        return { world: 0, topic: "ADDITION", q: `${a} + ${b} = ?`, si: `${a}ට ${b}ක් එකතු කළාම?`, a: a + b, hint: `Add ${a} and ${b} step by step`, explain: `${a} + ${b} = ${a + b}!` };
-      } else {
-        const b = randInt(4, 14), ans = randInt(5, 16), a = b + ans;
-        return { world: 0, topic: "SUBTRACTION", q: `${a} − ${b} = ?`, si: `${a}න් ${b}ක් අඩු කළාම?`, a: ans, hint: `Count back ${b} from ${a}`, explain: `${a} − ${b} = ${ans}!` };
-      }
-    }
-    if (w === 1) {
-      if (Math.random() < 0.55) {
-        const a = randInt(3, 12), b = randInt(3, 9);
-        return { world: 1, topic: "MULTIPLICATION", q: `${a} × ${b} = ?`, si: `${a} × ${b} කීයද?`, a: a * b, hint: `${b} groups of ${a}`, explain: `${a} × ${b} = ${a * b}!` };
-      } else {
-        const b = randInt(3, 9), ans = randInt(4, 12), a = b * ans;
-        return { world: 1, topic: "DIVISION", q: `${a} ÷ ${b} = ?`, si: `${a}, ${b}න් බෙදුවාම?`, a: ans, hint: `${b} × ? = ${a}`, explain: `${a} ÷ ${b} = ${ans}!` };
-      }
-    }
-    if (w === 2) {
-      const den = [2, 4, 5][randInt(0, 2)];
-      const num = den === 2 ? 1 : randInt(1, den - 1);
-      const mult = randInt(3, 8);
-      const total = den * mult;
-      const ans = num * mult;
-      return { world: 2, topic: "FRACTIONS", q: `${num}/${den} of ${total} = ?`, si: `${total}න් ${den}න් ${num}ක් කීයද?`, a: ans, hint: `${total} ÷ ${den} = ${mult}, then × ${num}`, explain: `${num}/${den} of ${total} = ${ans}!` };
-    }
-    if (w === 3) {
-      if (Math.random() < 0.5) {
-        const x = randInt(4, 18), b = randInt(5, 15);
-        return { world: 3, topic: "ALGEBRA", q: `x + ${b} = ${x + b} → x = ?`, si: `x + ${b} = ${x + b} නම් x?`, a: x, hint: `Subtract ${b} from ${x + b}`, explain: `x = ${x + b} − ${b} = ${x}!` };
-      } else {
-        const m = randInt(2, 7), x = randInt(3, 12);
-        return { world: 3, topic: "ALGEBRA", q: `${m}x = ${m * x} → x = ?`, si: `${m}x = ${m * x} නම් x?`, a: x, hint: `Divide ${m * x} by ${m}`, explain: `x = ${m * x} ÷ ${m} = ${x}!` };
-      }
-    }
-    if (w === 4) {
-      if (Math.random() < 0.5) {
-        const s = randInt(4, 11);
-        return { world: 4, topic: "GEOMETRY", q: `Square side ${s} → Area?`, si: `පැත්ත ${s} වර්ගයක වර්ගඵලය?`, a: s * s, hint: `Area = ${s} × ${s}`, explain: `${s} × ${s} = ${s * s}!` };
-      } else {
-        const l = randInt(5, 12), wid = randInt(3, 8);
-        return { world: 4, topic: "GEOMETRY", q: `Rect ${l}×${wid} → Perimeter?`, si: `${l} සහ ${wid} ඍජුකෝණාස්‍ර පරිමිතිය?`, a: 2 * (l + wid), hint: `2 × (${l} + ${wid})`, explain: `2 × (${l} + ${wid}) = ${2 * (l + wid)}!` };
-      }
-    }
-    if (w === 5) {
-      if (Math.random() < 0.5) {
-        const start = randInt(2, 6), step = randInt(3, 7);
-        const seq = [start, start + step, start + step * 2, start + step * 3];
-        const ans = start + step * 4;
-        return { world: 5, topic: "PATTERNS", q: `${seq.join(", ")}, ?`, si: "ඊළඟ සංඛ්‍යාව කුමක්ද?", a: ans, hint: `Add +${step} each time`, explain: `${seq[3]} + ${step} = ${ans}!` };
-      } else {
-        const pct = [10, 20, 25, 50][randInt(0, 3)];
-        const base = [40, 80, 100, 120, 200][randInt(0, 4)];
-        const ans = Math.round((pct / 100) * base);
-        return { world: 5, topic: "PERCENTAGES", q: `${pct}% of ${base} = ?`, si: `${base}න් ${pct}%ක් කීයද?`, a: ans, hint: `${pct}% = ${pct}/100 of ${base}`, explain: `${pct}% of ${base} = ${ans}!` };
-      }
-    }
-    if (Math.random() < 0.5) {
-      const n = randInt(4, 13);
-      return { world: 6, topic: "POWERS", q: `${n}² = ?`, si: `${n}හි වර්ගය කීයද?`, a: n * n, hint: `${n} × ${n}`, explain: `${n}² = ${n * n}!` };
-    } else {
-      const a = randInt(2, 10), b = randInt(2, 7), c = randInt(2, 6);
-      const ans = a + b * c;
-      return { world: 6, topic: "ORDER OF OPS", q: `${a} + ${b} × ${c} = ?`, si: `${a} + ${b} × ${c} හි අගය?`, a: ans, hint: `Multiply ${b} × ${c} first!`, explain: `${b}×${c} = ${b * c}, + ${a} = ${ans}!` };
-    }
+  function pickOne(arr) {
+    return arr[randInt(0, arr.length - 1)];
   }
 
-  function makeChoices(correct) {
+  function gcd(a, b) {
+    return b === 0 ? a : gcd(b, a % b);
+  }
+
+  // Diverse multi-template procedural math question engine across all 7 worlds
+  function generateQuestionForWorld(worldIdx) {
+    const w = worldIdx % WORLDS.length;
+
+    const generatorsByWorld = [
+      // World 0: Number Forest (8 distinct types)
+      [
+        () => {
+          const a = randInt(12, 48), b = randInt(7, 36);
+          return { world: 0, sub: "w0_add", topic: "ADDITION", q: `${a} + ${b} = ?`, si: `${a}ට ${b}ක් එකතු කළාම?`, a: a + b, hint: `Split tens & ones: ${a} + ${b}`, explain: `${a} + ${b} = ${a + b}!` };
+        },
+        () => {
+          const b = randInt(7, 29), ans = randInt(9, 42), a = b + ans;
+          return { world: 0, sub: "w0_sub", topic: "SUBTRACTION", q: `${a} − ${b} = ?`, si: `${a}න් ${b}ක් අඩු කළාම?`, a: ans, hint: `Count back ${b} from ${a}`, explain: `${a} − ${b} = ${ans}!` };
+        },
+        () => {
+          const a = randInt(5, 16), b = randInt(4, 14), c = randInt(3, 12);
+          return { world: 0, sub: "w0_add3", topic: "ADDITION", q: `${a} + ${b} + ${c} = ?`, si: `${a} + ${b} + ${c} එකතුව?`, a: a + b + c, hint: `First ${a} + ${b} = ${a + b}, then + ${c}`, explain: `${a} + ${b} + ${c} = ${a + b + c}!` };
+        },
+        () => {
+          const a = randInt(7, 24), ans = randInt(6, 22), total = a + ans;
+          return { world: 0, sub: "w0_missAdd", topic: "ADDITION", q: `${a} + ? = ${total}`, si: `${a}ට කීයක් එකතු කළාම ${total}ද?`, a: ans, hint: `${total} − ${a} = ?`, explain: `${a} + ${ans} = ${total}!` };
+        },
+        () => {
+          const ans = randInt(6, 19), rem = randInt(8, 25), a = ans + rem;
+          return { world: 0, sub: "w0_missSub", topic: "SUBTRACTION", q: `${a} − ? = ${rem}`, si: `${a}න් කීයක් අඩු කළාම ${rem}ද?`, a: ans, hint: `${a} − ${rem} = ?`, explain: `${a} − ${ans} = ${rem}!` };
+        },
+        () => {
+          const a = randInt(12, 28), b = randInt(6, 16), c = randInt(4, 12);
+          const ans = a + b - c;
+          return { world: 0, sub: "w0_mix", topic: "ADD & SUB", q: `${a} + ${b} − ${c} = ?`, si: `${a} + ${b} − ${c} කීයද?`, a: ans, hint: `${a} + ${b} = ${a + b}, then − ${c}`, explain: `${a + b} − ${c} = ${ans}!` };
+        },
+        () => {
+          const n = randInt(13, 46);
+          return { world: 0, sub: "w0_double", topic: "NUMBER SENSE", q: `Double of ${n} = ?`, si: `${n}හි දෙගුණය කීයද?`, a: n * 2, hint: `${n} + ${n} = ?`, explain: `${n} × 2 = ${n * 2}!` };
+        },
+        () => {
+          const tens = randInt(2, 8) * 10;
+          const ones = pickOne([1, 2, 3, 4, 6, 7, 8, 9]);
+          const num = tens + ones;
+          const ans = ones >= 5 ? tens + 10 : tens;
+          return { world: 0, sub: "w0_round", topic: "ROUNDING", q: `Round ${num} to nearest 10?`, si: `${num} ආසන්නතම දහයට වටයන්න`, a: ans, choices: [tens, tens + 10, Math.max(10, tens - 10)], hint: ones >= 5 ? `${ones} ≥ 5 → round up` : `${ones} < 5 → round down`, explain: `${num} rounds to ${ans}!` };
+        }
+      ],
+
+      // World 1: Times Table Bay (8 distinct types)
+      [
+        () => {
+          const a = randInt(4, 14), b = randInt(3, 12);
+          return { world: 1, sub: "w1_mul", topic: "MULTIPLICATION", q: `${a} × ${b} = ?`, si: `${a} × ${b} කීයද?`, a: a * b, hint: `${b} groups of ${a}`, explain: `${a} × ${b} = ${a * b}!` };
+        },
+        () => {
+          const b = randInt(3, 12), ans = randInt(4, 14), a = b * ans;
+          return { world: 1, sub: "w1_div", topic: "DIVISION", q: `${a} ÷ ${b} = ?`, si: `${a}, ${b}න් බෙදුවාම?`, a: ans, hint: `${b} × ? = ${a}`, explain: `${a} ÷ ${b} = ${ans}!` };
+        },
+        () => {
+          const a = randInt(4, 11), ans = randInt(4, 12);
+          return { world: 1, sub: "w1_missMul", topic: "MULTIPLICATION", q: `${a} × ? = ${a * ans}`, si: `${a} කීයෙන් ගුණ කළාම ${a * ans}ද?`, a: ans, hint: `${a * ans} ÷ ${a} = ?`, explain: `${a} × ${ans} = ${a * ans}!` };
+        },
+        () => {
+          const d = randInt(4, 9), qVal = randInt(3, 8), rem = randInt(1, d - 1);
+          const n = d * qVal + rem;
+          return { world: 1, sub: "w1_rem", topic: "REMAINDERS", q: `${n} ÷ ${d} → Remainder?`, si: `${n}, ${d}න් බෙදූ විට ශේෂය?`, a: rem, hint: `${d} × ${qVal} = ${d * qVal}, left over?`, explain: `${n} = ${d}×${qVal} + ${rem} → remainder ${rem}!` };
+        },
+        () => {
+          const a = randInt(12, 48), mult = pickOne([10, 100]);
+          const ans = a * mult;
+          return { world: 1, sub: "w1_mul10", topic: "MULTIPLICATION", q: `${a} × ${mult} = ?`, si: `${a} × ${mult} කීයද?`, a: ans, choices: [ans, ans / 10, ans * 10], hint: `Add ${mult === 10 ? "one 0" : "two 0s"} to ${a}`, explain: `${a} × ${mult} = ${ans}!` };
+        },
+        () => {
+          const pairs = [[4, 6], [6, 8], [4, 10], [6, 9], [8, 12], [5, 6], [3, 8], [9, 12]];
+          const [a, b] = pickOne(pairs);
+          const lcm = (a * b) / gcd(a, b);
+          return { world: 1, sub: "w1_lcm", topic: "FACTORS & LCM", q: `LCM of ${a} & ${b}?`, si: `${a} සහ ${b}හි කු.පො.ගු. (LCM)?`, a: lcm, hint: `Smallest common multiple of ${a} & ${b}`, explain: `LCM(${a}, ${b}) = ${lcm}!` };
+        },
+        () => {
+          const pairs = [[12, 18], [16, 24], [15, 25], [14, 21], [18, 27], [20, 30], [12, 20], [24, 36]];
+          const [a, b] = pickOne(pairs);
+          const h = gcd(a, b);
+          return { world: 1, sub: "w1_hcf", topic: "FACTORS & LCM", q: `HCF of ${a} & ${b}?`, si: `${a} සහ ${b}හි ම.පො.සා. (HCF)?`, a: h, hint: `Largest number dividing both ${a} & ${b}`, explain: `HCF(${a}, ${b}) = ${h}!` };
+        },
+        () => {
+          const boxes = randInt(4, 11), each = randInt(5, 12);
+          const items = pickOne([["bags", "candies", "බෑග්", "ටොෆි"], ["packs", "stickers", "පැකට්", "ස්ටිකර්"], ["trays", "cupcakes", "තැටි", "කේක්"]]);
+          return { world: 1, sub: "w1_word", topic: "WORD PROBLEM", q: `${boxes} ${items[0]} × ${each} ${items[1]}?`, si: `${items[2]} ${boxes}ක ${items[3]} ${each} බැගින් මුළු ගණන?`, a: boxes * each, hint: `Multiply ${boxes} × ${each}`, explain: `${boxes} × ${each} = ${boxes * each}!` };
+        }
+      ],
+
+      // World 2: Fraction Land (8 distinct types)
+      [
+        () => {
+          const den = pickOne([2, 3, 4, 5, 6, 8, 10]);
+          const num = den === 2 ? 1 : randInt(1, den - 1);
+          const mult = randInt(3, 11);
+          const total = den * mult;
+          const ans = num * mult;
+          return { world: 2, sub: "w2_fracOf", topic: "FRACTIONS", q: `${num}/${den} of ${total} = ?`, si: `${total}න් ${den}න් ${num}ක් කීයද?`, a: ans, hint: `${total} ÷ ${den} = ${mult}, then × ${num}`, explain: `${num}/${den} of ${total} = ${ans}!` };
+        },
+        () => {
+          const base = pickOne([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [3, 5], [5, 6]]);
+          const k = randInt(2, 6);
+          return { world: 2, sub: "w2_equiv", topic: "FRACTIONS", q: `${base[0]}/${base[1]} = ?/${base[1] * k}`, si: `${base[0]}/${base[1]} = ?/${base[1] * k} හි හිස්තැන?`, a: base[0] * k, hint: `${base[1]} × ${k} = ${base[1] * k}, so ${base[0]} × ${k}`, explain: `${base[0] * k}/${base[1] * k} = ${base[0]}/${base[1]}!` };
+        },
+        () => {
+          const a = randInt(11, 55) / 10;
+          const b = randInt(11, 45) / 10;
+          const ans = Number((a + b).toFixed(1));
+          return { world: 2, sub: "w2_decAdd", topic: "DECIMALS", q: `${a.toFixed(1)} + ${b.toFixed(1)} = ?`, si: `${a.toFixed(1)} + ${b.toFixed(1)} කීයද?`, a: ans, hint: `Line up the decimal points / දශම තිත එක එල්ලේ තබන්න`, explain: `${a.toFixed(1)} + ${b.toFixed(1)} = ${ans}!` };
+        },
+        () => {
+          const b = randInt(12, 39) / 10;
+          const diff = randInt(11, 45) / 10;
+          const a = Number((b + diff).toFixed(1));
+          const ans = Number(diff.toFixed(1));
+          return { world: 2, sub: "w2_decSub", topic: "DECIMALS", q: `${a.toFixed(1)} − ${b.toFixed(1)} = ?`, si: `${a.toFixed(1)}න් ${b.toFixed(1)} අඩු කළාම?`, a: ans, hint: `Subtract tenths then whole numbers`, explain: `${a.toFixed(1)} − ${b.toFixed(1)} = ${ans}!` };
+        },
+        () => {
+          const d = randInt(12, 89) / 10;
+          const ans = Math.round(d * 10);
+          return { world: 2, sub: "w2_dec10", topic: "DECIMALS", q: `${d.toFixed(1)} × 10 = ?`, si: `${d.toFixed(1)} දහයෙන් ගුණ කළාම?`, a: ans, hint: `Move decimal point 1 step right`, explain: `${d.toFixed(1)} × 10 = ${ans}!` };
+        },
+        () => {
+          const r1 = randInt(2, 5), r2 = randInt(2, 6);
+          const k = randInt(2, 6);
+          return { world: 2, sub: "w2_ratio", topic: "RATIOS", q: `Ratio ${r1}:${r2} → ${r1 * k} : ?`, si: `${r1}:${r2} අනුපාතයේ ${r1 * k} : ?`, a: r2 * k, hint: `${r1} × ${k} = ${r1 * k}, so ${r2} × ${k}`, explain: `${r1 * k} : ${r2 * k} simplifies to ${r1}:${r2}!` };
+        },
+        () => {
+          const hrs = randInt(1, 4), mins = pickOne([10, 15, 20, 25, 30, 40, 45]);
+          const ans = hrs * 60 + mins;
+          return { world: 2, sub: "w2_time", topic: "TIME", q: `${hrs}h ${mins}m = ? min`, si: `පැය ${hrs} මිනිත්තු ${mins} = මිනිත්තු කීයද?`, a: ans, hint: `${hrs} × 60 = ${hrs * 60}, then + ${mins}`, explain: `${hrs * 60} + ${mins} = ${ans} min!` };
+        },
+        () => {
+          const fracList = [
+            { q: "1/2 + 1/4 = ?", si: "1/2 + 1/4 කීයද?", a: "3/4", choices: ["3/4", "2/6", "1/3"], hint: "2/4 + 1/4 = ?", explain: "1/2 + 1/4 = 3/4!" },
+            { q: "3/4 − 1/2 = ?", si: "3/4න් 1/2ක් අඩු කළාම?", a: "1/4", choices: ["1/4", "2/2", "1/2"], hint: "3/4 − 2/4 = ?", explain: "3/4 − 2/4 = 1/4!" },
+            { q: "2/5 + 1/5 = ?", si: "2/5 + 1/5 කීයද?", a: "3/5", choices: ["3/5", "3/10", "2/5"], hint: "Same denominator: add tops", explain: "2/5 + 1/5 = 3/5!" },
+            { q: "5/6 − 1/6 = ?", si: "5/6න් 1/6ක් අඩු කළාම?", a: "2/3", choices: ["2/3", "4/12", "1/3"], hint: "4/6 simplifies to ?", explain: "4/6 = 2/3!" },
+            { q: "1/5 as a % = ?", si: "1/5 ප්‍රතිශතයක් ලෙස?", a: "20%", choices: ["20%", "25%", "15%"], hint: "100 ÷ 5 = ?", explain: "1/5 = 20%!" },
+            { q: "3/4 as a % = ?", si: "3/4 ප්‍රතිශතයක් ලෙස?", a: "75%", choices: ["75%", "60%", "80%"], hint: "3 × 25% = ?", explain: "3/4 = 75%!" }
+          ];
+          const item = pickOne(fracList);
+          return { world: 2, sub: "w2_fracOp", topic: "FRACTIONS", ...item };
+        }
+      ],
+
+      // World 3: Algebra Space (8 distinct types)
+      [
+        () => {
+          const x = randInt(5, 24), b = randInt(6, 19);
+          return { world: 3, sub: "w3_addX", topic: "ALGEBRA", q: `x + ${b} = ${x + b} → x = ?`, si: `x + ${b} = ${x + b} නම් x?`, a: x, hint: `Subtract ${b} from ${x + b}`, explain: `x = ${x + b} − ${b} = ${x}!` };
+        },
+        () => {
+          const b = randInt(5, 18), res = randInt(6, 22), x = b + res;
+          return { world: 3, sub: "w3_subX", topic: "ALGEBRA", q: `x − ${b} = ${res} → x = ?`, si: `x − ${b} = ${res} නම් x?`, a: x, hint: `Add ${res} + ${b}`, explain: `x = ${res} + ${b} = ${x}!` };
+        },
+        () => {
+          const m = randInt(2, 9), x = randInt(3, 13);
+          return { world: 3, sub: "w3_mulX", topic: "ALGEBRA", q: `${m}x = ${m * x} → x = ?`, si: `${m}x = ${m * x} නම් x?`, a: x, hint: `Divide ${m * x} by ${m}`, explain: `x = ${m * x} ÷ ${m} = ${x}!` };
+        },
+        () => {
+          const m = randInt(2, 6), x = randInt(3, 11), b = randInt(3, 14);
+          const rhs = m * x + b;
+          return { world: 3, sub: "w3_twoStepAdd", topic: "ALGEBRA", q: `${m}x + ${b} = ${rhs} → x?`, si: `${m}x + ${b} = ${rhs} නම් x?`, a: x, hint: `${m}x = ${rhs} − ${b} = ${m * x}`, explain: `${m}x = ${m * x} → x = ${x}!` };
+        },
+        () => {
+          const m = randInt(2, 6), x = randInt(4, 11), b = randInt(2, 10);
+          const rhs = m * x - b;
+          return { world: 3, sub: "w3_twoStepSub", topic: "ALGEBRA", q: `${m}x − ${b} = ${rhs} → x?`, si: `${m}x − ${b} = ${rhs} නම් x?`, a: x, hint: `${m}x = ${rhs} + ${b} = ${m * x}`, explain: `${m}x = ${m * x} → x = ${x}!` };
+        },
+        () => {
+          const d = randInt(3, 8), res = randInt(4, 12);
+          return { world: 3, sub: "w3_divX", topic: "ALGEBRA", q: `x ÷ ${d} = ${res} → x?`, si: `x ÷ ${d} = ${res} නම් x?`, a: d * res, hint: `Multiply ${res} × ${d}`, explain: `x = ${res} × ${d} = ${d * res}!` };
+        },
+        () => {
+          const m = randInt(2, 6), a = randInt(3, 9), b = randInt(2, 10);
+          return { world: 3, sub: "w3_eval", topic: "FUNCTIONS", q: `If a=${a}, ${m}a + ${b} = ?`, si: `a = ${a} නම් ${m}a + ${b} කීයද?`, a: m * a + b, hint: `${m} × ${a} = ${m * a}, then + ${b}`, explain: `${m}(${a}) + ${b} = ${m * a + b}!` };
+        },
+        () => {
+          const mode = randInt(0, 2);
+          if (mode === 0) {
+            const a = randInt(3, 12), b = randInt(a + 2, a + 14);
+            return { world: 3, sub: "w3_int", topic: "INTEGERS", q: `−${a} + ${b} = ?`, si: `−${a}ට ${b}ක් එකතු කළාම?`, a: b - a, hint: `Same as ${b} − ${a}`, explain: `−${a} + ${b} = ${b - a}!` };
+          } else if (mode === 1) {
+            const a = randInt(2, 9), b = randInt(a + 3, a + 12);
+            return { world: 3, sub: "w3_int", topic: "INTEGERS", q: `${a} − ${b} = ?`, si: `${a}න් ${b}ක් අඩු කළාම?`, a: a - b, hint: `Difference is ${b - a}, below zero`, explain: `${a} − ${b} = ${a - b}!` };
+          }
+          const a = randInt(2, 8), b = randInt(3, 8);
+          return { world: 3, sub: "w3_int", topic: "INTEGERS", q: `−${a} × ${b} = ?`, si: `−${a} × ${b} කීයද?`, a: -(a * b), hint: `Negative × Positive = Negative`, explain: `−${a} × ${b} = −${a * b}!` };
+        }
+      ],
+
+      // World 4: Shape Kingdom (8 distinct types)
+      [
+        () => {
+          const s = randInt(4, 14);
+          return { world: 4, sub: "w4_sqArea", topic: "GEOMETRY", q: `Square side ${s} → Area?`, si: `පැත්ත ${s} වර්ගයක වර්ගඵලය?`, a: s * s, hint: `Area = ${s} × ${s}`, explain: `${s} × ${s} = ${s * s}!` };
+        },
+        () => {
+          const s = randInt(5, 18);
+          return { world: 4, sub: "w4_sqPerim", topic: "GEOMETRY", q: `Square side ${s} → Perimeter?`, si: `පැත්ත ${s} වර්ගයක පරිමිතිය?`, a: s * 4, hint: `4 equal sides: 4 × ${s}`, explain: `4 × ${s} = ${s * 4}!` };
+        },
+        () => {
+          const l = randInt(5, 14), wid = randInt(3, 9);
+          return { world: 4, sub: "w4_rectArea", topic: "GEOMETRY", q: `Rect ${l}×${wid} → Area?`, si: `${l} සහ ${wid} ඍජුකෝණාස්‍ර වර්ගඵලය?`, a: l * wid, hint: `Area = length × width`, explain: `${l} × ${wid} = ${l * wid}!` };
+        },
+        () => {
+          const l = randInt(5, 14), wid = randInt(3, 9);
+          return { world: 4, sub: "w4_rectPerim", topic: "GEOMETRY", q: `Rect ${l}×${wid} → Perimeter?`, si: `${l} සහ ${wid} ඍජුකෝණාස්‍ර පරිමිතිය?`, a: 2 * (l + wid), hint: `2 × (${l} + ${wid})`, explain: `2 × (${l} + ${wid}) = ${2 * (l + wid)}!` };
+        },
+        () => {
+          const b = randInt(4, 14) * 2, h = randInt(3, 10);
+          return { world: 4, sub: "w4_triArea", topic: "GEOMETRY", q: `Triangle b=${b}, h=${h} → Area?`, si: `පාදය ${b}, උස ${h} ත්‍රිකෝණ වර්ගඵලය?`, a: (b * h) / 2, hint: `1/2 × ${b} × ${h}`, explain: `1/2 × ${b} × ${h} = ${(b * h) / 2}!` };
+        },
+        () => {
+          const a1 = randInt(30, 80), a2 = randInt(30, 80);
+          const ans = 180 - a1 - a2;
+          return { world: 4, sub: "w4_triAng", topic: "ANGLES", q: `Triangle: ${a1}°, ${a2}° → 3rd?`, si: `ත්‍රිකෝණ කෝණ ${a1}°, ${a2}° නම් 3වන කෝණය?`, a: ans, hint: `180 − (${a1} + ${a2}) = 180 − ${a1 + a2}`, explain: `180° − ${a1 + a2}° = ${ans}°!` };
+        },
+        () => {
+          const ang = randInt(25, 145);
+          const ans = 180 - ang;
+          return { world: 4, sub: "w4_lineAng", topic: "ANGLES", q: `Line angle: ${ang}° + ? = 180°`, si: `සරල රේඛාවක ${ang}°ට ඉතිරි කෝණය?`, a: ans, hint: `180 − ${ang} = ?`, explain: `180° − ${ang}° = ${ans}°!` };
+        },
+        () => {
+          const l = randInt(3, 7), wBox = randInt(2, 6), h = randInt(2, 5);
+          return { world: 4, sub: "w4_vol", topic: "VOLUME", q: `Box ${l}×${wBox}×${h} → Volume?`, si: `${l}×${wBox}×${h} ඝනකාභයක පරිමාව?`, a: l * wBox * h, hint: `${l} × ${wBox} × ${h}`, explain: `${l} × ${wBox} × ${h} = ${l * wBox * h}!` };
+        }
+      ],
+
+      // World 5: Pattern Peaks (8 distinct types)
+      [
+        () => {
+          const start = randInt(2, 12), step = randInt(3, 9);
+          const seq = [start, start + step, start + step * 2, start + step * 3];
+          const ans = start + step * 4;
+          return { world: 5, sub: "w5_arithUp", topic: "PATTERNS", q: `${seq.join(", ")}, ?`, si: "ඊළඟ සංඛ්‍යාව කුමක්ද?", a: ans, hint: `Add +${step} each time`, explain: `${seq[3]} + ${step} = ${ans}!` };
+        },
+        () => {
+          const step = randInt(4, 9), ans = randInt(5, 22);
+          const seq = [ans + step * 4, ans + step * 3, ans + step * 2, ans + step];
+          return { world: 5, sub: "w5_arithDown", topic: "PATTERNS", q: `${seq.join(", ")}, ?`, si: "අඩු වන රටාවේ ඊළඟ සංඛ්‍යාව?", a: ans, hint: `Subtract −${step} each step`, explain: `${seq[3]} − ${step} = ${ans}!` };
+        },
+        () => {
+          const mult = pickOne([2, 3]), start = randInt(1, mult === 2 ? 5 : 2);
+          const seq = [start, start * mult, start * mult * mult, start * mult * mult * mult];
+          const ans = seq[3] * mult;
+          return { world: 5, sub: "w5_geom", topic: "PATTERNS", q: `${seq.join(", ")}, ?`, si: "ගුණ වන රටාවේ ඊළඟ සංඛ්‍යාව?", a: ans, hint: `Multiply by ${mult} each time`, explain: `${seq[3]} × ${mult} = ${ans}!` };
+        },
+        () => {
+          const a = randInt(1, 5), b = randInt(2, 6);
+          const c = a + b, d = b + c, e = c + d;
+          return { world: 5, sub: "w5_fibo", topic: "PATTERNS", q: `${a}, ${b}, ${c}, ${d}, ?`, si: "රටාවේ ඊළඟ සංඛ්‍යාව?", a: e, hint: `Add previous two: ${c} + ${d}`, explain: `${c} + ${d} = ${e}!` };
+        },
+        () => {
+          const pct = pickOne([10, 20, 25, 30, 40, 50, 75]);
+          const basePool = pct === 25 || pct === 75 ? [40, 80, 120, 160, 200] : [50, 80, 100, 120, 150, 200, 300];
+          const base = pickOne(basePool);
+          const ans = Math.round((pct / 100) * base);
+          return { world: 5, sub: "w5_pct", topic: "PERCENTAGES", q: `${pct}% of ${base} = ?`, si: `${base}න් ${pct}%ක් කීයද?`, a: ans, hint: `${pct}/100 × ${base}`, explain: `${pct}% of ${base} = ${ans}!` };
+        },
+        () => {
+          const price = pickOne([100, 150, 200, 250, 300, 400]);
+          const disc = pickOne([10, 20, 50]);
+          const off = (price * disc) / 100;
+          const ans = price - off;
+          return { world: 5, sub: "w5_disc", topic: "DISCOUNTS", q: `Rs.${price} (${disc}% off) → ?`, si: `රු.${price}ට ${disc}% වට්ටමක් පසු මිල?`, a: ans, hint: `${disc}% of ${price} = ${off} → ${price} − ${off}`, explain: `${price} − ${off} = Rs.${ans}!` };
+        },
+        () => {
+          const mid = randInt(6, 22), gap = randInt(2, 7);
+          const nums = [mid - gap, mid, mid + gap];
+          return { world: 5, sub: "w5_avg", topic: "AVERAGES", q: `Average of ${nums.join(", ")}?`, si: `${nums.join(", ")} හි මධ්‍යන්‍යය?`, a: mid, hint: `(${nums[0]} + ${nums[1]} + ${nums[2]}) ÷ 3`, explain: `Sum is ${mid * 3}, ÷ 3 = ${mid}!` };
+        },
+        () => {
+          const buy = randInt(40, 150), profit = randInt(15, 65), sell = buy + profit;
+          return { world: 5, sub: "w5_profit", topic: "PROFIT & LOSS", q: `Buy ${buy}, Sell ${sell} → Profit?`, si: `රු.${buy}ට ගෙන ${sell}ට විකුණූ විට ලාභය?`, a: profit, hint: `Sell − Buy = ${sell} − ${buy}`, explain: `${sell} − ${buy} = ${profit}!` };
+        }
+      ],
+
+      // World 6: Power Volcano (8 distinct types)
+      [
+        () => {
+          const n = randInt(4, 16);
+          return { world: 6, sub: "w6_sq", topic: "POWERS", q: `${n}² = ?`, si: `${n}හි වර්ගය කීයද?`, a: n * n, hint: `${n} × ${n}`, explain: `${n}² = ${n * n}!` };
+        },
+        () => {
+          const n = randInt(2, 6);
+          return { world: 6, sub: "w6_cube", topic: "POWERS", q: `${n}³ = ?`, si: `${n}හි ඝනය (${n}×${n}×${n})?`, a: n * n * n, hint: `${n} × ${n} = ${n * n}, then × ${n}`, explain: `${n}³ = ${n * n * n}!` };
+        },
+        () => {
+          const r = randInt(4, 15);
+          return { world: 6, sub: "w6_sqrt", topic: "ROOTS", q: `√${r * r} = ?`, si: `${r * r}හි වර්ගමූලය කීයද?`, a: r, hint: `? × ? = ${r * r}`, explain: `${r} × ${r} = ${r * r} → √${r * r} = ${r}!` };
+        },
+        () => {
+          const a = randInt(3, 14), b = randInt(2, 8), c = randInt(2, 7);
+          const ans = a + b * c;
+          return { world: 6, sub: "w6_bodmas1", topic: "ORDER OF OPS", q: `${a} + ${b} × ${c} = ?`, si: `${a} + ${b} × ${c} හි අගය?`, a: ans, hint: `Multiply ${b} × ${c} first!`, explain: `${b}×${c} = ${b * c}, + ${a} = ${ans}!` };
+        },
+        () => {
+          const a = randInt(3, 10), b = randInt(2, 9), c = randInt(2, 6);
+          const ans = (a + b) * c;
+          return { world: 6, sub: "w6_bodmas2", topic: "ORDER OF OPS", q: `(${a} + ${b}) × ${c} = ?`, si: `(${a} + ${b}) × ${c} හි අගය?`, a: ans, hint: `Brackets first: ${a} + ${b} = ${a + b}`, explain: `${a + b} × ${c} = ${ans}!` };
+        },
+        () => {
+          const c = randInt(2, 7), qVal = randInt(3, 9), b = c * qVal, a = randInt(4, 15);
+          const ans = a + qVal;
+          return { world: 6, sub: "w6_bodmas3", topic: "ORDER OF OPS", q: `${a} + ${b} ÷ ${c} = ?`, si: `${a} + ${b} ÷ ${c} හි අගය?`, a: ans, hint: `Divide first: ${b} ÷ ${c} = ${qVal}`, explain: `${qVal} + ${a} = ${ans}!` };
+        },
+        () => {
+          const a = randInt(2, 7), b = randInt(2, 6);
+          const ans = a * a + b * b;
+          return { world: 6, sub: "w6_powSum", topic: "POWERS", q: `${a}² + ${b}² = ?`, si: `${a}² + ${b}² කීයද?`, a: ans, hint: `${a * a} + ${b * b} = ?`, explain: `${a * a} + ${b * b} = ${ans}!` };
+        },
+        () => {
+          const base = pickOne([2, 3, 5, 10]);
+          const isMul = Math.random() < 0.55;
+          if (isMul) {
+            const p1 = randInt(2, 5), p2 = randInt(2, 5);
+            return { world: 6, sub: "w6_idx", topic: "INDEX LAWS", q: `${base}^${p1} × ${base}^${p2} = ${base}^?`, si: `${base}^${p1} × ${base}^${p2} = ${base}හි කීවන බලයද?`, a: p1 + p2, hint: `Add powers: ${p1} + ${p2}`, explain: `${p1} + ${p2} = ${p1 + p2}!` };
+          }
+          const p2 = randInt(2, 4), ans = randInt(2, 5), p1 = p2 + ans;
+          return { world: 6, sub: "w6_idx", topic: "INDEX LAWS", q: `${base}^${p1} ÷ ${base}^${p2} = ${base}^?`, si: `${base}^${p1} ÷ ${base}^${p2} = ${base}හි කීවන බලයද?`, a: ans, hint: `Subtract powers: ${p1} − ${p2}`, explain: `${p1} − ${p2} = ${ans}!` };
+        }
+      ]
+    ];
+
+    const list = generatorsByWorld[w];
+    return list[randInt(0, list.length - 1)]();
+  }
+
+  function shuffleArray(arr) {
+    const out = arr.slice();
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  }
+
+  function makeChoices(q) {
+    if (Array.isArray(q.choices) && q.choices.length === 3) {
+      return shuffleArray(q.choices);
+    }
+    const correct = q.a;
     const set = new Set([correct]);
-    const offsets = [-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 10, -10];
+    const isFloat = typeof correct === "number" && !Number.isInteger(correct);
+
+    let offsets;
+    if (isFloat) {
+      offsets = [-1.5, -1, -0.5, -0.4, -0.2, 0.2, 0.4, 0.5, 1, 1.5];
+    } else if (Math.abs(correct) >= 100) {
+      offsets = [-20, -15, -12, -10, -5, -4, 4, 5, 10, 12, 15, 20];
+    } else if (correct < 0) {
+      offsets = [-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6];
+    } else {
+      offsets = [-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 10, -10];
+    }
+
     let guard = 0;
-    while (set.size < 3 && guard < 40) {
+    while (set.size < 3 && guard < 50) {
       guard++;
       const off = offsets[randInt(0, offsets.length - 1)];
-      const candidate = correct + off;
-      if (candidate >= 0 && candidate !== correct) set.add(candidate);
+      const raw = correct + off;
+      const candidate = isFloat ? Number(raw.toFixed(1)) : raw;
+      const allowNeg = correct < 0;
+      if ((allowNeg || candidate >= 0) && candidate !== correct) {
+        set.add(candidate);
+      }
     }
-    while (set.size < 3) set.add(correct + set.size + 1);
-    const arr = Array.from(set);
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
+    let fallbackStep = isFloat ? 0.5 : 1;
+    while (set.size < 3) {
+      const candidate = isFloat ? Number((correct + fallbackStep).toFixed(1)) : correct + fallbackStep;
+      set.add(candidate);
+      fallbackStep += isFloat ? 0.5 : 1;
     }
-    return arr;
+    return shuffleArray(Array.from(set));
   }
 
   // ==========================================================
@@ -596,7 +955,7 @@
   // Track & timing
   let trackOffset = 0;
   let runTime = 0;
-  let baseRunSpeed = 0.34;
+  let baseRunSpeed = 0.23;
   let boostTimer = 0;
   let slowMoTimer = 0;
   let shakeTimer = 0;
@@ -607,6 +966,26 @@
   let obstacleCooldown = 1.4;
   let coinCooldown = 0.7;
   let usedCurated = new Set();
+  let lastQuestionSub = "";
+  let recentQuestionKeys = [];
+  try {
+    const savedRecent = JSON.parse(localStorage.getItem("mqs_recent_q") || "[]");
+    if (Array.isArray(savedRecent)) recentQuestionKeys = savedRecent.slice(-50);
+  } catch (_) {
+    // ignore corrupted storage
+  }
+
+  function rememberQuestion(qText) {
+    recentQuestionKeys.push(qText);
+    if (recentQuestionKeys.length > 50) {
+      recentQuestionKeys = recentQuestionKeys.slice(-50);
+    }
+    try {
+      localStorage.setItem("mqs_recent_q", JSON.stringify(recentQuestionKeys));
+    } catch (_) {
+      // ignore storage quota errors
+    }
+  }
 
   // Player state
   const player = {
@@ -1017,17 +1396,50 @@
   // ==========================================================
   function pickQuestion() {
     const wIdx = worldIndex % WORLDS.length;
-    const curatedIdx = CURATED_QUESTIONS.findIndex((q, i) => q.world === wIdx && !usedCurated.has(i));
-    if (curatedIdx >= 0) {
-      usedCurated.add(curatedIdx);
-      return CURATED_QUESTIONS[curatedIdx];
+
+    // Collect unused curated questions for this world that weren't asked recently
+    const freshCurated = [];
+    CURATED_QUESTIONS.forEach((q, i) => {
+      if (q.world === wIdx && !usedCurated.has(i) && !recentQuestionKeys.includes(q.q)) {
+        freshCurated.push(i);
+      }
+    });
+
+    // Mix curated & procedural dynamically (~35% curated, ~65% procedural) so every run feels completely new
+    if (freshCurated.length > 0 && Math.random() < 0.35) {
+      const chosenIdx = freshCurated[randInt(0, freshCurated.length - 1)];
+      usedCurated.add(chosenIdx);
+      const q = CURATED_QUESTIONS[chosenIdx];
+      lastQuestionSub = q.sub || "";
+      rememberQuestion(q.q);
+      return q;
     }
-    return generateQuestionForWorld(wIdx);
+
+    // Generate a fresh procedural question, retrying to avoid repeats and consecutive identical templates
+    let candidate = null;
+    for (let attempt = 0; attempt < 18; attempt++) {
+      const q = generateQuestionForWorld(wIdx);
+      const isSameSub = q.sub && q.sub === lastQuestionSub;
+      const isRecent = recentQuestionKeys.includes(q.q);
+      if (!isRecent && !isSameSub) {
+        candidate = q;
+        break;
+      }
+      if (!isRecent && !candidate) {
+        candidate = q;
+      }
+    }
+    if (!candidate) {
+      candidate = generateQuestionForWorld(wIdx);
+    }
+    lastQuestionSub = candidate.sub || "";
+    rememberQuestion(candidate.q);
+    return candidate;
   }
 
   function spawnMathGate() {
     const q = pickQuestion();
-    const choices = makeChoices(q.a);
+    const choices = makeChoices(q);
     const correctLane = choices.indexOf(q.a) - 1; // -1, 0, +1
     activeGate = {
       z: 1.05,
@@ -1428,7 +1840,7 @@
 
     // Speed scales gently with level and selected difficulty, eases slightly during active Math Gate
     const diff = getDifficulty();
-    const levelSpeedBonus = Math.min(0.16, (level - 1) * 0.02);
+    const levelSpeedBonus = Math.min(0.10, (level - 1) * 0.012);
     let speed = (baseRunSpeed + levelSpeedBonus) * diff.speedMult;
     if (activeGate) {
       speed *= diff.gateSpeedMult; // readable gate approach speed
@@ -1436,7 +1848,7 @@
     }
     if (boostTimer > 0) {
       boostTimer -= dt;
-      speed *= 1.45;
+      speed *= 1.25;
     }
     if (slowMoTimer > 0) slowMoTimer -= dt;
     if (shakeTimer > 0) shakeTimer -= dt;
@@ -1452,7 +1864,7 @@
     // Player physics
     player.x += (player.lane - player.x) * Math.min(1, dt * 15);
     player.tilt *= Math.pow(0.06, dt);
-    player.runCycle += dt * (13 + speed * 14);
+    player.runCycle += dt * (9.5 + speed * 12);
     if (player.cheerTimer > 0) player.cheerTimer -= dt;
     if (player.stumbleTimer > 0) player.stumbleTimer -= dt;
     if (player.magnetTimer > 0) {
@@ -1510,7 +1922,7 @@
     obstacleCooldown -= dt;
     if (obstacleCooldown <= 0) {
       spawnBarrierOrPowerup();
-      obstacleCooldown = (Math.max(0.85, 1.55 - level * 0.06) + Math.random() * 0.5) * diff.obstacleFreq;
+      obstacleCooldown = (Math.max(1.15, 1.95 - level * 0.06) + Math.random() * 0.6) * diff.obstacleFreq;
     }
 
     // Update entities (coins, barriers, power-ups)
@@ -2060,7 +2472,7 @@
       ctx.font = `1000 ${Math.max(12, Math.min(40, 31 * pos.scale))}px Nunito, sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(String(val), 0, -gh * 0.74 + pillH * 0.52);
+      ctx.fillText(String(val), 0, -gh * 0.74 + pillH * 0.52, pillW * 0.88);
 
       ctx.restore();
     });

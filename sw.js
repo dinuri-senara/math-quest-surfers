@@ -1,4 +1,4 @@
-const CACHE_NAME = "math-quest-adventure-v2";
+const CACHE_NAME = "math-quest-adventure-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
