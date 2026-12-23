@@ -281,6 +281,59 @@ body {
   box-shadow: 0 0 0 var(--ink);
 }
 
+.hud-lang-btn {
+  width: auto;
+  padding: 0 10px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  background: var(--cyan);
+}
+
+.title-top-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lang-toggle-btn {
+  padding: 5px 11px;
+  border-radius: 6px;
+  background: var(--cyan);
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+  transform: skewX(-7deg);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.lang-toggle-btn:hover {
+  background: #47ccff;
+  transform: skewX(-7deg) translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* Language Display Modes (both | en | si) */
+body[data-lang="en"] .si,
+body[data-lang="en"] #qSinhala {
+  display: none !important;
+}
+
+body[data-lang="si"] .lang-en-copy {
+  display: none !important;
+}
+
+body[data-lang="si"] #qSinhala {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: var(--crimson-dark);
+}
+
 /* Difficulty HUD Badge */
 .diff-badge {
   font-size: 11px;
