@@ -634,18 +634,102 @@
   }
 
   // ==========================================================
-  // 2. AUDIO SYNTHESIZER (WEB AUDIO API)
+  // 2. AUDIO SYNTHESIZER & ANIME ARCADE BGM (WEB AUDIO API)
   // ==========================================================
   let soundEnabled = true;
+  let bgmEnabled = localStorage.getItem("mqs_bgm") !== "off";
   let audioCtx = null;
+  let bgmTimer = null;
+  let bgmStep = 0;
+
+  function ensureAudioCtx() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+
+  // Upbeat 32-step shonen anime arcade melody & bassline (frequencies in Hz, 0 = rest)
+  const BGM_LEAD = [
+    523.25, 0, 659.25, 783.99, 880.0, 0, 783.99, 659.25,
+    587.33, 659.25, 783.99, 0, 659.25, 0, 523.25, 0,
+    698.46, 0, 880.0, 1046.5, 987.77, 0, 880.0, 783.99,
+    659.25, 783.99, 880.0, 783.99, 659.25, 587.33, 523.25, 0
+  ];
+  const BGM_BASS = [
+    130.81, 0, 196.0, 0, 164.81, 0, 196.0, 0,
+    146.83, 0, 220.0, 0, 196.0, 0, 146.83, 0,
+    174.61, 0, 220.0, 0, 196.0, 0, 246.94, 0,
+    130.81, 0, 196.0, 0, 196.0, 146.83, 130.81, 0
+  ];
+
+  function playBgmNote(freq, dur, wave, vol) {
+    if (!audioCtx || !freq) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = wave;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(vol, now + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.02);
+  }
+
+  function tickBgm() {
+    if (!bgmEnabled || state !== "playing" || document.hidden) return;
+    try {
+      const ctxA = ensureAudioCtx();
+      if (!ctxA || ctxA.state !== "running") return;
+      const idx = bgmStep % BGM_LEAD.length;
+      const worldShift = [1, 1.059, 1.122, 0.944, 1.0, 1.059, 1.189][worldIndex % 7] || 1;
+      const leadFreq = BGM_LEAD[idx] ? BGM_LEAD[idx] * worldShift : 0;
+      const bassFreq = BGM_BASS[idx] ? BGM_BASS[idx] * worldShift : 0;
+
+      if (leadFreq) playBgmNote(leadFreq, 0.145, "triangle", 0.042);
+      if (bassFreq) playBgmNote(bassFreq, 0.16, "sine", 0.055);
+      if (idx % 4 === 2) playBgmNote(1567.98 * worldShift, 0.045, "sine", 0.014);
+
+      bgmStep = (bgmStep + 1) % BGM_LEAD.length;
+    } catch (_) {
+      // ignore autoplay blocks until user gesture
+    }
+  }
+
+  function startBgm() {
+    if (!bgmEnabled || bgmTimer) return;
+    ensureAudioCtx();
+    bgmTimer = setInterval(tickBgm, 175);
+  }
+
+  function stopBgm() {
+    if (bgmTimer) {
+      clearInterval(bgmTimer);
+      bgmTimer = null;
+    }
+  }
+
+  function syncBgmButton() {
+    const btn = $("bgmBtn");
+    if (!btn) return;
+    btn.textContent = bgmEnabled ? "🎵" : "🔇";
+    btn.classList.toggle("muted", !bgmEnabled);
+    btn.title = bgmEnabled ? "Anime BGM: ON" : "Anime BGM: OFF";
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopBgm();
+    else if (state === "playing" && bgmEnabled) startBgm();
+  });
 
   function playSfx(type) {
     if (!soundEnabled) return;
     try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === "suspended") audioCtx.resume();
+      if (!ensureAudioCtx()) return;
       const now = audioCtx.currentTime;
 
       const tone = (freq, offset, dur, wave = "triangle", peak = 0.13, slideTo = null) => {
@@ -1656,6 +1740,8 @@
     state = "playing";
     updateHud();
     playSfx("jump");
+    bgmStep = 0;
+    startBgm();
   }
 
   function triggerLevelUp(newLevel) {
@@ -1686,6 +1772,7 @@
     $("levelUpOverlay").hidden = false;
     $("questionHud").hidden = true;
     state = "levelup";
+    stopBgm();
     worldFlashAlpha = 0.85;
     updateHud();
     checkAchievements();
@@ -1697,6 +1784,7 @@
     if (state !== "levelup") return;
     $("levelUpOverlay").hidden = true;
     state = "playing";
+    startBgm();
     const hero = getSkin();
     boostTimer = 1.6 * (hero.boostMult || 1.0);
     if (hero.startShield) player.shieldActive = true;
@@ -1708,6 +1796,7 @@
 
   function triggerGameOver() {
     state = "gameover";
+    stopBgm();
     $("questionHud").hidden = true;
     $("feedbackToast").hidden = true;
     $("touchControls").hidden = true;
@@ -1808,10 +1897,12 @@
     if (e.key === "p" || e.key === "P" || e.key === "Escape") {
       if (state === "playing") {
         state = "paused";
+        stopBgm();
         $("pauseOverlay").hidden = false;
       } else if (state === "paused") {
         state = "playing";
         $("pauseOverlay").hidden = true;
+        startBgm();
       }
       return;
     }
@@ -1882,6 +1973,7 @@
   $("pauseBtn").addEventListener("click", () => {
     if (state === "playing") {
       state = "paused";
+      stopBgm();
       $("pauseOverlay").hidden = false;
     }
   });
@@ -1889,11 +1981,13 @@
     if (state === "paused") {
       state = "playing";
       $("pauseOverlay").hidden = true;
+      startBgm();
     }
   });
   $("pauseRestartBtn").addEventListener("click", () => startRun(selectedStartWorld));
   $("pauseMenuBtn").addEventListener("click", () => {
     state = "menu";
+    stopBgm();
     $("pauseOverlay").hidden = true;
     $("hudTop").hidden = true;
     $("questionHud").hidden = true;
@@ -1909,6 +2003,15 @@
 
   if ($("langToggleBtn")) $("langToggleBtn").addEventListener("click", cycleLanguageMode);
   if ($("hudLangBtn")) $("hudLangBtn").addEventListener("click", cycleLanguageMode);
+  if ($("bgmBtn")) {
+    $("bgmBtn").addEventListener("click", () => {
+      bgmEnabled = !bgmEnabled;
+      localStorage.setItem("mqs_bgm", bgmEnabled ? "on" : "off");
+      syncBgmButton();
+      if (bgmEnabled && state === "playing") startBgm();
+      else stopBgm();
+    });
+  }
 
   $("soundBtn").addEventListener("click", () => {
     soundEnabled = !soundEnabled;
@@ -2991,6 +3094,7 @@
   $("bestScoreStart").textContent = bestScore;
   syncBankDisplays();
   syncHeroPortraits();
+  syncBgmButton();
   syncBadgeCounts();
   bindDifficultyStrip();
   buildWorldStrip();

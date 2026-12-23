@@ -290,6 +290,15 @@ body {
   background: var(--cyan);
 }
 
+.hud-bgm-btn {
+  background: var(--gold);
+}
+
+.hud-bgm-btn.muted {
+  background: #e2e0ec;
+  opacity: 0.72;
+}
+
 .title-top-right {
   display: flex;
   align-items: center;

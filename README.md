@@ -92,7 +92,7 @@ No build tools or `npm install` required!
 - [x] Bilingual Language Toggle (`EN+සිං` / `EN` / `සිංහල`)
 - [x] Difficulty Selector, Accuracy Report Card, Trophy Hall & Offline PWA
 - [x] Unique Passive Hero Abilities (Sora, Yuki, Kai, Hikari)
-- [ ] Procedural Anime Arcade Background Music (BGM)
+- [x] Procedural Anime Arcade Background Music (BGM)
 - [ ] World-End Anime Math Boss Battles & Reactions
 - [ ] Overhead Barriers & Slide/Duck Mechanics (`↓`)
 - [ ] Wrong Answers Review & Daily Math Quests
